@@ -4,7 +4,7 @@
 //   node tools/shots.mjs                 # full set (views x elements x EN/VI x desktop/phone)
 //   node tools/shots.mjs --only=table-Fe # cases whose name contains the text
 // Options for before/after design comparisons (all opt-in):
-//   --set=views        one shot per view in its default state (landing/table, atom, sample, trends, compare)
+//   --set=views        one shot per view in its default state (landing/table, atom, heat, hold, trends, compare)
 //   --serve            load the page from a local HTTP server on 127.0.0.1 instead of file://
 //   --desk=1440x900 --phone=390x844   viewport sizes      --out=DIR   output folder      --png   lossless PNG
 //   --fps=4            after each shot, render continuously for 4 s and report the app's frame statistics
@@ -42,18 +42,6 @@ cases.push({ name: 'atom-Fe-total-en-desk', hash: 'v=atom&el=Fe&den=total&lang=e
 cases.push({ name: 'atom-Fe-3dz2-en-desk', hash: 'v=atom&el=Fe&orb=3d:0&lang=en', vp: SIZES.desk });
 cases.push({ name: 'atom-C-2p-surface-med-en-desk', query: 'q=med', hash: 'v=atom&el=C&orb=2p:1&lang=en', vp: SIZES.desk });
 cases.push({ name: 'atom-Au-5dxy-surface-high-vi-desk', query: 'q=high', hash: 'v=atom&el=Au&orb=5d:-2&lang=vi', vp: SIZES.desk });
-for (const sym of ['H', 'C', 'Fe', 'Au', 'U']) for (const lang of ['en', 'vi']) for (const [sz, vp] of Object.entries(SIZES)) {
-  cases.push({ name: `sample-${sym}-${lang}-${sz}`, hash: `v=sample&el=${sym}&T=293.15&lang=${lang}`, vp });
-}
-cases.push({ name: 'sample-Fe-gamma-1300K-en-desk', hash: 'v=sample&el=Fe&T=1300&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-Fe-liquid-2200K-en-desk', hash: 'v=sample&el=Fe&T=2200&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-Fe-gas-3600K-vi-desk', hash: 'v=sample&el=Fe&T=3600&lang=vi', vp: SIZES.desk });
-cases.push({ name: 'sample-W-glow-3200K-en-desk', hash: 'v=sample&el=W&T=3200&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-C-diamond-en-desk', hash: 'v=sample&el=C&T=293.15&alt=p1&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-He-2K-en-desk', hash: 'v=sample&el=He&T=2&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-N-gas-en-phone', hash: 'v=sample&el=N&T=300&lang=en', vp: SIZES.phone });
-cases.push({ name: 'sample-Pu-beta-card-en-desk', hash: 'v=sample&el=Pu&T=420&lang=en', vp: SIZES.desk });
-cases.push({ name: 'sample-Og-card-vi-desk', hash: 'v=sample&el=Og&T=293.15&lang=vi', vp: SIZES.desk });
 for (const sym of ['H', 'C', 'Fe', 'Au', 'U']) for (const lang of ['en', 'vi']) {
   cases.push({ name: `trends-${sym}-${lang}-desk`, hash: `v=trends&el=${sym}&p=ie1&lang=${lang}`, vp: SIZES.desk });
   cases.push({ name: `compare-${sym}-${lang}-desk`, hash: `v=compare&el=${sym}&lang=${lang}`, vp: SIZES.desk });
@@ -76,7 +64,7 @@ if (opt('set') === 'views') { // default state of each view, as a first-time vis
   cases = [];
   for (const sz of ['desk', 'phone']) {
     cases.push({ name: `1-table-landing-${tag(sz)}`, hash: '', vp: SIZES[sz] });
-    for (const [i, v] of ['atom', 'sample', 'trends', 'compare'].entries()) cases.push({ name: `${i + 2}-${v}-${tag(sz)}`, hash: `v=${v}`, vp: SIZES[sz] });
+    for (const [i, v] of ['atom', 'heat', 'hold', 'trends', 'compare'].entries()) cases.push({ name: `${i + 2}-${v}-${tag(sz)}`, hash: `v=${v}`, vp: SIZES[sz] });
   }
 }
 

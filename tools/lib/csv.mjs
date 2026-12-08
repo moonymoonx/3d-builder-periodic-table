@@ -18,9 +18,3 @@ export function parseCSV(text) {
 }
 /** NIST ASD wraps values as ="value" to stop spreadsheets from reformatting them. */
 export const nistCell = s => (s == null ? '' : String(s).replace(/^="/, '').replace(/"$/, '').trim());
-
-export function csvObjects(text, clean = x => x) {
-  const rows = parseCSV(text);
-  const head = rows[0].map(h => h.trim());
-  return rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, clean(r[i] ?? '')])));
-}

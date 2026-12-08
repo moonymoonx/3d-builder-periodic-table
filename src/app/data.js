@@ -166,11 +166,3 @@ export function fmtField(key, v) {
       return String(x);
   }
 }
-export function fmtProp(key, v) {
-  if (!v) return t('tip.nodata');
-  const p = prop(key);
-  if (p.temp) return fmtTemp(v[0]);
-  if (key === 'aw' && v[2]?.mass) return `[${v[0]}]`;
-  const s = p.sci ? fmtSci(v[0], 3) : fmtNum(v[0], p.digits);
-  return p.unit ? `${s} ${p.unit}` : s;
-}

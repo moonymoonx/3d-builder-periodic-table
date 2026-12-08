@@ -131,11 +131,6 @@ export function parseOrbital(e, str) {
   const s = newestSubshell(e);
   return { sub: s, m: leadM(s.l) };
 }
-export function orbitalName(sub, m) {
-  if (m == null) return sub.l === 0 ? sub.key : `${sub.key} (${2 * sub.l + 1})`;
-  const suf = O.ORBITAL_SUFFIX[sub.l][m];
-  return suf ? `${sub.key} ${suf}` : sub.key;
-}
 /** A round factor near f: 1, 2 or 5 × a power of ten (so "drawn 2,000× bigger" does not twitch). */
 export function niceFactor(f) {
   const e = Math.floor(Math.log10(f));

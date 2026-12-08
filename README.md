@@ -31,7 +31,7 @@ rebuild the page from the committed data.
 3D light and tile); the build writes them as CSS custom properties. Styles live in `src/styles/` in a fixed order:
 `base.css` (page, type, 3D labels, overlays) → `kit.css` (shared `ui-` components from `src/app/ui/kit.js`: button,
 chip, back link, icon button, segmented, door, fact, disclosure, banner, sheet, temperature slider, menu) →
-`home.css`, `card.css` (places) → `legacy.css` (views not rebuilt yet, on a dark stage). Places are in
+`home.css`, `card.css`, `heat.css`, `atom.css`, `sample.css`, `patterns.css`. Places are in
 `src/app/places/` (home, element card, lenses); 3D views in `src/app/views/` (table + `tableArt.js`, `tableRegions.js`).
 Later rebuilds of atom, sample, trends and compare should use the tokens and the kit and keep to their own files. Some raw sources are not redistributed (see below); `tools/fetch.mjs`
 downloads them again and `MANIFEST.json` records their URL, access date and sha256.

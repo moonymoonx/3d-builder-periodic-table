@@ -1,41 +1,14 @@
-// Shell for the views not yet rebuilt (side panels, phone bottom bar, tooltip) plus the dialogs
-// (help/keys, credits, settings) and the FPS meter. The top bar now lives in places/home.js.
-import { h, $, clear, replace, toast, isPhone } from '../dom.js';
+// Dialogs (help/keys, credits, settings) and the FPS meter. The top bar lives in places/home.js.
+import { h, $, toast } from '../dom.js';
+import { button, segmented } from './kit.js';
 import { t, getLang, fmtNum } from '../i18n.js';
-import { state, set, VIEWS, shareURL } from '../state.js';
-import { search, name, altName, data, source } from '../data.js';
+import { state, set, shareURL } from '../state.js';
+import { data } from '../data.js';
 import { E, frameStats, setTier } from '../engine.js';
 
 export function buildShell() {
   const ui = $('#ui');
   const S = {};
-
-  // ---- side panels + phone bar ------------------------------------------------------------
-  S.left = h('aside', { class: 'side left', 'aria-label': 'Controls' });
-  S.right = h('aside', { class: 'side right', 'aria-label': 'Data sheet' });
-  const mb = h('nav', { class: 'mobile-bar' });
-  S.mobBtns = {
-    left: h('button', { class: 'btn', onclick: () => togglePanel('left') }),
-    right: h('button', { class: 'btn', onclick: () => togglePanel('right') }),
-  };
-  mb.append(S.mobBtns.left, S.mobBtns.right);
-  ui.append(S.left, S.right, mb);
-  function togglePanel(which) {
-    const p = which === 'left' ? S.left : S.right, o = which === 'left' ? S.right : S.left;
-    o.classList.remove('open');
-    p.classList.toggle('open');
-  }
-  S.closePanels = () => { S.left.classList.remove('open'); S.right.classList.remove('open'); };
-  S.openPanel = which => { if (isPhone()) { S.closePanels(); (which === 'left' ? S.left : S.right).classList.add('open'); } };
-
-  // ---- tooltip ------------------------------------------------------------------------------
-  const tip = h('div', { class: 'tooltip', hidden: true });
-  ui.append(tip);
-  S.tooltip = info => {
-    if (!info || isPhone()) { tip.hidden = true; return; }
-    replace(tip, h('b', null, `${info.e.sym} `), name(info.e), h('br'), info.text || '');
-    tip.style.left = info.x + 'px'; tip.style.top = info.y + 'px'; tip.hidden = false;
-  };
 
   // ---- modals ---------------------------------------------------------------------------------
   let modal = null;
@@ -43,7 +16,7 @@ export function buildShell() {
     closeModal();
     const box = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' });
     const back = h('div', { class: 'modal-back', onclick: ev => { if (ev.target === back) closeModal(); } }, box);
-    const close = h('button', { class: 'btn', style: { float: 'right' }, onclick: closeModal }, t('sh.close'));
+    const close = button({ label: t('sh.close'), kind: 'quiet', onClick: closeModal, attrs: { style: { float: 'right' } } });
     if (kind === 'help') fillHelp(box, close);
     if (kind === 'credits') fillCredits(box, close);
     if (kind === 'settings') fillSettings(box, close);
@@ -82,17 +55,27 @@ export function buildShell() {
   }
   function fillSettings(box, close) {
     box.append(close, h('h2', null, t('set.title')));
-    const seg = (items, cur, onpick) => h('div', { class: 'seg' }, items.map(([v, l]) => h('button', { 'aria-pressed': String(cur === v), onclick: () => { onpick(v); openModal('settings'); } }, l)));
-    box.append(h('h3', null, t('set.lang')), seg([['en', 'English'], ['vi', 'Tiếng Việt']], getLang(), v => set({ lang: v })));
-    box.append(h('h3', null, t('set.quality')), seg([['auto', t('q.auto')], ['low', t('q.low')], ['med', t('q.med')], ['high', t('q.high')]], state.quality, v => { set({ quality: v }); if (v !== 'auto') setTier(v); }),
-      h('span', { class: 'small', style: { marginLeft: '10px' } }, t('set.tierNow', { tier: t('q.' + E.tier) }) + (E.gpu ? ` · ${E.gpu}` : '')));
-    const chk = (label, key) => h('label', { class: 'check', style: { display: 'flex', margin: '10px 0' } },
+    box.append(h('h3', null, t('set.lang')), segmented({
+      label: t('set.lang'),
+      options: [{ id: 'en', label: 'English' }, { id: 'vi', label: 'Tiếng Việt' }],
+      value: getLang(),
+      onPick: v => { set({ lang: v }); openModal('settings'); },
+    }));
+    box.append(h('h3', null, t('set.quality')), segmented({
+      label: t('set.quality'),
+      options: [['auto', t('q.auto')], ['low', t('q.low')], ['med', t('q.med')], ['high', t('q.high')]].map(([id, label]) => ({ id, label })),
+      value: state.quality,
+      onPick: v => { set({ quality: v }); if (v !== 'auto') setTier(v); openModal('settings'); },
+    }), h('span', { class: 'small', style: { marginLeft: '10px' } }, t('set.tierNow', { tier: t('q.' + E.tier) }) + (E.gpu ? ` · ${E.gpu}` : '')));
+    const chk = (label, key) => h('label', { class: 'check', style: { display: 'flex', gap: '8px', alignItems: 'center', margin: '10px 0' } },
       h('input', { type: 'checkbox', checked: state[key], onchange: ev => set({ [key]: ev.target.checked }) }), label);
     box.append(h('h3', null, '—'), chk(t('set.motion'), 'reduced'), chk(t('set.cb'), 'cb'), chk(t('set.fps'), 'fps'));
-    box.append(h('button', { class: 'btn primary', onclick: async () => {
-      const url = shareURL();
-      try { await navigator.clipboard.writeText(url); toast(t('set.copied')); } catch { toast(url, 6000); }
-    } }, t('set.share')));
+    box.append(button({
+      label: t('set.share'), kind: 'primary', onClick: async () => {
+        const url = shareURL();
+        try { await navigator.clipboard.writeText(url); toast(t('set.copied')); } catch { toast(url, 6000); }
+      },
+    }));
   }
 
   // ---- FPS meter -------------------------------------------------------------------------------
@@ -106,9 +89,5 @@ export function buildShell() {
       : `tier ${E.tier}  (idle: renders on demand)`;
   }, 500);
 
-  S.relabel = () => {
-    S.mobBtns.left.textContent = t('btn.controls'); S.mobBtns.right.textContent = t('btn.data');
-  };
-  S.relabel();
   return S;
 }

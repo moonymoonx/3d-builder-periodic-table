@@ -354,4 +354,3 @@ export function buildPatterns(ui, hooks = {}) {
     close() { closeMenu(); closeRefs(); },
   };
 }
-export { ALL as PATTERN_IDS };

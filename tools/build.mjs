@@ -230,9 +230,9 @@ try { commit = execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().
 data.build = { date: new Date().toISOString().slice(0, 10), commit, three: three.version };
 const dataJSON = JSON.stringify(data).replace(/</g, '\\u003c');
 // CSS: design tokens (src/design/tokens.js -> custom properties) + stylesheet modules in a fixed order.
-// base (page, type, 3D labels) -> kit (shared components) -> places (home, card) -> legacy (views not yet rebuilt).
+// base (page, type, 3D labels) -> kit (shared components) -> places (home, card, heat, atom, sample, patterns).
 const tokens = await import(pathToFileURL(path.join(ROOT, 'src/design/tokens.js')).href);
-const CSS_ORDER = ['base.css', 'kit.css', 'home.css', 'card.css', 'heat.css', 'atom.css', 'sample.css', 'patterns.css', 'legacy.css']; // atom/sample/patterns: PARALLEL.md
+const CSS_ORDER = ['base.css', 'kit.css', 'home.css', 'card.css', 'heat.css', 'atom.css', 'sample.css', 'patterns.css']; // atom/sample/patterns: PARALLEL.md
 const css = squeezeCSS([tokens.cssVars(), ...CSS_ORDER.map(f => fs.readFileSync(path.join(ROOT, 'src/styles', f), 'utf8'))].join('\n'));
 const template = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8');
 const js = `${three.code}\n${appJS}`.replace(/<\/script/gi, '<\\/script');

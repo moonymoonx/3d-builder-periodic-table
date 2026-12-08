@@ -10,7 +10,6 @@ import { state, set } from '../state.js';
 import { byZ, data, stateAt } from '../data.js';
 import { cellVectors, fracToCart, lindemannRms, rmsSpeed, pieceAt, pieceAtoms, nearestNeighbour } from '../../physics/lattice.js';
 import { cmfAt, mul3, gammaEncode } from '../../physics/color.js';
-import { CATEGORY_COLORS, CATEGORY_COLORS_CB } from '../palette.js';
 import { pigment, pigmentCB, color as TOK, light as LIGHT } from '../../design/tokens.js';
 import { glassMaterial, glassFootCanvas, glowSprites, moltenPool } from './forgeArt.js';
 import { roundedBox, softRectCanvas, GLAZE } from './tableArt.js';
@@ -124,57 +123,52 @@ function haloTexture(size = 128) {
 }
 
 /**
- * look: 'legacy' (the old dark stage) or 'forge' (Hold a piece · heat it, STYLE.md §6 and §9): glazed
- * beads in the family pigment inside a hairline glass cube with an ink unit-cell outline, in daylight;
- * as the metal starts to glow the room dims to the kiln colour (hooks.onKiln) and the glow lights it.
+ * The forge and the sample place (STYLE.md §6 and §9): glazed beads in the family pigment inside a
+ * hairline glass cube with an ink unit-cell outline, in daylight; as the metal starts to glow the room
+ * dims to the kiln colour (hooks.onKiln) and the glow lights it.
  */
-export function createSampleView(hooks, { look = 'legacy' } = {}) {
-  const FORGE = look === 'forge';
-  const CK = FORGE ? 'forge' : 'sample'; // continuous-render key
+export function createSampleView(hooks) {
+  const CK = 'forge'; // continuous-render key (one instance is on screen at a time)
   const scene = new THREE.Scene();
-  const hemi = FORGE ? new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, 1.0) : new THREE.HemisphereLight(0xe6eeff, 0x1d2638, 1.3);
+  const hemi = new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, 1.0);
   scene.add(hemi);
-  const key = new THREE.DirectionalLight(FORGE ? LIGHT.key : 0xffffff, 2.0);
+  const key = new THREE.DirectionalLight(LIGHT.key, 2.0);
   key.position.set(-1, 2.2, 1.6);
   scene.add(key, key.target);
   const world = new THREE.Group();
   scene.add(world);
 
   // glass box + floor
-  const boxMat = new THREE.LineBasicMaterial({ color: FORGE ? TOK.ink : 0x9fbcff, transparent: true, opacity: FORGE ? 0.22 : 0.35 });
+  const boxMat = new THREE.LineBasicMaterial({ color: TOK.ink, transparent: true, opacity: 0.22 });
   const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), boxMat);
-  const glassMat = FORGE ? glassMaterial() : null;
-  const glass = new THREE.Mesh(FORGE ? openFloor(roundedBox(1, 1, 1, 0.035, 4)) : new THREE.BoxGeometry(1, 1, 1), FORGE ? glassMat : new THREE.MeshStandardMaterial({ color: 0x8fb0ff, transparent: true, opacity: 0.05, roughness: 0.1, depthWrite: false, side: THREE.BackSide }));
-  // forge: a glazed ceramic hearth (rebuilt to size in setBox) instead of a flat slab
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: FORGE ? '#CBBAA4' : 0x101a2e, roughness: FORGE ? 0.4 : 0.9 }));
-  box.visible = !FORGE; // the forge's vessel shows only at its glass edges
+  const glassMat = glassMaterial();
+  const glass = new THREE.Mesh(openFloor(roundedBox(1, 1, 1, 0.035, 4)), glassMat);
+  // a glazed ceramic hearth (rebuilt to size in setBox)
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#CBBAA4', roughness: 0.4 }));
+  box.visible = false; // the vessel shows only at its glass edges
   world.add(box, glass, floor);
-  let hearthShadow = null, glassFoot = null;
-  if (FORGE) { // the hearth sits on the paper: a soft contact shadow under it
-    const tx = new THREE.CanvasTexture(softRectCanvas(128, 0.32, 0.18));
-    hearthShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: TOK.shadow, map: tx, transparent: true, opacity: 0.38, depthWrite: false }));
-    hearthShadow.renderOrder = -1; world.add(hearthShadow);
-    // by day the glass stands on the hearth: a thin line where its foot meets the glaze
-    glassFoot = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: TOK.shadow, map: new THREE.CanvasTexture(glassFootCanvas()), transparent: true, opacity: 0.32, depthWrite: false, ...ON_TOP }));
-    glassFoot.renderOrder = 1; world.add(glassFoot);
-  }
-  const cellMat = new THREE.LineBasicMaterial({ color: FORGE ? TOK.ink : 0xffcf6b, transparent: true, opacity: FORGE ? 0.5 : 0.9 });
+  // the hearth sits on the paper: a soft contact shadow under it
+  const tx = new THREE.CanvasTexture(softRectCanvas(128, 0.32, 0.18));
+  const hearthShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: TOK.shadow, map: tx, transparent: true, opacity: 0.38, depthWrite: false }));
+  hearthShadow.renderOrder = -1; world.add(hearthShadow);
+  // by day the glass stands on the hearth: a thin line where its foot meets the glaze
+  const glassFoot = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: TOK.shadow, map: new THREE.CanvasTexture(glassFootCanvas()), transparent: true, opacity: 0.32, depthWrite: false, ...ON_TOP }));
+  glassFoot.renderOrder = 1; world.add(glassFoot);
+  const cellMat = new THREE.LineBasicMaterial({ color: TOK.ink, transparent: true, opacity: 0.5 });
   const cellLines = new THREE.LineSegments(new THREE.BufferGeometry(), cellMat);
   world.add(cellLines);
   // forge: the hot metal lights its surroundings and blooms softly (one light, one sprite)
-  let heatLight = null, halo = null, kilnK = 0, kilnTo = 0;
+  let kilnK = 0, kilnTo = 0;
   const INK = new THREE.Color(TOK.ink), KILN_TEXT = new THREE.Color(TOK.kilnText);
-  if (FORGE) {
-    heatLight = new THREE.PointLight(0xffffff, 0, 0, 0);
-    halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
-    halo.renderOrder = 5;
-    world.add(heatLight, halo);
-  }
+  const heatLight = new THREE.PointLight(0xffffff, 0, 0, 0);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+  halo.renderOrder = 5;
+  world.add(heatLight, halo);
 
   // atoms: instanced spheres; the solid vibrates in the vertex shader, liquid/gas positions are CPU-driven
   const MAX = 3200;
   const PIECE_MAX = 400; // the beads of a piece of crystal (a specimen: drawn, never simulated)
-  const atomMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: FORGE ? 0.24 : 0.38, metalness: FORGE ? 0 : 0.15 });
+  const atomMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.24, metalness: 0 });
   const uni = { uTime: { value: 0 }, uAmp: { value: 0 } };
   const glowU = { uGlowCol: { value: new THREE.Color() }, uGlowK: { value: 0 }, uHot: { value: 0 }, uGlaze: { value: 0.8 }, uBody: { value: 1 }, uMirror: { value: 0 },
     uCore: { value: new THREE.Vector3() }, uCoreR: { value: 1000 }, uRimCol: { value: new THREE.Color('#FFC98A') }, uCellCol: { value: new THREE.Color(TOK.verdigris) } };
@@ -184,7 +178,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     // forge: hot beads glow brightest where they face you and darker toward the rim, whitening at the
     // core as the temperature rises, so every atom still reads as a sphere while incandescent
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uGlowCol; uniform float uGlowK; uniform float uHot; uniform vec3 uCore; uniform float uCoreR; uniform vec3 uRimCol; uniform vec3 uCellCol; uniform float uGlaze; uniform float uBody; uniform float uMirror; varying float vHi; varying vec3 vWorldP;\n' + (FORGE ? GLAZE : ''))
+      .replace('#include <common>', '#include <common>\nuniform vec3 uGlowCol; uniform float uGlowK; uniform float uHot; uniform vec3 uCore; uniform float uCoreR; uniform vec3 uRimCol; uniform vec3 uCellCol; uniform float uGlaze; uniform float uBody; uniform float uMirror; varying float vHi; varying vec3 vWorldP;\n' + GLAZE)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         #ifdef FORGE_GLOW
           // glazed beads: the same soft studio the table's tiles reflect
@@ -250,23 +244,21 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
   let spec = null; // { n, T (template, resting), bond, r, foot, lo, hi, y, yaw, piece }
   const pieceCache = new Map();
   const specQ = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
-  const specShadow = FORGE ? new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: TOK.shadow, map: contactShadowTexture(), transparent: true, opacity: 0.4, depthWrite: false, ...ON_TOP })) : null;
-  if (specShadow) { specShadow.renderOrder = 1; specShadow.visible = false; world.add(specShadow); }
-  // forge: a soft incandescent glow around every hot atom, the molten pool, the glow pooling on the
+  const specShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: TOK.shadow, map: contactShadowTexture(), transparent: true, opacity: 0.4, depthWrite: false, ...ON_TOP }));
+  specShadow.renderOrder = 1; specShadow.visible = false; world.add(specShadow);
+  // a soft incandescent glow around every hot atom, the molten pool, the glow pooling on the
   // hearth, and spokes from one atom to the neighbours it touches
-  let glow = null, pool = null, decal = null, spk = null, spokeC = -1, poolK = 0;
-  if (FORGE) {
-    glow = glowSprites(atoms, seeds, uni); world.add(glow.mesh);
-    pool = moltenPool(); world.add(pool.mesh);
-    decal = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ ...ON_TOP, map: haloTexture(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
-    decal.renderOrder = 2; world.add(decal);
-    // the unit cell made visible: depth-tested rods from one atom to each neighbour it touches
-    const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 10, 1, false); rodGeo.translate(0, 0.5, 0);
-    spk = { rods: new THREE.InstancedMesh(rodGeo, new THREE.MeshStandardMaterial({ color: TOK.ink, roughness: 0.4 }), 12) };
-    spk.rods.count = 0; spk.rods.frustumCulled = false; world.add(spk.rods);
-    atomMat.defines = { FORGE_GLOW: '' };
-  }
+  let spokeC = -1;
+  const glow = glowSprites(atoms, seeds, uni); world.add(glow.mesh);
+  const pool = moltenPool(); world.add(pool.mesh);
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ ...ON_TOP, map: haloTexture(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+  decal.renderOrder = 2; world.add(decal);
+  // the unit cell made visible: depth-tested rods from one atom to each neighbour it touches
+  const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 10, 1, false); rodGeo.translate(0, 0.5, 0);
+  const spk = { rods: new THREE.InstancedMesh(rodGeo, new THREE.MeshStandardMaterial({ color: TOK.ink, roughness: 0.4 }), 12) };
+  spk.rods.count = 0; spk.rods.frustumCulled = false; world.add(spk.rods);
+  atomMat.defines = { FORGE_GLOW: '' };
 
   // simulation state
   let P = new Float32Array(MAX * 3), Vv = new Float32Array(MAX * 3), Q = new Float32Array(MAX * 3); // positions, velocities, morph targets
@@ -335,11 +327,11 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
   }
 
   function writeMatrices() {
-    if (FORGE) updateCluster();
+    updateCluster();
     // a fluid's beads are drawn inside the glass even in the frame the vessel changes size (condensing neon
     // once showed a bead outside the wall: final review F2); the same inset as stepFluid
     const fl = !morph && current && (current.kind === 'liquid' || current.kind === 'gas');
-    const ins = FORGE ? radius + boxL[0] * 0.025 : radius, bx = boxL[0] / 2 - ins, by = boxL[1] / 2 - ins, bz = boxL[2] / 2 - ins, bf = boxL[1] / 2 - radius;
+    const ins = radius + boxL[0] * 0.025, bx = boxL[0] / 2 - ins, by = boxL[1] / 2 - ins, bz = boxL[2] / 2 - ins, bf = boxL[1] / 2 - radius;
     for (let i = 0; i < n; i++) {
       if (molN > 1) { // a molecule's atoms sit side by side in the list, around its centre, as it tumbles
         c3.set(P[3 * i], P[3 * i + 1], P[3 * i + 2]); q4.fromArray(Qr, 4 * i);
@@ -359,10 +351,10 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     atoms.count = molN * n;
     // forge: a hot gas is sparse; draw a share of the particles so it reads as atoms flying apart
     // (whole molecules, never some of a molecule's atoms without the others)
-    if (FORGE && current && current.kind === 'gas') atoms.count = molN * Math.ceil(n * 0.24); // sparse: atoms flying apart, never a cloud
+    if (current && current.kind === 'gas') atoms.count = molN * Math.ceil(n * 0.24); // sparse: atoms flying apart, never a cloud
     atoms.instanceMatrix.needsUpdate = true;
-    if (glow) glow.mesh.count = atoms.count;
-    if (FORGE) { // the glow's centre and reach follow the lump, pool or vapour
+    glow.mesh.count = atoms.count;
+    { // the glow's centre and reach follow the lump, pool or vapour
       let cx = 0, cy = 0, cz = 0; for (let i = 0; i < n; i++) { cx += P[3 * i]; cy += P[3 * i + 1]; cz += P[3 * i + 2]; }
       cx /= n || 1; cy /= n || 1; cz /= n || 1;
       let rmax = 0; for (let i = 0; i < n; i += 3) rmax = Math.max(rmax, Math.hypot(P[3 * i] - cx, P[3 * i + 1] - cy, P[3 * i + 2] - cz));
@@ -372,7 +364,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
 
   /** The specimen for a crystal we do not draw (null: draw nothing, as for an element never made in bulk). */
   function specimenFor(e, ss) {
-    if (!FORGE || ss.kind !== 'card') return null;
+    if (ss.kind !== 'card') return null;
     const room = stateAt(e, 293.15);
     const measured = room.s !== 'unknown' && !room.p; // its matter is real: only its crystal is not drawn
     if (!(ss.card === 'molecular' || ss.card === 'complex' || (ss.card === 'predicted' && measured))) return null;
@@ -404,7 +396,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
   }
   function writeSpecimen() {
     specimen.visible = !!spec;
-    if (specShadow) specShadow.visible = !!spec;
+    specShadow.visible = !!spec;
     if (!spec) { specimen.count = 0; return; }
     specQ.setFromAxisAngle(UP, 0.6 + 0.65 * Math.sin(spec.yaw)); // a gentle sway about facing the visitor
     for (let k = 0; k < spec.n; k++) {
@@ -421,15 +413,14 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
   function setBox(L) {
     boxL = L;
     box.scale.set(L[0], L[1], L[2]); glass.scale.set(L[0], L[1], L[2]);
-    if (FORGE) { // a rounded ceramic hearth, glazed, a little wider than the vessel
-      const w = L[0] * 1.32, hgt = L[1] * 0.07;
-      floor.geometry.dispose();
-      floor.geometry = roundedBox(w, hgt, w, Math.min(hgt * 0.45, w * 0.04), 3);
-      floor.scale.set(1, 1, 1); floor.position.set(0, -L[1] / 2 - hgt / 2, 0);
-      hearthShadow.scale.set(w * 1.22, 1, w * 1.22); hearthShadow.position.set(L[0] * 0.03, -L[1] / 2 - hgt - L[1] * 0.002, L[2] * 0.04);
-      glassFoot.scale.set(L[0] / 0.88, 1, L[2] / 0.88); glassFoot.position.set(0, -L[1] / 2 + L[1] * 0.001, 0); // its line falls on the glass walls
-      decal.scale.set(L[0] * 1.5, 1, L[2] * 1.5); decal.position.set(0, -L[1] / 2 + L[1] * 0.002, 0);
-    } else { floor.scale.set(L[0] * 1.25, L[1] * 0.04, L[2] * 1.25); floor.position.set(0, -L[1] / 2 - L[1] * 0.02, 0); }
+    // a rounded ceramic hearth, glazed, a little wider than the vessel
+    const w = L[0] * 1.32, hgt = L[1] * 0.07;
+    floor.geometry.dispose();
+    floor.geometry = roundedBox(w, hgt, w, Math.min(hgt * 0.45, w * 0.04), 3);
+    floor.scale.set(1, 1, 1); floor.position.set(0, -L[1] / 2 - hgt / 2, 0);
+    hearthShadow.scale.set(w * 1.22, 1, w * 1.22); hearthShadow.position.set(L[0] * 0.03, -L[1] / 2 - hgt - L[1] * 0.002, L[2] * 0.04);
+    glassFoot.scale.set(L[0] / 0.88, 1, L[2] / 0.88); glassFoot.position.set(0, -L[1] / 2 + L[1] * 0.001, 0); // its line falls on the glass walls
+    decal.scale.set(L[0] * 1.5, 1, L[2] * 1.5); decal.position.set(0, -L[1] / 2 + L[1] * 0.002, 0);
   }
   /**
    * The unit cell made visible (solid, forge): one atom a little inside the front corner and the
@@ -533,7 +524,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) mx[k] = Math.max(mx[k], Math.abs(Q[3 * i + k]));
     const side = Math.max(mx[0], mx[1], mx[2]) * 2 + 2.2 * radius;
     // forge: a wider crucible, so the melt can spread into a low pool (about 40 % of the crystal's height)
-    const vf = FORGE ? 1.6 : 1.3;
+    const vf = 1.6;
     if (!current || current.Z !== e.Z || Math.abs(side * vf - boxL[0]) / boxL[0] > 0.25) setBox([side * vf, side * vf, side * vf]);
     // stand the block on the floor
     const lift = -boxL[1] / 2 + mx[1] + radius * 1.05;
@@ -560,10 +551,10 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     const R = 0.5 / Math.sin(Math.PI / nAt);
     return Array.from({ length: nAt }, (_, k) => [R * Math.cos(ang(k)), 0, R * Math.sin(ang(k))]);
   }
-  // forge: a molecule's atoms overlap, so it reads as one joined body (the bond is about two covalent
+  // a molecule's atoms overlap, so it reads as one joined body (the bond is about two covalent
   // radii, an approximation): a pair or a tetrahedron's beads are 0.62 of a bond, a ring's 0.54 (joined,
-  // with its hole still open); the legacy look keeps its touching beads. In covalent radii:
-  const molR = nAt => (!FORGE ? 0.95 : nAt >= 6 ? 1.08 : 1.24);
+  // with its hole still open). In covalent radii:
+  const molR = nAt => (nAt >= 6 ? 1.08 : 1.24);
   function prepareFluid(e, kind) {
     const gasN = e.ph.gas ? e.ph.gas[0] : 1;
     const rc = e.f.rCov?.[0] || e.f.rVdw?.[0] * 0.6 || 120;
@@ -604,9 +595,9 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     morph = null;
     // forge: atoms from liquid to gas, never a change of scale (STYLE §6): the liquid's beads overlap a
     // little and blend into one glowing mass, and the vapour keeps them; molecules keep their touching atoms
-    if (FORGE) setAtomGeometry(molN > 1 ? rc * molR(molN) : 0.57 * dNN);
-    // a puddle with the solid's volume: radius from n particles at spacing ~d_NN in a layer ~half as high as wide
-    puddleR = FORGE ? boxL[0] * 0.44 : Math.cbrt((n * dNN ** 3) / Math.PI) * 0.9;
+    setAtomGeometry(molN > 1 ? rc * molR(molN) : 0.57 * dNN);
+    // a puddle about 40 % of the crucible's width
+    puddleR = boxL[0] * 0.44;
   }
 
   const grid = new Map();
@@ -618,7 +609,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     // the walls keep every bead inside the glass: a particle's reach is its own radius, or a molecule's
     // outermost atom (its centre tumbles freely); the forge's glass has rounded edges, so a little more
     // (the floor is flat: beads rest on it at their own reach)
-    const reach = FORGE && molN > 1 ? molSize / 2 : r, inset = FORGE ? reach + L[0] * 0.025 : r; // a visible gap from the glass: a bead never seems to pass through it (final review)
+    const reach = molN > 1 ? molSize / 2 : r, inset = reach + L[0] * 0.025; // a visible gap from the glass: a bead never seems to pass through it (final review)
     const hx = L[0] / 2 - inset, hy = L[1] / 2 - inset, hz = L[2] / 2 - inset, fy = L[1] / 2 - reach;
     if (kind === 'gas') {
       // ideal gas: straight lines, elastic walls; rescale speeds smoothly toward the current temperature
@@ -634,21 +625,21 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     } else {
       // liquid: jostling particles under gravity with short-range repulsion (keeps them about d_NN apart)
       // and a weak cohesive pull toward a puddle about the size of the melted block (a liquid keeps together)
-      const jig = Math.min(vrms, dNN * 2.5) * (FORGE ? 0.4 : 0.9); // forge: a calmer pool, no beads flung above it
+      const jig = Math.min(vrms, dNN * 2.5) * 0.4; // a calmer pool, no beads flung above it
       let cx = 0, cz = 0; for (let i = 0; i < n; i++) { cx += P[3 * i]; cz += P[3 * i + 2]; } cx /= n || 1; cz /= n || 1;
       const Rp = puddleR || boxL[0] * 0.3;
       for (let i = 0; i < n; i++) {
         const o = 3 * i;
-        Vv[o] += gauss() * jig * dt * 6; Vv[o + 1] += gauss() * jig * dt * 6 - dNN * (FORGE ? 22 : 6) * dt; Vv[o + 2] += gauss() * jig * dt * 6; // forge: it visibly slumps into a puddle
+        Vv[o] += gauss() * jig * dt * 6; Vv[o + 1] += gauss() * jig * dt * 6 - dNN * 22 * dt; Vv[o + 2] += gauss() * jig * dt * 6; // it visibly slumps into a puddle
         const rx = P[o] - cx, rz = P[o + 2] - cz, rr = Math.hypot(rx, rz);
         // forge look: the pool gathers what reaches the floor; a drop still in the air falls like rain
         // (pulling it in at every height drew the condensing vapour into a tall column)
-        const wy = FORGE ? Math.max(0, Math.min(1, 1 - (P[o + 1] + fy - dNN * 4) / (dNN * 3))) : 1;
+        const wy = Math.max(0, Math.min(1, 1 - (P[o + 1] + fy - dNN * 4) / (dNN * 3)));
         if (rr > Rp && wy > 0) { const pull = (wy * (rr - Rp) * 6 * dt) / rr; Vv[o] -= rx * pull * 4; Vv[o + 2] -= rz * pull * 4; }
         // a round pool, never the crucible's corners; only at the floor, so condensing droplets fall freely
         // and drift in (snapping them in mid-air stood them in columns on the pool's rim)
-        if (FORGE && rr > Rp * 1.02 && P[o + 1] < -fy + dNN * 3) { const f = (Rp * 1.02) / rr; P[o] = cx + rx * f; P[o + 2] = cz + rz * f; Vv[o] *= 0.5; Vv[o + 2] *= 0.5; }
-        if (FORGE && rr > 1 && wy > 0) { const sw = (wy * dNN * 2.2 * dt) / rr; Vv[o] -= rz * sw; Vv[o + 2] += rx * sw; } // a slow swirl, as in a stirred melt
+        if (rr > Rp * 1.02 && P[o + 1] < -fy + dNN * 3) { const f = (Rp * 1.02) / rr; P[o] = cx + rx * f; P[o + 2] = cz + rz * f; Vv[o] *= 0.5; Vv[o + 2] *= 0.5; }
+        if (rr > 1 && wy > 0) { const sw = (wy * dNN * 2.2 * dt) / rr; Vv[o] -= rz * sw; Vv[o + 2] += rx * sw; } // a slow swirl, as in a stirred melt
         const damp = Math.exp(-(wy > 0 ? 4 : 1.2) * dt); // less drag in the air: the drops fall, then settle
         for (let k = 0; k < 3; k++) { Vv[o + k] *= damp; P[o + k] += Vv[o + k] * dt; }
         if (P[o] > hx || P[o] < -hx) { P[o] = Math.max(-hx, Math.min(hx, P[o])); Vv[o] *= -0.3; }
@@ -680,7 +671,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
         }
       }
       // the push apart can carry a bead at the edge of the pool back through the glass: walls last
-      if (FORGE) for (let i = 0; i < 3 * n; i += 3) {
+      for (let i = 0; i < 3 * n; i += 3) {
         P[i] = Math.max(-hx, Math.min(hx, P[i])); P[i + 1] = Math.max(-fy, Math.min(hy, P[i + 1])); P[i + 2] = Math.max(-hz, Math.min(hz, P[i + 2]));
       }
     }
@@ -693,14 +684,11 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
 
   // ---- colour, glow, vibration ----------------------------------------------------------------
   function applyLook(e, kind) {
-    const pal = FORGE ? (state.cb ? pigmentCB : pigment) : state.cb ? CATEGORY_COLORS_CB : CATEGORY_COLORS;
+    const pal = state.cb ? pigmentCB : pigment;
     atomMat.color.set(pal[e.f.cat[0]]);
     const bb = blackbody(state.T);
-    const glowing = kind === 'solid' || kind === 'liquid';
-    if (FORGE) atomMat.emissive.setRGB(bb.rgb[0], bb.rgb[1], bb.rgb[2], THREE.SRGBColorSpace); // the blackbody colour is display-encoded
-    else atomMat.emissive.setRGB(bb.rgb[0], bb.rgb[1], bb.rgb[2]);
-    if (FORGE) {
-      // the room dims while the metal is hot enough to glow. The glow only grows with temperature
+    atomMat.emissive.setRGB(bb.rgb[0], bb.rgb[1], bb.rgb[2], THREE.SRGBColorSpace); // the blackbody colour is display-encoded
+    // the room dims while the metal is hot enough to glow. The glow only grows with temperature
       // (solid, liquid and the hot vapour alike): colour from Planck, brightness from the visible output.
       const g = bb.glow, on = kind !== 'card' || spec ? g : 0; // a hot specimen glows too
       const col = new THREE.Color().setRGB(bb.rgb[0], bb.rgb[1], bb.rgb[2], THREE.SRGBColorSpace);
@@ -741,13 +729,9 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
       // by day the glass edges catch more light on the cream paper; in the kiln they stay as they were
       glassMat.uniforms.uCol.value.copy(INK).lerp(KILN_TEXT, k); glassMat.uniforms.uK.value = 0.34 - 0.2 * k; glassMat.uniforms.uBase.value = 0.022 - 0.016 * k;
       glassFoot.material.opacity = 0.32 * (1 - k);
-      if (specShadow) specShadow.material.opacity = 0.4 * (1 - k);
+      specShadow.material.opacity = 0.4 * (1 - k);
       // the unit cell: verdigris atoms by day; warm-gold rims once the metal glows
       boxMat.color.copy(INK).lerp(KILN_TEXT, k); cellMat.color.copy(boxMat.color);
-    } else {
-      atomMat.emissiveIntensity = glowing ? bb.glow * 2.2 : 0;
-      key.intensity = 2.0 * (1 - 0.5 * (glowing ? bb.glow : 0));
-    }
     const ratio = data().model.lindemann[0];
     const Tm = e.ph.mp?.[0] ?? e.ph.sub?.[0];
     const rms = kind === 'solid' && Tm ? lindemannRms(state.T, Tm, dNN, ratio) : 0;
@@ -772,7 +756,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
       } else if (ss.kind === 'liquid' || ss.kind === 'gas') {
         if (prevKind !== 'liquid' && prevKind !== 'gas') prepareFluid(e, ss.kind);
         else if (ss.kind === 'gas' && prevKind === 'liquid') prepareFluid(e, 'gas');
-        else if (FORGE && ss.kind === 'liquid' && prevKind === 'gas') { // condensing: droplets rain down at different speeds, not as one block
+        else if (ss.kind === 'liquid' && prevKind === 'gas') { // condensing: droplets rain down at different speeds, not as one block
           for (let i = 0; i < n; i++) { Vv[3 * i] *= 0.3; Vv[3 * i + 2] *= 0.3; Vv[3 * i + 1] = -rand() * dNN * 6; }
         }
         atoms.visible = true;
@@ -785,7 +769,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
             : Math.max((spec.n === 1 ? 5 : 4) * spec.foot, 1.9 * (spec.hi - spec.lo)); // a lone atom: two fifths
           setBox([side, side, side]);
           spec.y = -side / 2 - spec.lo; world.userData.lift = spec.y;
-          if (specShadow) { // under it, as wide as it is, on the glaze (a polygon offset wins the depth test)
+          { // under it, as wide as it is, on the glaze (a polygon offset wins the depth test)
             const w = 2 * spec.foot * 1.35;
             specShadow.scale.set(w, 1, w); specShadow.position.set(0, -side / 2 + side * 0.001, 0);
           }
@@ -808,11 +792,11 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
 
   function frameGoal() {
     const fov = freeFov();
-    const R = Math.hypot(...boxL) * (FORGE ? 0.57 : 0.62);
+    const R = Math.hypot(...boxL) * 0.57;
     const r = R / Math.sin(Math.min(fov.v, fov.h) / 2);
     E.camera.near = R / 200; E.camera.far = R * 50; E.camera.updateProjectionMatrix();
     E.rig.lim = { rMin: R * 0.4, rMax: R * 12, phiMin: 0.15, phiMax: 1.55 };
-    return { target: new THREE.Vector3(0, -boxL[1] * (FORGE ? 0.12 : 0.05), 0), r, theta: FORGE ? 0.6 : 0.65, phi: FORGE ? 1.04 : 1.12 };
+    return { target: new THREE.Vector3(0, -boxL[1] * 0.12, 0), r, theta: 0.6, phi: 1.04 };
   }
   function frame(dur = state.reduced ? 0 : 0.7) { E.rig.flyTo(frameGoal(), dur); }
 
@@ -821,7 +805,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
     scene,
     init() {},
     enter() { phaseKey = ''; element = 0; kilnK = 0; kilnTo = -1; sync(true); },
-    exit() { setContinuous(CK, false); kilnK = 0; if (FORGE && hooks.onKiln) hooks.onKiln(false); E.camera.near = 0.05; E.camera.far = 3000; E.camera.updateProjectionMatrix(); },
+    exit() { setContinuous(CK, false); kilnK = 0; if (hooks.onKiln) hooks.onKiln(false); E.camera.near = 0.05; E.camera.far = 3000; E.camera.updateProjectionMatrix(); },
     /** The end of the scale dive: start inside the crystal, then draw back to see the whole lump. */
     diveIn(dur = 1.1) {
       const g = frameGoal();
@@ -836,7 +820,7 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
       if (E.active !== view) return false;
       t += dt; uni.uTime.value = t;
       const e = byZ(state.Z);
-      if (FORGE && Math.abs(kilnK - Math.max(0, kilnTo)) > 1e-3) { // the room dims and returns over ~600 ms
+      if (Math.abs(kilnK - Math.max(0, kilnTo)) > 1e-3) { // the room dims and returns over ~600 ms
         kilnK += Math.sign(Math.max(0, kilnTo) - kilnK) * Math.min(Math.abs(Math.max(0, kilnTo) - kilnK), dt / 0.6);
         applyLook(e, current ? current.kind : 'solid');
         if (!atoms.visible || state.reduced) return true;
@@ -861,11 +845,11 @@ export function createSampleView(hooks, { look = 'legacy' } = {}) {
       }
       if (current && (current.kind === 'liquid' || current.kind === 'gas') && !state.reduced) {
         // keep the fluid near wall-clock time when frames are slow (up to 2 steps of 1/30 s; one at 60 fps)
-        let rem = FORGE ? Math.min(dt, 2 / 30) : Math.min(dt, 1 / 30); // at most two steps: slow frames must not get slower
+        let rem = Math.min(dt, 2 / 30); // at most two steps: slow frames must not get slower
         while (rem > 1e-4) { const hstep = Math.min(rem, 1 / 30); stepFluid(hstep, current.kind, e); rem -= hstep; }
         writeMatrices();
       }
-      if (pool) pool.mesh.visible = false; // the melt is drawn as its atoms (continuity from solid to gas)
+      pool.mesh.visible = false; // the melt is drawn as its atoms (continuity from solid to gas)
       if (spec && !state.reduced) { spec.yaw += dt * 0.45; writeSpecimen(); return true; }
       return atoms.visible && !state.reduced;
     },

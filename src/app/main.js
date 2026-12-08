@@ -2,8 +2,8 @@
 // Places (redesign): home = the table (places/home.js) with the element card (places/elementCard.js).
 // The card's doors lead into the deep places: the atom (places/atom.js), the forge (places/heat.js) or the
 // sample place (places/sample.js, view 'hold'), patterns and side by side (places/patterns.js, compare.js).
-// The legacy sample view (view 'sample', dark stage, body.legacy) is no longer reachable: its links are
-// redirected at boot (below); carbon's diamond lives in Side by side (DECISIONS.md, finishing pass 2).
+// The old sample view (view 'sample') is not built: its links are redirected at boot (below).
+// Carbon's diamond lives in Side by side (DECISIONS.md, finishing pass 2).
 import * as THREE from 'three';
 import { loadData, bySym, byZ, elements, name, altName } from './data.js';
 import { state, set, on, readHash, initHash, LAYOUTS } from './state.js';
@@ -13,13 +13,11 @@ import { createTableView } from './views/table.js';
 import { createAtomView } from './views/atom.js';
 import { buildAtom } from './places/atom.js';
 import { createSampleView } from './views/sample.js';
-import { buildSampleUI } from './ui/samplePanel.js';
 import { buildPatterns } from './places/patterns.js';
 import { createCompareView } from './views/compare.js';
 import { defaultPartner, twoForms } from './ui/comparePanel.js';
 import { buildCompare } from './places/compare.js';
 import { buildShell } from './ui/shell.js';
-import { buildSheet } from './ui/sheet.js';
 import { buildHome } from './places/home.js';
 import { buildElementCard } from './places/elementCard.js';
 import { buildHeat, forgeable } from './places/heat.js';
@@ -68,18 +66,12 @@ function boot() {
   E.rig.reduced = state.reduced;
   const ui = document.getElementById('ui');
 
-  // ---- legacy views (rebuilt later against the same tokens and kit) ----------------------------------
   const shell = buildShell();
-  const sheet = buildSheet(shell.right, { onView: v => set({ view: v }) });
-  const sampleUI = buildSampleUI(ui, shell.left);
   const patterns = buildPatterns(ui);
   const sideBySide = buildCompare(ui, { onBack: () => goBack(), onLayout: () => updateSafe() });
   const atom = createAtomView({ onBuilt: info => atomPlace.onBuilt(info) });
-  const sample = createSampleView({
-    onState: info => { if (state.view === 'sample') sampleUI.render(info); },
-    onEvent: (a, b, e) => { if (state.view === 'sample') sampleUI.onEvent(a, b, e); },
-  });
-  // the forge (Hold a piece · heat it): the same simulation in the porcelain look, with its own chrome
+  // the forge (Hold a piece · heat it) and the sample place (liquids, gases, honest cards):
+  // one simulation, two instances
   const kilnEl = h('div', { id: 'kiln', 'aria-hidden': 'true' });
   const glEl = document.getElementById('gl'); glEl.parentNode.insertBefore(kilnEl, glEl); // under the transparent canvas
   const diveEl = h('div', { id: 'dive', 'aria-hidden': 'true' });
@@ -87,12 +79,11 @@ function boot() {
   const forge = createSampleView({
     onEvent: (a, b, e) => { if (state.view === 'heat') heat.onEvent(a, b, e); },
     onKiln: on => { document.body.classList.toggle('kiln', on && state.view === 'heat'); if (on) heat.onKiln(on); },
-  }, { look: 'forge' });
-  // the sample place (Hold a sample · cool or heat it): the forge's look for liquids, gases and the
-  // honest cards (places/sample.js), on its own instance of the forge view
+  });
+  // the sample place (Hold a sample · cool or heat it): places/sample.js, on its own instance
   const holdView = createSampleView({
     onKiln: on => { document.body.classList.toggle('kiln', on && state.view === 'hold'); if (on) holdPlace.onKiln(on); },
-  }, { look: 'forge' });
+  });
 
   // ---- home: the table, its chrome and the element card ----------------------------------------------
   let interacted = false, hintTimer = 0, breathTimer = 0;
@@ -123,7 +114,7 @@ function boot() {
     onDoor: (v, Z2) => {
       if (v === 'sample') { diveInto(forgeable(byZ(state.Z)) ? 'heat' : 'hold'); return; } // the wow path; the sample place for the rest
       if (v === 'atom') { diveInto('atom'); return; } // into the tile, out through the atom's shells
-      set({ view: v, ...(v === 'compare' ? { Z2 } : {}), ...(v === 'sample' ? { T: 293.15, allotrope: null } : {}) });
+      set({ view: v, ...(v === 'compare' ? { Z2 } : {}) });
     },
     onPattern: prop => set({ view: 'trends', prop }),
     defaultPartner,
@@ -131,7 +122,6 @@ function boot() {
   });
   registerView('table', table);
   registerView('atom', atom);
-  registerView('sample', sample);
   registerView('heat', forge);
   registerView('hold', holdView);
   const heat = buildHeat(ui, { onInteract: () => {}, onLayout: () => updateSafe() });
@@ -195,30 +185,13 @@ function boot() {
     diveEl.classList.remove('on');
   }
 
-  // ---- legacy panels per view --------------------------------------------------------------------
-  const leftPanels = { sample: { panel: sampleUI.panel, render: () => sampleUI.render() } };
-  function renderLegacy() {
-    const v = state.view;
-    for (const [k, p] of Object.entries(leftPanels)) if (k !== v && p.panel.parentNode) p.panel.remove();
-    sampleUI.show(v === 'sample');
-    if (leftPanels[v]) {
-      const p = leftPanels[v];
-      if (!p.panel.parentNode) shell.left.append(p.panel);
-      p.render();
-    }
-    if (v !== 'table' && v !== 'heat' && v !== 'hold' && v !== 'atom' && v !== 'trends' && v !== 'compare') sheet.render();
-  }
   function applyPlace() {
-    const homeNow = state.view === 'table', heatNow = state.view === 'heat', holdNow = state.view === 'hold', atomNow = state.view === 'atom', ownNow = state.view === 'trends' || state.view === 'compare';
-    document.body.classList.toggle('legacy', !homeNow && !heatNow && !holdNow && !atomNow && !ownNow);
+    const homeNow = state.view === 'table', heatNow = state.view === 'heat', holdNow = state.view === 'hold', atomNow = state.view === 'atom';
     document.body.classList.toggle('place-home', homeNow);
     document.body.classList.toggle('place-heat', heatNow);
     document.body.classList.toggle('place-hold', holdNow);
     document.body.classList.toggle('place-atom', atomNow);
     if (!heatNow && !holdNow && !atomNow) document.body.classList.remove('kiln'); // the kiln: heat it, a glowing sample, its light
-    const own = homeNow || heatNow || holdNow || atomNow || ownNow; // places with their own chrome: no legacy panels
-    shell.left.hidden = own; shell.right.hidden = own;
-    document.querySelector('.mobile-bar').hidden = own;
     heat.show(heatNow);
     holdPlace.show(holdNow);
     atomPlace.show(atomNow);
@@ -227,14 +200,14 @@ function boot() {
     if (homeNow && state.card) { if (!card.isOpen()) card.open(); else card.render(); }
     if (!homeNow && card.isOpen()) card.close();
   }
-  function renderAll() { shell.relabel(); home.render(); renderLegacy(); applyPlace(); if (card.isOpen()) card.render(); }
+  function renderAll() { home.render(); applyPlace(); if (card.isOpen()) card.render(); }
 
   on(ch => {
     if (('view' in ch || 'Z' in ch) && state.view === 'compare' && (!state.Z2 || (state.Z2 === state.Z && !twoForms(state.Z)))) set({ Z2: defaultPartner(state.Z) }, { silent: true });
     if ('lens' in ch) Object.assign(state, lensPatch(state.lens)); // (already set by the chip; keeps hash loads consistent)
     if ('lang' in ch) setLang(state.lang);
     if ('reduced' in ch) { document.body.classList.toggle('reduced', state.reduced); E.rig.reduced = state.reduced; }
-    if ('view' in ch) { switchView(state.view); shell.closePanels(); home.closeMenu(); }
+    if ('view' in ch) { switchView(state.view); home.closeMenu(); }
     for (const v of Object.values(E.views)) if (v.ready && v.onState) v.onState(ch);
     home.onState(ch);
     heat.onState(ch);
@@ -243,12 +216,7 @@ function boot() {
     patterns.onState(ch);
     sideBySide.onState(ch);
     if ('lang' in ch || 'view' in ch) renderAll();
-    else {
-      const legacyNow = state.view !== 'table' && state.view !== 'heat' && state.view !== 'hold' && state.view !== 'atom' && state.view !== 'trends' && state.view !== 'compare';
-      if (legacyNow && ['prop', 'log', 'layout', 'cb', 'T', 'Z', 'Z2', 'density', 'orbital', 'surf', 'tier', 'allotrope', 'trendLine', 'cmpR'].some(k => k in ch)) renderLegacy();
-      if (legacyNow && ['Z', 'more', 'cb', 'T'].some(k => k in ch)) sheet.render();
-      if (state.view === 'table' && state.card && ['Z', 'cb'].some(k => k in ch)) card.render();
-    }
+    else if (state.view === 'table' && state.card && ['Z', 'cb'].some(k => k in ch)) card.render();
     if ('view' in ch) { applyPlace(); updateSafe(); }
     invalidate();
   });
@@ -265,7 +233,7 @@ function boot() {
       if (state.view === 'hold' && holdPlace.aboutOpen()) { holdPlace.closeAbout(); return; }
       if (state.view === 'heat' && heat.aboutOpen()) { heat.closeAbout(); return; }
       if (state.view !== 'table' || state.card) { goBack(); return; }
-      shell.closePanels(); return;
+      return;
     }
     if (shell.modalOpen()) return;
     firstTouch();
@@ -318,20 +286,16 @@ function boot() {
       else setSafe({ left: 0, right: ab ? W - ab.left + 12 : 0, top: tb.bottom + 8, bottom: H - pr.top + 12 });
       return;
     }
-    if (isPhone()) { setSafe({ left: 0, right: 0, top: tb.bottom + 4, bottom: 64 }); return; }
-    const L = shell.left.getBoundingClientRect(), R = shell.right.getBoundingClientRect();
-    const show = el => !el.hidden && getComputedStyle(el).display !== 'none' && el.children.length;
-    setSafe({ left: show(shell.left) ? L.right + 8 : 0, right: show(shell.right) ? W - R.left + 8 : 0, top: tb.bottom + 6, bottom: 0 });
+    setSafe({ left: 0, right: 0, top: tb.bottom + 6, bottom: 0 });
   }
   const ro = new ResizeObserver(() => updateSafe());
-  for (const el of [shell.left, shell.right, home.top, home.bottom, home.head, card.el, heat.panel, heat.about.el, holdPlace.panel, holdPlace.about.el, atomPlace.el, atomPlace.band]) ro.observe(el);
+  for (const el of [home.top, home.bottom, home.head, card.el, heat.panel, heat.about.el, holdPlace.panel, holdPlace.about.el, atomPlace.el, atomPlace.band]) ro.observe(el);
   window.addEventListener('resize', () => { home.render(); updateSafe(); });
 
   renderAll();
   updateSafe();
   switchView(state.view);
   if (state.view === 'table' && state.card) table.focus(state.Z, 0);
-  if (!isPhone() && state.view !== 'table' && state.view !== 'heat' && state.view !== 'hold' && state.view !== 'atom') shell.openPanel('right');
 
   // first five seconds: a light sweep, iron breathes, a "Try iron" tag after 4 s without a touch
   const loading = document.getElementById('loading');

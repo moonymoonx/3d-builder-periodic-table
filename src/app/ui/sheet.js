@@ -1,36 +1,13 @@
-// Data sheet: element header, kid-first summary, ~30 sourced facts ("More" for adults).
+// Sourced facts for the element card's "All numbers & sources".
 // Every value is a button: tap it to see its source, note, flags and what other sources say.
-import { h, replace, clear, isPhone } from '../dom.js';
-import { t, getLang, fmtNum, cap } from '../i18n.js';
-import { state, set } from '../state.js';
-import { data, byZ, name, altName, fmtField, fmtTemp, stateAt, outerZeff } from '../data.js';
-import { CATEGORY_COLORS, CATEGORY_COLORS_CB } from '../palette.js';
-import { showSource, closeSource } from './source.js';
+import { h } from '../dom.js';
+import { t, getLang, fmtNum } from '../i18n.js';
+import { fmtField, stateAt, outerZeff } from '../data.js';
+import { showSource } from './source.js';
 
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 export const prettyConfig = s => String(s).replace(/([spdf])(\d+)/g, (_, l, n) => l + n.split('').map(c => SUP[c]).join(''));
 export const prettyTerm = s => String(s).replace(/^(\d+)([A-Z])(\*?)<?([\d/]+)>?$/, (_, m, L, odd, J) => `${m.split('').map(c => SUP[c]).join('')}${L}${odd ? '°' : ''}${J.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]).replace('/', '⁄')}`);
-
-/** Kid-first summary sentences generated from the data (our own words). */
-export function summary(e) {
-  const nm = name(e);
-  let s = t(e.Z === 1 ? 'sum.proton1' : 'sum.protons', { name: nm, Z: e.Z });
-  const A = e.f.nucA?.[0];
-  if (A) s += A - e.Z === 0 ? t('sum.neutron0') : A - e.Z === 1 ? t('sum.neutron1') : t('sum.neutrons', { N: A - e.Z });
-  const st = stateAt(e, 293.15);
-  if (st.s !== 'unknown') s += t(st.p ? 'sum.stateP' : 'sum.state', { state: t('state.' + st.s) });
-  const ph = e.ph;
-  if (ph.noSolid) s += t('sum.nosolid', { bp: fmtTemp(ph.bp?.[0]) });
-  else if (ph.sub) s += t('sum.sublimes', { sub: fmtTemp(ph.sub[0]) });
-  else if (ph.mp?.[0] != null && ph.bp?.[0] != null) s += t('sum.melts', { mp: fmtTemp(ph.mp[0]), bp: fmtTemp(ph.bp[0]) });
-  else if (ph.mp?.[0] != null) s += t('sum.meltsOnly', { mp: fmtTemp(ph.mp[0]) });
-  const cat = t('cat.' + e.f.cat[0]).toLowerCase();
-  const a = /^[aeiou]/i.test(cat) ? 'an' : 'a';
-  s += e.f.group[0] ? t('sum.family', { a, cat, g: e.f.group[0], p: e.f.period[0] }) : t('sum.familyF', { a, cat, p: e.f.period[0] });
-  if (e.f.madelung[0] === 'exception') s += t('sum.exception');
-  if (e.lat.kind === 'predicted' && e.Z >= 100) s += t('sum.fewAtoms');
-  return s;
-}
 
 /** A sourced value as a button: tap it to see its source, notes and other sources. */
 export const valueBtn = (label, v, e, text) => {
@@ -87,38 +64,4 @@ export function rowsFor(e) {
   // no "glow colour" swatch: mixed from 8 lines it contradicts known lamp colours (neon came out green)
   add('lines', lv, { more: true, text: ln.none ? t('lines.none') : t('lines.count', { n: ln.n, k: ln.v.length }) });
   return rows;
-}
-
-export function buildSheet(container, { onView }) {
-  const panel = h('section', { class: 'panel', 'aria-label': t('sh.data') });
-  container.append(panel);
-  const openSource = (btn, label, v, e) => showSource(btn, label, v, e);
-  const closePop = closeSource;
-
-
-
-  function render() {
-    closePop();
-    const e = byZ(state.Z);
-    const pal = state.cb ? CATEGORY_COLORS_CB : CATEGORY_COLORS;
-    const alt = altName(e);
-    const head = h('div', { class: 'el-head' },
-      h('div', { class: 'el-sym', style: { background: pal[e.f.cat[0]] } }, h('small', null, String(e.Z)), e.sym),
-      h('div', { class: 'el-name' }, h('b', null, name(e)), alt ? h('span', null, alt) : null, h('span', null, t('cat.' + e.f.cat[0]))),
-      h('div', { class: 'nav' },
-        h('button', { 'aria-label': t('sh.prev'), onclick: () => set({ Z: e.Z > 1 ? e.Z - 1 : 118 }) }, '‹'),
-        h('button', { 'aria-label': t('sh.next'), onclick: () => set({ Z: e.Z < 118 ? e.Z + 1 : 1 }) }, '›')));
-    const cta = h('div', { class: 'cta' },
-      h('button', { class: 'btn primary', onclick: () => onView('atom') }, t('sh.atom')),
-      h('button', { class: 'btn', onclick: () => onView('sample') }, t('sh.sample')),
-      h('button', { class: 'btn', onclick: () => onView('compare') }, t('sh.compare')));
-    const dl = h('dl', { class: 'facts' });
-    for (const r of rowsFor(e)) {
-      if (r.more && !state.more) continue;
-      dl.append(h('dt', null, r.label), h('dd', null, valueBtn({ key: r.key, text: r.label }, r.v, e, r.text), r.extra || null));
-    }
-    replace(panel, head, h('p', { class: 'summary' }, summary(e)), cta, h('p', { class: 'hint', style: { padding: '0 14px' } }, t('sh.tap')), dl,
-      h('button', { class: 'btn more-toggle', onclick: () => set({ more: !state.more }) }, state.more ? t('sh.less') : t('sh.more')));
-  }
-  return { render, panel, closePop };
 }
