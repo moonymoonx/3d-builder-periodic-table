@@ -1,9 +1,6 @@
-// Wording for the sample place (PARALLEL.md: owned by the "sample" session). English first; Vietnamese
-// drafts for moony's review. Numbers are never written here: {placeholders} are filled from the data.
-// Keys use the prefix "sample." so they can never collide with another place's keys.
-// Vietnamese sentences use the 13 familiar GDPT-2018 names (thủy ngân, nitơ, lưu huỳnh…) and the IUPAC
-// name otherwise (DECISIONS.md).
+// Wording for the sample place. English first; Vietnamese is a draft for moony's review.
 import { STRINGS } from '../i18n.js';
+import { pmGlossPlural } from './unit-gloss.js';
 
 const EN = {
   'sample.label': 'Hold a sample', 'sample.thermo': 'Temperature',
@@ -11,7 +8,6 @@ const EN = {
   // below room temperature the way up is warming, not heating
   'sample.cool': '◀\u2009\u00a0Cool it', 'sample.heat': 'Heat it ▶', 'sample.warm': 'Warm it ▶',
   'sample.pause': 'Pause ❚❚', 'sample.room': 'Room temperature', 'sample.roomShort': 'Back to {T}', 'sample.about': 'About this sample',
-  // the readout's second line
   'sample.word.solidCn': 'solid · {cn} neighbours each', 'sample.word.solidCard': 'solid · crystal not drawn',
   'sample.word.solidPiece': 'solid · a piece of its crystal', 'sample.cap.pieceShown': 'A small piece is shown.',
   'sample.cap.piece': '{at}: a crystal of {what}, each in the place where it was measured. A small piece is shown.',
@@ -21,7 +17,6 @@ const EN = {
   'sample.d.piece': 'Where its atoms sit', 'sample.d.pieceV': 'measured by crystallographers at {T}', 'sample.d.pieceV0': 'measured by crystallographers',
   'sample.word.solidMol': 'solid · one molecule shown', 'sample.word.solidAtom': 'solid · one atom shown',
   'sample.word.liquid': 'liquid', 'sample.word.gas': 'gas · about {v}',
-  // what fills the vessel
   'sample.what.atoms': 'atoms', 'sample.what.single': 'single atoms',
   'sample.what.pairs': 'pairs of {name} atoms ({f})', 'sample.what.tetra': 'little pyramids, each 4 {name} atoms ({f})',
   'sample.what.rings': 'rings of {n} {name} atoms ({f})', 'sample.what.molShort': 'molecules',
@@ -96,7 +91,6 @@ const EN = {
   'sample.door.liquid': 'Freeze it at {mp}, boil it at {bp}',
   'sample.door.card': 'Melt it at {T} (its crystal is not drawn)', 'sample.door.cardSub': 'Turn it to gas at {T} (its crystal is not drawn)',
   'sample.door.never': 'Why nobody has held a piece', 'sample.door.neverSub': 'Too little has ever been made at once',
-  // "About this sample": every number with its source, the science one tap deeper
   'sample.d.title': 'About this sample', 'sample.d.close': 'Close', 'sample.d.tap': 'Tap a value to see where it comes from.',
   'sample.d.hook.gas': 'The hotter a gas, the faster its particles fly: their typical speed grows with the square root of the temperature.',
   'sample.d.hook.liquid': 'In a liquid the particles still touch, as in a solid, but nothing holds them in a pattern, so it flows.',
@@ -108,7 +102,7 @@ const EN = {
   'sample.d.pattern': 'Atomic pattern · crystal structure', 'sample.d.cell': 'Repeating box · unit cell', 'sample.d.perCell': 'Atoms in each box',
   'sample.gloss.fcc': 'a cube with an atom at each corner and one on each face', 'sample.gloss.bcc': 'a cube with an atom at each corner and one in the middle',
   'sample.gloss.hcp': 'layers of atoms, each nested in the hollows of the one below', 'sample.gloss.rh': 'a slanted cube', 'sample.gloss.sc': 'a cube with an atom at each corner',
-  'sample.d.cellSub': 'its sides, in picometres (trillionths of a metre)', 'sample.d.cellSubHex': 'its sides, in picometres (trillionths of a metre): a across, c up',
+  'sample.d.cellSub': `its sides, in picometres (${pmGlossPlural.en})`, 'sample.d.cellSubHex': `its sides, in picometres (${pmGlossPlural.en}): a across, c up`,
   'sample.d.cellAt': 'measured at {c}', 'sample.d.cellAtTP': 'measured at the triple point, the one temperature and pressure at which solid, liquid and gas can coexist',
   'sample.d.cellRhV': 'sides of {a} pm, corners of {ang}°', 'sample.d.cellRhN': 'computed in this project from the measured hexagonal cell (a = {ha} pm, c = {hc} pm): sides √(a²/3 + c²/9), corner angle from cos α = (2c² − 3a²) / (2c² + 6a²)',
   'sample.d.perCellRhN': 'the measured hexagonal cell holds {k3} atoms, three slanted cubes’ worth', 'sample.d.hex': 'Measured on hexagonal axes', 'sample.d.hexV': 'a = {a} pm, c = {c} pm, {k} atoms', 'sample.d.hexSub': 'the same crystal, as crystallographers list it',
@@ -229,7 +223,7 @@ const VI = {
   'sample.d.pattern': 'Kiểu sắp xếp · cấu trúc tinh thể', 'sample.d.cell': 'Ô lặp lại · ô mạng cơ sở', 'sample.d.perCell': 'Số nguyên tử mỗi ô',
   'sample.gloss.fcc': 'hình lập phương có nguyên tử ở mỗi đỉnh và ở tâm mỗi mặt', 'sample.gloss.bcc': 'hình lập phương có nguyên tử ở mỗi đỉnh và một ở tâm',
   'sample.gloss.hcp': 'các lớp nguyên tử, lớp trên nằm trong chỗ trũng của lớp dưới', 'sample.gloss.rh': 'hình lập phương bị nghiêng', 'sample.gloss.sc': 'hình lập phương có nguyên tử ở mỗi đỉnh',
-  'sample.d.cellSub': 'độ dài các cạnh, tính bằng picômét (phần nghìn tỉ mét)', 'sample.d.cellSubHex': 'độ dài các cạnh, tính bằng picômét (phần nghìn tỉ mét): a ngang, c đứng',
+  'sample.d.cellSub': `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi})`, 'sample.d.cellSubHex': `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi}): a ngang, c đứng`,
   'sample.d.cellAt': 'đo ở {c}', 'sample.d.cellAtTP': 'đo ở điểm ba pha, nhiệt độ và áp suất duy nhất mà ở đó chất rắn, lỏng và khí cùng tồn tại',
   'sample.d.cellRhV': 'cạnh {a} pm, góc {ang}°', 'sample.d.cellRhN': 'tính trong dự án này từ ô lục giác đã đo (a = {ha} pm, c = {hc} pm): cạnh √(a²/3 + c²/9), góc từ cos α = (2c² − 3a²) / (2c² + 6a²)',
   'sample.d.perCellRhN': 'ô lục giác đã đo chứa {k3} nguyên tử, bằng ba hình lập phương nghiêng', 'sample.d.hex': 'Đo theo trục lục giác', 'sample.d.hexV': 'a = {a} pm, c = {c} pm, {k} nguyên tử', 'sample.d.hexSub': 'cùng tinh thể đó, theo cách các nhà tinh thể học ghi',

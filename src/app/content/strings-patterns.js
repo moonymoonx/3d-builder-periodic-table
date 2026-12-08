@@ -1,10 +1,9 @@
-// Wording for the patterns place (PARALLEL.md: owned by the "patterns" session). English first; Vietnamese
-// drafts for moony's review. Numbers are never written here: {placeholders} are filled from the data.
-// Keys use the prefix "patterns." so they can never collide with another place's keys.
-// Each chart opens with a question that answers "why should I care?", then a plain answer; the jargon is
-// a caption after the plain name (STYLE.md §4). Element names inside sentences come from the data, except
-// in a hook about one particular element (tungsten, helium…), whose premise tests/patterns.test.mjs checks.
+// Wording for the patterns place. English first; Vietnamese is a draft for moony's review.
+// Each chart opens with a question, then a plain answer; the jargon is a caption after the plain name
+// (STYLE.md §4). Element names inside sentences come from the data, except in a hook about one
+// particular element (tungsten, helium…), whose premise tests/patterns.test.mjs checks.
 import { STRINGS } from '../i18n.js';
+import { pmGloss } from './unit-gloss.js';
 
 const EN = {
   'patterns.label': 'Patterns across the table', 'patterns.eyebrow': 'Patterns across the table',
@@ -63,7 +62,7 @@ const EN = {
 
   'patterns.rCov.q': 'Why do atoms get smaller as you go right?',
   'patterns.rCov.a': 'Each step to the right adds a proton, and the stronger pull draws the electrons closer. A new row adds a new shell of electrons, so it starts big again.',
-  'patterns.rCov.axis': 'Atom size', 'patterns.rCov.unit': 'pm', 'patterns.rCov.cap': 'covalent radius (Cordero 2008); a picometre is a trillionth of a metre',
+  'patterns.rCov.axis': 'Atom size', 'patterns.rCov.unit': 'pm', 'patterns.rCov.cap': `covalent radius (Cordero 2008); a picometre is ${pmGloss.en}`,
   'patterns.rCov.c.start': 'Each row starts big…', 'patterns.rCov.c.shrink': '…and shrinks across it', 'patterns.rCov.c.smallest': '{name}, the smallest: {v}',
 
   'patterns.rVdw.q': 'How big are atoms when they only touch?',
@@ -213,7 +212,7 @@ const VI = {
 
   'patterns.rCov.q': 'Vì sao nguyên tử nhỏ dần khi đi sang phải?',
   'patterns.rCov.a': 'Mỗi bước sang phải thêm một proton, lực hút mạnh hơn kéo các electron lại gần. Sang hàng mới có thêm một lớp electron, nên nguyên tử lại to ra.',
-  'patterns.rCov.axis': 'Kích thước nguyên tử', 'patterns.rCov.unit': 'pm', 'patterns.rCov.cap': 'bán kính cộng hóa trị (Cordero 2008); một picomet là một phần nghìn tỉ mét',
+  'patterns.rCov.axis': 'Kích thước nguyên tử', 'patterns.rCov.unit': 'pm', 'patterns.rCov.cap': `bán kính cộng hóa trị (Cordero 2008); một picomet là ${pmGloss.vi}`,
   'patterns.rCov.c.start': 'Mỗi hàng bắt đầu bằng nguyên tử lớn…', 'patterns.rCov.c.shrink': '…rồi nhỏ dần', 'patterns.rCov.c.smallest': '{name}, nhỏ nhất: {v}',
 
   'patterns.rVdw.q': 'Nguyên tử lớn cỡ nào khi chỉ chạm nhau?',

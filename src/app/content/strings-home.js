@@ -1,7 +1,6 @@
-// Wording for the redesigned places (home table, lenses, element card, menu). English first;
-// Vietnamese is a draft for moony's review. Numbers are never written here: {placeholders} are filled
-// from the data when the text is shown.
+// Wording for the home table, lenses, element card, and menu. English first; Vietnamese is a draft for moony's review.
 import { STRINGS } from '../i18n.js';
+import { pmGloss } from './unit-gloss.js';
 
 const EN = {
   'home.word': 'Periodic Table', 'home.wordSub': '',
@@ -85,7 +84,7 @@ const EN = {
   'forge.cool': '◀ Cool it', 'forge.roomShort': 'Back to {T}', 'forge.about': 'About this sample',
   'forge.d.now': 'At this temperature', 'forge.d.nowN': 'from the melting and boiling points at normal pressure',
   'forge.d.mp': 'Melts at', 'forge.d.bp': 'Boils at', 'forge.d.pattern': 'How its atoms are stacked', 'forge.d.patternN': 'the crystal\'s pattern; the atoms\' places in it come from this source',
-  'forge.d.cell': 'Side of the box that repeats', 'forge.d.cellSub': 'a picometre (pm) is a trillionth of a metre', 'forge.d.measuredAt': 'measured at {c}',
+  'forge.d.cell': 'Side of the box that repeats', 'forge.d.cellSub': `a picometre (pm) is ${pmGloss.en}`, 'forge.d.measuredAt': 'measured at {c}',
   'forge.d.neighbours': 'Neighbours each atom touches', 'forge.d.neighboursV': '{cn}, each {d}\u00a0pm away', 'forge.d.neighboursN': 'computed from the box and the atoms\' places in it',
   'forge.d.wobble': 'How far each atom shakes', 'forge.d.wobbleV': 'about {p}\u00a0% of the way to a neighbour',
   'forge.d.note': 'The atoms are drawn as beads, and their shaking and flight are slowed down so you can follow them. The glow\'s colour comes from the temperature (Planck\'s law).',
@@ -93,7 +92,7 @@ const EN = {
   'forge.start': '{name} at room temperature: every atom touches [[{cn} neighbours]] (in green around the dark one). Drag the thermometer to heat it.',
   'forge.gas': 'gas · about {v}',
   // plain words for units (BIPM SI Brochure; RESEARCH.md › Answers, units)
-  'units.pm': 'pm: a picometre, a trillionth of a metre', 'units.eV': 'eV: an electronvolt, the energy one electron gains crossing 1 volt: a tiny amount, sized for single atoms',
+  'units.pm': `pm: a picometre, ${pmGloss.en}`, 'units.eV': 'eV: an electronvolt, the energy one electron gains crossing 1 volt: a tiny amount, sized for single atoms',
   'units.nm': 'nm: a nanometre, a billionth of a metre; light waves are about 380–750 nm long',
   'forge.startPlain': '{name} at room temperature, its atoms in their measured pattern. Drag the thermometer to heat it.',
   'forge.glow': 'Hot enough to glow: the colour comes from the temperature itself.',
@@ -198,14 +197,14 @@ const VI = {
   'forge.cool': '◀ Làm lạnh', 'forge.roomShort': 'Về {T}', 'forge.about': 'Về mẫu này',
   'forge.d.now': 'Ở nhiệt độ này', 'forge.d.nowN': 'suy ra từ nhiệt độ nóng chảy và sôi ở áp suất thường',
   'forge.d.mp': 'Nóng chảy ở', 'forge.d.bp': 'Sôi ở', 'forge.d.pattern': 'Cách các nguyên tử xếp', 'forge.d.patternN': 'kiểu tinh thể; vị trí các nguyên tử lấy từ nguồn này',
-  'forge.d.cell': 'Cạnh của khối lặp lại', 'forge.d.cellSub': 'một picômét (pm) là một phần nghìn tỉ mét', 'forge.d.measuredAt': 'đo ở {c}',
+  'forge.d.cell': 'Cạnh của khối lặp lại', 'forge.d.cellSub': `một picômét (pm) là ${pmGloss.vi}`, 'forge.d.measuredAt': 'đo ở {c}',
   'forge.d.neighbours': 'Số nguyên tử chạm vào mỗi nguyên tử', 'forge.d.neighboursV': '{cn}, mỗi nguyên tử cách {d}\u00a0pm', 'forge.d.neighboursN': 'tính từ khối lặp lại và vị trí các nguyên tử trong đó',
   'forge.d.wobble': 'Mỗi nguyên tử rung xa bao nhiêu', 'forge.d.wobbleV': 'khoảng {p}\u00a0% quãng đường tới nguyên tử bên cạnh',
   'forge.d.note': 'Các nguyên tử được vẽ thành những hạt tròn; sự rung và bay của chúng được làm chậm lại để bạn theo dõi. Màu phát sáng đến từ nhiệt độ (định luật Planck).',
   'forge.label': 'Nhiệt độ', 'forge.play': 'Nung lên ▶', 'forge.pause': 'Tạm dừng ❚❚', 'forge.again': 'Nung lại ▶', 'forge.room': 'Nhiệt độ phòng',
   'forge.start': '{name} ở nhiệt độ phòng: mỗi nguyên tử chạm [[{cn} nguyên tử bên cạnh]] (màu xanh, quanh nguyên tử sẫm màu). Kéo nhiệt kế để nung nóng.',
   'forge.gas': 'khí · khoảng {v}',
-  'units.pm': 'pm: picomet, một phần nghìn tỉ mét', 'units.eV': 'eV: electronvolt, năng lượng một electron nhận được khi đi qua hiệu điện thế 1 vôn: rất nhỏ, vừa cỡ một nguyên tử',
+  'units.pm': `pm: picomet, ${pmGloss.vi}`, 'units.eV': 'eV: electronvolt, năng lượng một electron nhận được khi đi qua hiệu điện thế 1 vôn: rất nhỏ, vừa cỡ một nguyên tử',
   'units.nm': 'nm: nanomet, một phần tỉ mét; sóng ánh sáng dài khoảng 380–750 nm',
   'forge.startPlain': '{name} ở nhiệt độ phòng, các nguyên tử xếp theo cấu trúc đã đo. Kéo nhiệt kế để nung nóng.',
   'forge.glow': 'Đủ nóng để phát sáng: màu sắc đến từ chính nhiệt độ.',

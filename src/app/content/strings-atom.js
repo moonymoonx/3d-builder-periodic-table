@@ -1,8 +1,6 @@
-// Wording for the atom place (PARALLEL.md: owned by the "atom" session). English first; Vietnamese
-// drafts for moony's review. Numbers are never written here: {placeholders} are filled from the data.
-// Keys use the prefix "atom." and never reuse a legacy key of i18n.js (atom.title, atom.nodes, …).
-// Vietnamese sentences use the 13 GDPT-2018 familiar names (sắt, đồng, vàng…) and the IUPAC name otherwise.
+// Wording for the atom place. English first; Vietnamese is a draft for moony's review.
 import { STRINGS } from '../i18n.js';
+import { pmGloss } from './unit-gloss.js';
 
 const EN = {
   'atom.col.purple': 'purple',
@@ -38,7 +36,6 @@ const EN = {
   'atom.label': 'Inside the atom', 'atom.close': 'Back to the element card',
   'atom.inside': 'Inside {name}',
   'atom.counts': '{p} protons · {e} electrons', 'atom.counts1': '1 proton · 1 electron',
-  // the hook (why it matters), first: one line for the clouds, one for the light
   'atom.hook': 'Cloud shapes decide how atoms join.',
   // the headline of the whole atom and one cloud: this element's own line where we have one (checked by Gemini,
   // RESEARCH.md › Answers, atom headlines), else one built from its configuration (Wikipedia: Valence electron)
@@ -73,17 +70,14 @@ const EN = {
   'atom.cap.l0': 'it is round', 'atom.cap.l1': 'each is a dumbbell',
   'atom.cap.l2': 'four of the five are cloverleaves', 'atom.cap.l3': 'six of the seven have six or eight lobes',
   'atom.tapValue': 'Tap a value to see where it comes from.',
-  // three ways to look
   'atom.modes': 'Ways to look at the atom', 'atom.mode.atom': 'Whole atom', 'atom.mode.cloud': 'One cloud', 'atom.mode.light': 'Its light',
-  // the stage: labels, the scale bar, the first hint
   'atom.lbl.nucleus': 'nucleus', 'atom.lbl.drawn': 'drawn {x}× bigger', 'atom.lbl.cloud': '{kind} · shell {n}',
   'atom.lbl.newest': 'the newest electron', 'atom.lbl.electrons': '{n} electrons', 'atom.lbl.electron1': '1 electron', 'atom.lbl.only': 'its only electron', 'atom.lbl.allOf': 'all {k} together',
   'atom.lbl.legend': 'Shells from the inside out: {list} electrons', 'atom.lbl.legendShort': 'Shells: {list}',
-  'atom.scale.cap': 'a picometre is a trillionth of a metre',
+  'atom.scale.cap': `a picometre is ${pmGloss.en}`,
   'atom.hint.drag': 'Drag to turn the atom · scroll or pinch to zoom', 'atom.hint.dragTouch': 'Drag to turn · pinch to zoom',
   'atom.shape.ball': 'round', 'atom.shape.dumbbell': 'dumbbell', 'atom.shape.clover': 'cloverleaf', 'atom.shape.ring': 'dumbbell with a ring',
   'atom.shape.rings2': 'two lobes, two rings', 'atom.shape.six': 'six lobes', 'atom.shape.eight': 'eight lobes',
-  // one cloud
   'atom.cloud.ball': 'This cloud is round, like a ball around the nucleus.',
   'atom.cloud.dumbbell': 'This cloud is a dumbbell: two lobes on opposite sides of the nucleus.',
   'atom.cloud.clover': 'This cloud is a cloverleaf: four lobes in one plane.',
@@ -102,7 +96,6 @@ const EN = {
   'atom.pick': 'Pick a cloud', 'atom.pick.shell': 'Shell {n}', 'atom.pick.turn': 'Which one', 'atom.pick.all': 'all {k}',
   'atom.pick.axes': 'Each is named by the axes its lobes lie along.',
   'atom.pick.electrons': '{n} electrons', 'atom.pick.electron1': '1 electron',
-  // its light
   'atom.light.hook': 'Every element glows its own colours: it is how we know what the stars are made of.',
   'atom.light.tap': 'Tap a line to see its colour and wavelength.',
   'atom.light.line': '{nm} nm: {colour} light',
@@ -116,10 +109,8 @@ const EN = {
   'atom.light.glow': 'The glow is computed from its measured lines, mixed as your eye would see them.',
   'atom.light.glowLamp': 'The glow is the colour of a real {name} lamp; a mix of only its atoms’ lines would look different.',
   'atom.col.violet': 'violet', 'atom.col.blue': 'blue', 'atom.col.teal': 'blue-green', 'atom.col.green': 'green', 'atom.col.yellow': 'yellow', 'atom.col.orange': 'orange', 'atom.col.red': 'red',
-  // the stepper
   'atom.add': '+ proton', 'atom.remove': '− proton', 'atom.addTo': 'Add a proton: {name}', 'atom.removeTo': 'Take a proton away: {name}',
   'atom.protons': '{n} protons', 'atom.proton1': '1 proton',
-  // about this atom
   'atom.about': 'About this atom',
   'atom.row.config': 'How its electrons are arranged', 'atom.row.configCap': 'electron configuration',
   'atom.row.order': 'Filling order', 'atom.row.orderPred': 'The usual order would give {cfg}.',
@@ -131,7 +122,7 @@ const EN = {
   'atom.row.sizeVal': 'about {r} fm (estimate)', 'atom.row.sizeValM': '{r} fm (measured)',
   'atom.row.sizeNote': 'A femtometre is a millionth of a billionth of a metre. Drawn {x} times bigger here: at true size it would be far too small to see.',
   'atom.row.cloud': 'Reach of the outer cloud', 'atom.row.cloudVal': 'about {r} pm',
-  'atom.row.cloudNote': 'A picometre is a trillionth of a metre. The outer electrons stay within this distance 90 % of the time, in this model.',
+  'atom.row.cloudNote': `A picometre is ${pmGloss.en}. The outer electrons stay within this distance 90 % of the time, in this model.`,
   'atom.row.model': 'How the clouds are drawn',
   'atom.row.modelVal': 'Each dot is a place an electron could be found. The clouds are hydrogen-like orbitals, shrunk by the pull each electron feels: a good picture, but only an approximation for atoms with many electrons.',
   'atom.row.modelSlater': 'For this atom the pull comes from Slater’s rules, a rough estimate, so its outer clouds come out larger than its measured size in bonds ({rc} pm).',
@@ -207,7 +198,7 @@ const VI = {
   'atom.lbl.nucleus': 'hạt nhân', 'atom.lbl.drawn': 'vẽ to gấp {x} lần', 'atom.lbl.cloud': '{kind} · lớp {n}',
   'atom.lbl.newest': 'electron mới nhất', 'atom.lbl.electrons': '{n} electron', 'atom.lbl.electron1': '1 electron', 'atom.lbl.only': 'electron duy nhất', 'atom.lbl.allOf': 'cả {k} đám mây',
   'atom.lbl.legend': 'Các lớp, từ trong ra ngoài: {list} electron', 'atom.lbl.legendShort': 'Các lớp: {list}',
-  'atom.scale.cap': 'một picomet là một phần nghìn tỉ mét',
+  'atom.scale.cap': `một picomet là ${pmGloss.vi}`,
   'atom.hint.drag': 'Kéo để xoay nguyên tử · cuộn hoặc chụm hai ngón để phóng to', 'atom.hint.dragTouch': 'Kéo để xoay · chụm để phóng to',
   'atom.shape.ball': 'hình cầu', 'atom.shape.dumbbell': 'hình quả tạ', 'atom.shape.clover': 'hình cỏ bốn lá', 'atom.shape.ring': 'quả tạ có vòng xuyến',
   'atom.shape.rings2': 'hai thùy, hai vòng', 'atom.shape.six': 'sáu thùy', 'atom.shape.eight': 'tám thùy',
@@ -255,7 +246,7 @@ const VI = {
   'atom.row.sizeVal': 'khoảng {r} fm (ước tính)', 'atom.row.sizeValM': '{r} fm (đo được)',
   'atom.row.sizeNote': 'Một femtomet là một phần triệu của một phần tỉ mét. Ở đây hạt nhân được vẽ to hơn {x} lần: với kích thước thật, nó quá nhỏ để nhìn thấy.',
   'atom.row.cloud': 'Tầm với của đám mây ngoài cùng', 'atom.row.cloudVal': 'khoảng {r} pm',
-  'atom.row.cloudNote': 'Một picomet là một phần nghìn tỉ mét. Các electron ngoài cùng ở trong khoảng cách này 90 % thời gian, theo mô hình này.',
+  'atom.row.cloudNote': `Một picomet là ${pmGloss.vi}. Các electron ngoài cùng ở trong khoảng cách này 90 % thời gian, theo mô hình này.`,
   'atom.row.model': 'Cách vẽ các đám mây',
   'atom.row.modelVal': 'Mỗi chấm là một nơi electron có thể có mặt. Các đám mây là orbital kiểu nguyên tử hydrogen, thu nhỏ theo lực hút mà mỗi electron cảm nhận: hình ảnh tốt, nhưng chỉ gần đúng với nguyên tử nhiều electron.',
   'atom.row.modelSlater': 'Với nguyên tử này, lực hút lấy từ quy tắc Slater, một ước tính thô, nên các đám mây ngoài cùng lớn hơn kích thước đo được của nó khi liên kết ({rc} pm).',
