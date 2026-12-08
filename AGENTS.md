@@ -2,6 +2,8 @@
 ## Skill packs: pstack + Impeccable
 
 This repo uses two skill packs. **The skills are not committed** (to keep the repo small). They are fetched at session start into `.agents/skills/` (git-ignored):
+The list of packs lives in one central place: [moonymoonx/skill-registry](https://github.com/moonymoonx/skill-registry) (`skill-packs.txt`). Add a pack there once and every repo gets it on its next session. A repo can add or override packs with its own `skill-packs.local.txt`.
+
 - **pstack** (engineering rigor, by Poteto, <https://github.com/cursor/plugins/tree/main/pstack>)
 - **Impeccable** (frontend design, by Paul Bakaus, <https://impeccable.style>)
 
