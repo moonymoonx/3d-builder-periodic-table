@@ -69,8 +69,8 @@ PY
 # ---------- 3. hash: skip everything if unchanged ----------
 HASH=$(cat "$EFFECTIVE" | sha256sum | cut -d' ' -f1)
 if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$HASH" ] && [ -n "$(ls -A .agents/skills 2>/dev/null)" ]; then
-  log "up to date ($(wc -l < "$EFFECTIVE") packs in list)"; exit 0
-fi
+  log "up to date ($(wc -l < "$EFFECTIVE") packs in list)"
+else
 
 command -v npx >/dev/null 2>&1 || { log "npx (Node.js) not found; cannot fetch skill packs"; exit 0; }
 export CI=1
@@ -116,6 +116,8 @@ else
   rm -f "$STAMP"   # retry next session
   log "some packs failed; will retry next session"
 fi
+fi
+
 # ---------- 6. Claude Code: link the same skill folders into .claude/skills/ (git-ignored) ----------
 # Claude Code reads project skills from .claude/skills/ and follows symlinked folders.
 # Only link skills that are not already provided by an enabled Claude plugin (pstack, impeccable),
