@@ -24,7 +24,7 @@ export const gammaEncode = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c
  *  fit's tails drift because its x̄ falls off faster than its ȳ: deep red turned olive, then green (749 nm
  *  came out #008946), and the violet end teal. At 400 and 680 nm the fit still gives a clean violet and
  *  red. (Found by the atom session, PROPOSALS-atom.md #1.) */
-export const HUE_VIOLET = 400; // one name per export: tools/build.mjs registers only the first of `export const A = 1, B = 2`
+export const HUE_VIOLET = 400;
 export const HUE_RED = 680;
 
 /** Display colour for one wavelength. Spectral colours lie outside sRGB: the channels below 0 are clipped

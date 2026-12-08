@@ -3100,7 +3100,7 @@ return [lobe(fit.x), lobe(fit.y), lobe(fit.z)];
 }
 const mul3 = (M, v) => [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]];
 const gammaEncode = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
-const HUE_VIOLET = 400; // one name per export: tools/build.mjs registers only the first of `export const A = 1, B = 2`
+const HUE_VIOLET = 400;
 const HUE_RED = 680;
 function wavelengthToRGB(lambda, fit, M) {
 const XYZ = cmfAt(fit, Math.min(HUE_RED, Math.max(HUE_VIOLET, lambda)));
