@@ -1,0 +1,36 @@
+{
+  "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins",
+        "ref": "ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable",
+        "ref": "9d90628c5105fdfc38c059bdd6c383c104bc5958"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pstack@cursor-plugins": true,
+    "impeccable@impeccable": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/scripts/fetch-skill-packs.sh\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

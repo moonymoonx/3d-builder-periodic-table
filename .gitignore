@@ -9,3 +9,8 @@ ref/*.png
 
 # prompt log (private)
 prompts/
+
+# Skill packs fetched at session start (not committed)
+.agents/skills/
+.agents/.skill-packs-stamp
+skills-lock.json
