@@ -43,7 +43,8 @@ interaction smoke test (headless Chromium with software WebGL; frame rates there
 mkdir -p ../tools-env && cd ../tools-env && npm init -y && npm i playwright@1.49.1 \
   && PLAYWRIGHT_BROWSERS_PATH=$PWD/browsers npx playwright install chromium && cd -
 node tools/shots.mjs     # -> screenshots/*.jpg (1920×1080 and 390×844, EN + VI), fails on console errors
-node tools/smoke.mjs     # landing, tile -> card, sources, search, keyboard, lenses, menu, back links, views
+node tools/smoke.mjs     # landing, tile -> card, sources, search, keyboard, lenses, menu, back links, views; phone layout at 360×844 and 390×844
+node tools/smoke.mjs --phone   # those phone checks only
 # review sets for the redesign (outside the repo), e.g. the hero slice at 1440×900 + 390×844 with frame statistics:
 node tools/shots.mjs --set=hero --serve --desk=1440x900 --phone=390x844 --png --query=q=med --out=/tmp/hero
 node tools/shots.mjs --set=views --serve --desk=1440x900 --phone=390x844 --png --fps=4 --out=/tmp/views

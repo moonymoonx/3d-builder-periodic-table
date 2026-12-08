@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 // Interaction smoke test in headless Chromium (SwiftShader). Fails on any console error or failed step.
-//   node tools/smoke.mjs
+//   node tools/smoke.mjs            # desktop tour, then phone layout at 360×844 and 390×844
+//   node tools/smoke.mjs --phone    # phone layout only
+//   SMOKE_HTML=/path/to/index.html node tools/smoke.mjs --phone
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PW = process.env.PLAYWRIGHT_DIR || path.resolve(ROOT, '../tools-env/node_modules/playwright');
 process.env.PLAYWRIGHT_BROWSERS_PATH = process.env.PT_BROWSERS || path.resolve(ROOT, '../tools-env/browsers');
 const { chromium } = await import(path.join(PW, 'index.mjs'));
+
+const phoneOnly = process.argv.includes('--phone');
+const htmlPath = process.env.SMOKE_HTML || path.join(ROOT, 'index.html');
+const htmlUrl = htmlPath.startsWith('file:') ? htmlPath : `file://${htmlPath}`;
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -20,7 +26,8 @@ const step = async (name, fn) => {
 const settle = () => page.waitForFunction(() => { const E = window.__pt?.E; return E && !E.rig.tween && E.anims.size === 0; }, null, { timeout: 20000 });
 const Z = () => page.evaluate(() => window.__pt.state.Z);
 
-await page.goto(`file://${ROOT}/index.html#v=table&lang=en`);
+if (!phoneOnly) {
+await page.goto(`${htmlUrl}#v=table&lang=en`);
 await page.waitForFunction(() => window.__pt && window.__pt.E.active, null, { timeout: 30000 });
 await settle();
 
@@ -137,13 +144,13 @@ await step('URL hash is shareable (lens + open card)', async () => {
 await step('old sample links open the new places: iron the forge, nitrogen the sample place, diamond side by side', async () => {
   const seen = [];
   for (const [hash, view, Z2] of [['v=sample&el=Fe&T=1300', 'heat'], ['v=sample&el=N&T=300', 'hold'], ['v=sample&el=C&alt=p1', 'compare', 6]]) {
-    await page.goto('about:blank'); await page.goto(`file://${ROOT}/index.html#${hash}&lang=en`); // a fresh load, not a hash change
+    await page.goto('about:blank'); await page.goto(`${htmlUrl}#${hash}&lang=en`); // a fresh load, not a hash change
     await page.waitForFunction(() => window.__pt && window.__pt.E.active, null, { timeout: 30000 });
     const st = await page.evaluate(() => ({ view: window.__pt.state.view, Z2: window.__pt.state.Z2, T: window.__pt.state.T, legacy: document.body.classList.contains('legacy') }));
     if (st.view !== view || st.legacy || (Z2 && st.Z2 !== Z2) || (view === 'heat' && st.T !== 293.15)) throw new Error(hash + ' -> ' + JSON.stringify(st));
     seen.push(st.view);
   }
-  await page.goto('about:blank'); await page.goto(`file://${ROOT}/index.html#v=table&lang=en`);
+  await page.goto('about:blank'); await page.goto(`${htmlUrl}#v=table&lang=en`);
   await page.waitForFunction(() => window.__pt && window.__pt.E.active, null, { timeout: 30000 });
   await settle();
   return seen.join(' · ');
@@ -555,6 +562,182 @@ await step('atom place (phone): the sheet stands under the atom, the band above 
   if (m.h > 844 * 0.62 || m.bandBottom > m.top || m.bandW > 390 || m.wide.length || m.scrollW > 390 || m.detail > m.foot) throw new Error(JSON.stringify(m));
   return `sheet ${m.h}px from ${m.top}px; band ${m.bandW}px wide`;
 });
+} // desktop tour
+
+// ---- phone layout (360×844 and 390×844) ---------------------------------------------------------------
+// Guards for the November phone regressions. Thresholds sit between the broken and fixed measurements
+// (menu 28×44 vs 44×44, chip rows 100 px apart vs one row, tile pitch ~18 px vs ~33 px) so a font or
+// subpixel shift does not flap them. The forge thermometer still overlaps its About sheet on phones
+// (the "beside the drawer" rule is desktop-only, and unlike the sample place the panel stays visible);
+// that live overlap is reported, not asserted.
+const PHONES = [{ w: 360, h: 844 }, { w: 390, h: 844 }];
+const bootPhone = async (vp, hash) => {
+  await page.setViewportSize({ width: vp.w, height: vp.h });
+  await page.goto('about:blank');
+  await page.goto(`${htmlUrl}#${hash}`);
+  await page.waitForFunction(() => window.__pt && window.__pt.E.active, null, { timeout: 30000 });
+  await settle();
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.waitForTimeout(400);
+};
+const pageWide = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.body.scrollWidth <= window.innerWidth + 1);
+// Lines sliced by the sheet's visible bottom, and chip rows sliced through (not a tall block that merely continues below the fold).
+const sheetLayout = sel => page.evaluate(sel => {
+  const sheet = document.querySelector(sel);
+  const body = sheet && sheet.querySelector('.ui-sheet__body');
+  if (!sheet || sheet.hidden || !body) return { missing: true };
+  const cutsAt = () => {
+    const edge = body.getBoundingClientRect().bottom;
+    const lines = [];
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    let n, last = null;
+    while ((n = walker.nextNode())) {
+      if (!n.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) {
+        if (b.width < 1 || b.height < 1) continue;
+        const above = edge - b.top, below = b.bottom - edge;
+        if (above > 4 && below > 4) lines.push(n.textContent.trim().slice(0, 36));
+        if (b.top < edge + 1 && (!last || b.bottom > last.bottom)) last = b;
+      }
+    }
+    return { lines, gap: last ? edge - last.bottom : null };
+  };
+  const rest = cutsAt();
+  const mask = getComputedStyle(body).webkitMaskImage || getComputedStyle(body).maskImage || 'none';
+  const fades = !!mask && mask !== 'none';
+  let crossed = [];
+  const saved = body.scrollTop;
+  if (body.scrollHeight > body.clientHeight + 8) {
+    for (const dy of [16, 28, 40]) {
+      body.scrollTop = dy;
+      const hit = cutsAt().lines;
+      if (hit.length) { crossed = hit.slice(0, 4); break; }
+    }
+  }
+  body.scrollTop = body.scrollHeight;
+  const end = cutsAt();
+  body.scrollTop = saved;
+  const edge = body.getBoundingClientRect().bottom;
+  const rows = [...body.querySelectorAll('.atom-pick__row')].filter(el => {
+    const b = el.getBoundingClientRect();
+    const above = edge - b.top, below = b.bottom - edge;
+    return b.height > 8 && above > 8 && below > 8;
+  }).map(el => el.className.trim());
+  const foot = sheet.querySelector('.ui-sheet__foot');
+  const fr = foot && !foot.hidden ? foot.getBoundingClientRect() : null;
+  return {
+    rest: rest.lines.slice(0, 4), crossed, fades, rows,
+    endGap: end.gap == null ? null : Math.round(end.gap),
+    footGap: end.gap == null || !fr ? null : Math.round(fr.top - (body.getBoundingClientRect().bottom - end.gap)),
+    scrollW: document.documentElement.scrollWidth, vw: window.innerWidth,
+  };
+}, sel);
+
+for (const vp of PHONES) {
+  const tag = `phone ${vp.w}×${vp.h}`;
+  await bootPhone(vp, 'v=table&lang=en');
+
+  await step(`${tag}: menu button is a circle`, async () => {
+    const m = await page.evaluate(() => {
+      const b = document.querySelector('button.ui-icon[aria-label="Menu"]');
+      const r = b.getBoundingClientRect();
+      const rad = getComputedStyle(b).borderTopLeftRadius;
+      const side = Math.min(r.width, r.height);
+      const radPx = rad.endsWith('%') ? parseFloat(rad) / 100 * side : parseFloat(rad);
+      return { w: +r.width.toFixed(1), h: +r.height.toFixed(1), radPx: +radPx.toFixed(1), right: Math.round(r.right), vw: window.innerWidth };
+    });
+    // squeezed by the top-bar flex row it goes oval (28×44 at 360 px, before the circle was pinned)
+    if (Math.abs(m.w - m.h) > 1.5 || m.w < 40 || m.h < 40 || m.radPx < m.w / 2 - 1 || m.right > m.vw + 1) throw new Error(JSON.stringify(m));
+    if (!await pageWide()) throw new Error('horizontal overflow');
+    return `${m.w}×${m.h}`;
+  });
+
+  await step(`${tag}: lens chips are one uncut row`, async () => {
+    const m = await page.evaluate(() => {
+      const box = document.querySelector('.hero-lenses');
+      const chips = [...box.querySelectorAll('.ui-chip')];
+      const br = box.getBoundingClientRect();
+      const rows = chips.map(c => {
+        const r = c.getBoundingClientRect();
+        return { t: c.textContent.trim().slice(0, 24), top: Math.round(r.top), cut: c.scrollWidth > c.clientWidth + 2 || r.top < br.top - 2 || r.bottom > br.bottom + 2 };
+      });
+      const tops = rows.map(r => r.top);
+      return { n: chips.length, spread: Math.max(...tops) - Math.min(...tops), boxH: Math.round(br.height), chipH: Math.round(chips[0].getBoundingClientRect().height), cut: rows.filter(r => r.cut).map(r => r.t), scrollW: document.documentElement.scrollWidth, vw: window.innerWidth };
+    });
+    // wrapped into three rows (spread ~100 px, the box as tall as all of them) with More on its own line
+    if (m.n < 7 || m.spread > 8 || m.boxH > m.chipH + 16 || m.cut.length || m.scrollW > m.vw + 1) throw new Error(JSON.stringify(m));
+    return `${m.n} chips, one row ${m.boxH}px`;
+  });
+
+  await step(`${tag}: tiles are a legible band, not a thin strip`, async () => {
+    const m = await page.evaluate(() => {
+      const s = z => window.__pt.table.screenOf(z);
+      const li = s(3), be = s(4);
+      if (!li || !be) return { missing: true };
+      return { pitch: +Math.hypot(be.x - li.x, be.y - li.y).toFixed(1), scrollW: document.documentElement.scrollWidth, vw: window.innerWidth };
+    });
+    // all 18 columns squeezed into the width: neighbours ~18 px apart. The band lands them ~33 px apart.
+    if (!m.pitch || m.pitch < 26 || m.scrollW > m.vw + 1) throw new Error(JSON.stringify(m));
+    return `neighbours ${m.pitch}px apart`;
+  });
+
+  await bootPhone(vp, 'v=atom&el=Fe&lang=en');
+  await step(`${tag}: atom scale bar stays in its own strip`, async () => {
+    const bar = await page.evaluate(() => {
+      const ruler = document.querySelector('.atom-ruler');
+      const sheet = document.querySelector('.atom-sheet');
+      if (!ruler || !sheet || sheet.hidden) return { missing: true };
+      const r = ruler.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+      const legend = document.querySelector('.atom-legend');
+      const shown = legend && getComputedStyle(legend).display !== 'none';
+      const lr = shown ? legend.getBoundingClientRect() : null;
+      return { l: Math.round(r.left), r: Math.round(r.right), b: Math.round(r.bottom), h: Math.round(r.height), sheetTop: Math.round(s.top), legendRight: lr ? Math.round(lr.right) : null, vw: window.innerWidth };
+    });
+    // the shell count ran to the screen edge, and the ruler belongs above the card, not across it
+    if (bar.missing || bar.l < 8 || bar.r > bar.vw - 8 || bar.b > bar.sheetTop + 2 || bar.h < 16 || (bar.legendRight != null && bar.legendRight > bar.vw - 8)) throw new Error(JSON.stringify(bar));
+    const lay = await sheetLayout('.atom-sheet');
+    // a hard clip: a line crosses the edge and nothing fades it, or the last line meets the footer
+    if (lay.missing || lay.rest.length || lay.rows.length || (lay.crossed.length && !lay.fades) || (lay.endGap != null && lay.endGap < 8) || lay.scrollW > lay.vw + 1) throw new Error(JSON.stringify({ bar, lay }));
+    return `ruler to ${bar.r}px, ${lay.endGap}px above the fold`;
+  });
+
+  await step(`${tag}: One cloud rows stay whole and sheet text is not hard-cut`, async () => {
+    await page.locator('.atom-modes [data-mode="cloud"]').click();
+    await page.waitForTimeout(400);
+    const lay = await sheetLayout('.atom-sheet');
+    const n = await page.locator('.atom-pick__row').count();
+    // a row through the fold (the peek used to slice a chip row) or a line meeting a hard edge (no fade)
+    if (!n || lay.missing || lay.rest.length || lay.rows.length || (lay.crossed.length && !lay.fades) || (lay.endGap != null && lay.endGap < 8) || lay.scrollW > lay.vw + 1) throw new Error(JSON.stringify({ n, lay }));
+    return `${n} rows whole${lay.fades ? ', edge fades' : ''}`;
+  });
+
+  await bootPhone(vp, 'v=hold&el=N&lang=en');
+  await step(`${tag}: sample sheet text is not cut, and About does not cover the thermometer`, async () => {
+    await page.locator('.sample-about').click();
+    await page.waitForFunction(() => { const s = document.querySelector('.sample-sheet'); return s && !s.hidden; }, null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const lay = await sheetLayout('.sample-sheet');
+    const ov = await page.evaluate(() => {
+      const shown = el => {
+        if (!el || el.hidden) return false;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 2 && r.height > 2;
+      };
+      const track = document.querySelector('.sample-track'), sheet = document.querySelector('.sample-sheet');
+      if (!shown(track) || !shown(sheet)) return null;
+      const a = track.getBoundingClientRect(), b = sheet.getBoundingClientRect();
+      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      return x > 4 && y > 4 ? { x: Math.round(x), y: Math.round(y) } : null;
+    });
+    if (lay.missing || lay.rest.length || (lay.crossed.length && !lay.fades) || (lay.endGap != null && lay.endGap < 8) || ov || lay.scrollW > lay.vw + 1) throw new Error(JSON.stringify({ lay, ov }));
+    return lay.fades ? 'text fades, thermometer clear' : 'text clear, thermometer clear';
+  });
+}
 
 for (const [ok, name, info] of results) console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`);
 console.log(errors.length ? `console errors:\n  ${errors.join('\n  ')}` : 'no console errors');
