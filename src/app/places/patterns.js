@@ -1,4 +1,4 @@
-// Patterns place: "how does this change across the table?" (REDESIGN-PLAN §2, SPEC §0). Reached from the
+// Patterns place: "how does this change across the table?". Reached from the
 // element card's "↗ across the table" links. One hero, the chart; one main action, pick a dot.
 //   head    — a question that answers "why should I care?", then the plain answer and its sources
 //   figure  — the plain axis name with its jargon caption, the chart (ui/trends.js), its key

@@ -1,4 +1,4 @@
-// Heat place: "Hold a piece · heat it", the wow moment (STYLE.md §9, SPEC §0). The chrome around the
+// Heat place: "Hold a piece · heat it". The chrome around the
 // forge view (views/sample.js, look 'forge'): one big thermometer to drag, its readout, one quiet caption
 // that names each moment, "Heat it ▶" to play the whole sweep, "◀ Cool it" to play it back down,
 // "Room temperature" (once away from it) to start again, and "About this sample ›" one tap deeper:
@@ -58,7 +58,7 @@ export function buildHeat(ui, hooks) {
   const fromV = v => lo + (v / 1000) * (hi - lo);
   const pct = T => `${Math.max(0, Math.min(100, ((T - lo) / (hi - lo)) * 100)).toFixed(2)}%`;
   function setT(T) { set({ T: Math.round(Math.max(lo, Math.min(hi, T)) * 100) / 100 }); }
-  // [[…]] marks words coloured like the part of the sample they name (STYLE §2), as in the sample place
+  // [[…]] marks words coloured like the part of the sample they name, as in the sample place
   function say(text) { if (text && text !== lastCaption) { lastCaption = text; replace(caption, text.split(/\[\[(.+?)\]\]/).map((part, i) => (i % 2 ? h('span', { class: 'sample-cell-word' }, part) : part))); caption.classList.remove('is-new'); void caption.offsetWidth; caption.classList.add('is-new'); } }
 
   function startCaption() {

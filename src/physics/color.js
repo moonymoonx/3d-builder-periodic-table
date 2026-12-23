@@ -23,12 +23,12 @@ export const gammaEncode = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c
  *  below ~420 nm (the CIE 1931 spectral locus stays near x = 0.73 and x = 0.17 there), but the analytic
  *  fit's tails drift because its x̄ falls off faster than its ȳ: deep red turned olive, then green (749 nm
  *  came out #008946), and the violet end teal. At 400 and 680 nm the fit still gives a clean violet and
- *  red. (Found by the atom session, PROPOSALS-atom.md #1.) */
-export const HUE_VIOLET = 400;
-export const HUE_RED = 680;
+ *  red. */
+const HUE_VIOLET = 400;
+const HUE_RED = 680;
 
 /** Display colour for one wavelength. Spectral colours lie outside sRGB: the channels below 0 are clipped
- *  (adding white instead turned deep red crimson: 640 nm came out #ff0a46; PROPOSALS-atom.md r2 #3), then
+ *  (adding white instead turned deep red crimson: 640 nm came out #ff0a46), then
  *  the colour is scaled so its largest channel is 1 and dimmed at the ends
  *  of the visible range, where the eye is barely sensitive (the brightness follows the wavelength
  *  itself; the hue is held at HUE_VIOLET / HUE_RED beyond them). */
@@ -44,7 +44,7 @@ export function wavelengthToRGB(lambda, fit, M) {
 /** Approximate colour of a gas-discharge glow: the lines' XYZ summed with their relative intensities.
  *  lines: [[lambda_nm, intensity], ...]. Returns {rgb: [0..1] | null, ok}.
  *  Not shown in the app: with only the 8 strongest lines it contradicts known lamp colours (neon came out
- *  green, strontium blue; DECISIONS.md, merge review of view-atom). Kept for the validator's sodium check. */
+ *  green, strontium blue). Kept for the validator's sodium check. */
 export function glowColour(lines, fit, M) {
   let X = 0, Y = 0, Z = 0, n = 0;
   for (const [lam, I] of lines) {

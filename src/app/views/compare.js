@@ -1,4 +1,4 @@
-// Side by side, the stage (STYLE.md §6: daylight is for matter). Three ways to set two specimens side by side:
+// Side by side, the stage: daylight is for matter. Three ways to set two specimens side by side:
 //  • "A litre of each" (the default): one litre of each element as it is at 20 °C, on the pans of a porcelain
 //    balance with an ink beam. A solid is a glazed block in its family glaze with its symbol printed in ink (a
 //    giant version of its tile); a liquid is a glossy pool resting in the pan; a gas is a litre of clear glass
@@ -23,7 +23,6 @@ import { supercell } from '../../physics/lattice.js';
 import { rng32 } from '../../physics/orbitals.js';
 import { radiusOf, twoForms, forms, specimenOf, balanceTilt, getStage, onStage, litreText } from '../ui/comparePanel.js';
 
-export { radiusOf };
 const gdptName = e => (getLang() === 'vi' && e.names.viAlt && e.names.viAlt[1] === 'gdpt' ? e.names.viAlt[0].charAt(0).toUpperCase() + e.names.viAlt[0].slice(1) : name(e));
 const NB = ' ';
 
@@ -108,7 +107,7 @@ function specimenGlaze({ roughness = 0.2, glaze = TILE.glaze, shade = 0.86 } = {
         }`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         reflectedLight.indirectSpecular += uGlaze * (1.0 - uMirror) * glazeStudio(inverseTransformDirection(normal, viewMatrix), inverseTransformDirection(geometryViewDir, viewMatrix), material.roughness);
-        if (uMirror > 0.0) { // quicksilver (STYLE.md §6): a mirror of the studio over a dark body, barely tinted by its family colour
+        if (uMirror > 0.0) { // quicksilver: a mirror of the studio over a dark body, barely tinted by its family colour
           vec3 wN = inverseTransformDirection(normal, viewMatrix), wV = inverseTransformDirection(geometryViewDir, viewMatrix);
           float mF = 0.72 + 0.28 * pow(1.0 - clamp(dot(wN, wV), 0.0, 1.0), 5.0);
           reflectedLight.directDiffuse *= 1.0 - 0.78 * uMirror; reflectedLight.indirectDiffuse *= 1.0 - 0.78 * uMirror;
@@ -270,7 +269,7 @@ export function createCompareView() {
     s.block.visible = kind === 'solid'; s.pool.visible = kind === 'liquid'; s.glass.visible = kind === 'gas'; s.gas.visible = kind === 'gas'; s.dashed.visible = kind === 'unknown';
     s.block.material.color.set(col); s.pool.material.color.set(col); s.gas.material.color.set(col);
     s.blk.uni.uStripe.value = sp.pred ? 1 : 0; s.liq.uni.uStripe.value = sp.pred ? 1 : 0;
-    // a metal liquid at 20 °C is quicksilver (mercury), as in the forge and the sample place (STYLE.md §6)
+    // a metal liquid at 20 °C is quicksilver (mercury), as in the forge and the sample place
     const quick = kind === 'liquid' && QUICK_CATS.has(e.f.cat[0]);
     s.liq.uni.uMirror.value = quick ? 1 : 0; s.liq.uni.uSheen.value = quick ? 0.2 : 0.42;
     s.sym.draw(e.sym, e.Z);
@@ -492,7 +491,7 @@ export function createCompareView() {
     // on plinths the specimens are all there is: frame them closer
     const narrow = arm < ARM; // phones: a short, wide strip above the sheet, so the balance may fill more of its height
     const box = onBalance ? { w: 2 * (arm + PAN_R) + 6, h: PIVOT + 6, cx: 0, depth: PAN_R + 4, ty: PIVOT * (narrow ? 0.44 : 0.48), fitV: narrow ? 0.76 : 0.92 } : { w: 2 * (arm + PAN_R) + 4, h: 20, cx: 0, depth: PAN_R + 4, ty: 7 };
-    // springs are only for picking things up (STYLE.md §7): the beam glides to its new angle and settles
+    // springs are only for picking things up: the beam glides to its new angle and settles
     tiltFrom = tilt; tiltTo = onBalance ? balanceTilt(sa.kg, sb.kg) : 0;
     for (const s of specimens) s.k = animated && !state.reduced ? 0 : 1;
     const settle = () => { for (const s of specimens) s.g.scale.setScalar(Math.max(0.001, s.k)); };

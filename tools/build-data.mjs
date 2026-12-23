@@ -5,7 +5,7 @@
 // A missing value is [null, "none", {n: reason}]. Units are defined once in `fields`.
 // Nothing is typed from memory: values come from the raw files in data/raw/MANIFEST.json, from stated
 // computations, from data/curated/factcheck-fixes.json (Gemini fact-check, source-tagged) or from
-// data/curated/placeholders.json (flagged, see QUESTIONS.md).
+// data/curated/placeholders.json (flagged).
 // Policy (moony, 2026-11-20): NIST ASD/CODATA numbers are used only as individual cited facts that the
 // page needs (ionization energies, ground states, a handful of visible lines per element) — no tables.
 // Wikipedia contributes numbers only (no copied prose or comment strings).
@@ -83,7 +83,7 @@ const SOURCES = {
   'wp-syn': { name: 'Wikipedia: "Synthetic element" (which elements occur in nature)', url: 'https://en.wikipedia.org/wiki/Synthetic_element', accessed: accessedOf('wikipedia/article-synthetic'), licence: 'CC BY-SA 4.0 page; facts only' },
   'wp-cie': { name: 'CIE 1931 colour-matching functions, analytic multi-lobe Gaussian fit (Wyman, Sloan & Shirley 2013, JCGT 2(2)), coefficients as given in Wikipedia "CIE 1931 color space"', url: 'https://en.wikipedia.org/wiki/CIE_1931_color_space', accessed: accessedOf('wikipedia/articles-factcheck'), licence: 'formula coefficients (facts); no CIE table is embedded' },
   wd: { name: 'Wikidata element labels (en, vi)', url: 'https://www.wikidata.org/', accessed: accessedOf('wikidata/'), licence: 'CC0 1.0' },
-  gdpt: { name: 'GDPT-2018 chemistry programme (Thông tư 32/2018/TT-BGDĐT): IUPAC names; 13 familiar Vietnamese names kept for the elements, with the English name — as stated by GS.TS Đặng Thị Oanh (Báo Đại Đoàn Kết) and PGS.TS Cao Cự Giác (cm.pek.edu.vn)', url: 'https://daidoanket.vn/doi-cach-doc-ten-cac-nguyen-to-hoa-hoc-hoc-sinh-boi-roi-giao-vien-ban-khoan-10233769.html', accessed: accessedOf('vi-gdpt/'), licence: 'facts from published interviews; programme PDF page not verified (RESEARCH.md Answers Q7)' },
+  gdpt: { name: 'GDPT-2018 chemistry programme (Thông tư 32/2018/TT-BGDĐT): IUPAC names; 13 familiar Vietnamese names kept for the elements, with the English name — as stated by GS.TS Đặng Thị Oanh (Báo Đại Đoàn Kết) and PGS.TS Cao Cự Giác (cm.pek.edu.vn)', url: 'https://daidoanket.vn/doi-cach-doc-ten-cac-nguyen-to-hoa-hoc-hoc-sinh-boi-roi-giao-vien-ban-khoan-10233769.html', accessed: accessedOf('vi-gdpt/'), licence: 'facts from published interviews; programme PDF page not verified' },
   'mdl-cordero': { name: `Covalent radii: ${bib.Cordero2008 || 'Cordero 2008'} — via mendeleev v1.3.0`, url: 'https://doi.org/10.1039/b801115j', accessed: accessedOf('mendeleev/'), licence: 'numeric facts, cited; mendeleev package MIT' },
   'mdl-alvarez': { name: `van der Waals radii: ${bib.Alvarez2013 || 'Alvarez 2013'} — via mendeleev v1.3.0`, url: 'https://doi.org/10.1039/c3dt50599e', accessed: accessedOf('mendeleev/'), licence: 'numeric facts, cited; mendeleev package MIT' },
   'mdl-crc': { name: `CRC Handbook values (${bib.haynes2014crc || 'Haynes 2014'}; ${bib.haynes2016crc || 'Haynes 2016'}) — via mendeleev v1.3.0`, url: 'https://github.com/lmmentel/mendeleev', accessed: accessedOf('mendeleev/'), licence: 'individual numeric facts, cited (the Handbook itself is proprietary)' },
@@ -92,16 +92,16 @@ const SOURCES = {
   nubase: { name: 'NUBASE2020: F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, G. Audi, Chin. Phys. C 45, 030001 (2021)', url: 'https://doi.org/10.1088/1674-1137/abddae', accessed: accessedOf('nubase/'), licence: 'CC BY 3.0 (open-access publication)' },
   codata: { name: 'CODATA 2022 recommended values of the fundamental physical constants (NIST)', url: 'https://physics.nist.gov/cuu/Constants/', accessed: accessedOf('nist-codata/'), licence: 'individual constants used as cited facts (moony, 2026-11-20)' },
   w3c: { name: 'W3C CSS Color 4 sample code — XYZ (D65) to linear sRGB matrix (IEC 61966-2-1)', url: 'https://drafts.csswg.org/css-color-4/conversions.js', accessed: accessedOf('w3c/'), licence: 'W3C Software and Document License' },
-  fc: { name: 'Gemini fact-check of 2026-11-20 (FACTCHECK.md): correction with the citation given there; our consistency check in the note', url: '', licence: 'n/a' },
-  ans: { name: 'Research answers of 2026-11-20 (RESEARCH.md › Answers, Gemini batch 2, partly spot-checked by the project): the underlying citation is in the note', url: '', licence: 'n/a' },
+  fc: { name: 'Gemini fact-check of 2026-11-20: correction with the citation given there; our consistency check in the note', url: '', licence: 'n/a' },
+  ans: { name: 'Research answers of 2026-11-20 (Gemini batch 2, partly spot-checked by the project): the underlying citation is in the note', url: '', licence: 'n/a' },
   layout: { name: 'Computed from Z: 18-column layout with group 3 = Sc, Y, Lu, Lr (2021 IUPAC project provisional recommendation); f-block La–Yb, Ac–No', url: 'https://iupac.org/what-we-do/periodic-table-of-elements/', licence: 'n/a (layout convention)' },
   calc: { name: 'Computed in this project from sourced inputs (method in the note)', url: '', licence: 'n/a' },
   model: { name: 'Modelling assumption of this app (stated in the note)', url: '', licence: 'n/a' },
   sym: { name: 'Atomic positions fixed by space-group symmetry (no measured parameter needed)', url: '', licence: 'n/a' },
-  spec: { name: 'Project scope decision (SPEC.md §5: molecular and complex solids later)', url: '', licence: 'n/a' },
+  spec: { name: 'Project scope decision: molecular and complex solids later', url: '', licence: 'n/a' },
   wc65: { name: 'Waber & Cromer (1965), Orbital radii of atoms and ions, J. Chem. Phys. 42, 4116 (relativistic Dirac–Slater radius of the outermost orbital; values as transcribed in HORTON data/elements.csv), converted to an effective charge as Clementi–Raimondi values relate to Slater-type orbitals: Z_eff = n(n−1) / r_max (bohr)', url: 'https://doi.org/10.1063/1.1695904', licence: 'numbers cited from the paper' },
   lines: { name: 'Our own one-line descriptions (data/curated/element-lines.json), each checked against the Wikipedia lead section of the element (revision in the note); Vietnamese drafted for moony', url: 'https://en.wikipedia.org/', accessed: accessedOf('wikipedia/intros'), licence: 'our text; facts from CC BY-SA 4.0 pages (no text copied)' },
-  placeholder: { name: 'PLACEHOLDER — unverified value awaiting a source (see QUESTIONS.md)', url: '', licence: 'n/a' },
+  placeholder: { name: 'PLACEHOLDER — unverified value awaiting a source', url: '', licence: 'n/a' },
   none: { name: 'No value in our sources (reason given)', url: '', licence: 'n/a' },
 };
 const addCodSource = (file, cif) => {
@@ -342,7 +342,7 @@ for (const sym of Object.keys(COD_PHASES)) {
 }
 
 // 13. NIST lines: a handful of visible lines of the neutral atom, and the colour they mix to.
-// How the lines are chosen and how bright they are (atom view round 2, PROPOSALS-atom.md r2 #1):
+// How the lines are chosen and how bright they are:
 //  - NIST ASD lines of the neutral atom between 380 and 750 nm (air), observed by NIST.
 //  - Lines from levels above the first ionization energy are left out: core-excited levels (sodium's
 //    2p5 3s 3d at ~36 eV gave its old violet lines) never show in a flame, lamp or tube.
@@ -434,8 +434,8 @@ export function layoutOf(Z) {
 
 // ---------------------------------------------------------------------------------------------
 const CATS = { 'Alkali metal': 'alkali', 'Alkaline earth metal': 'alkaline-earth', 'Transition metal': 'transition', 'Post-transition metal': 'post-transition', Lanthanide: 'lanthanide', Actinide: 'actinide', Metalloid: 'metalloid', Nonmetal: 'nonmetal', Halogen: 'halogen', 'Noble gas': 'noble-gas' };
-const MOLECULAR = ['H', 'N', 'O', 'F', 'Cl', 'Br', 'I', 'P', 'S']; // SPEC §5 "Later"
-const COMPLEX = ['B', 'Mn']; // SPEC §5 "Later"
+const MOLECULAR = ['H', 'N', 'O', 'F', 'Cl', 'Br', 'I', 'P', 'S']; // molecular solids: later
+const COMPLEX = ['B', 'Mn']; // complex solids: later
 const PEARSON_SG = { cI2: [229], cF4: [225], hP2: [194], hP4: [194], cF8: [227], hR1: [166], hR2: [166], hR3: [166], hP3: [152, 154], tI2: [139], tI4: [141], oS8: [64], oS4: [63], oP8: [62], mP16: [11], cP1: [221] };
 // Our own canonical structure names (no Wikipedia wording copied); key = prototype or Pearson symbol
 const STRUCT_NAME = {
@@ -505,7 +505,7 @@ for (const Z of ZS) {
   const L = layoutOf(Z);
   const superheavy = Z >= 100; // never made in bulk (fact-check: Fm–Og)
 
-  // ---- names: IUPAC first, Vietnamese/traditional second ("sodium · natri", SPEC §3)
+  // ---- names: IUPAC first, Vietnamese/traditional second ("sodium · natri")
   const iupac = (wd.en || pc.Name).toLowerCase();
   const gd = GDPT13.names.find(n => fold(n) === fold(wd.vi));
   const names = {
@@ -755,7 +755,7 @@ for (const Z of ZS) {
   const ln = linesFor(Z, sym, NIST_IE.get(Z)?.get(0)?.ie ?? null);
   const lines = ln.none ? { none: ln.none } : clean({ basis: ln.basis, n: ln.total, used: ln.used, ex: ln.dropped || undefined, glow: ln.glow || (LAMP[sym] && LAMP[sym].xy), lamp: LAMP[sym] ? 1 : undefined, v: ln.v });
 
-  // the element card's first line: our own words, checked against the Wikipedia lead (REDESIGN-PLAN §2, QUESTIONS Q17)
+  // the element card's first line: our own words, checked against the Wikipedia lead
   const ln1 = LINES[sym];
   const line = ln1 ? V({ en: ln1.en, vi: ln1.vi }, 'lines', { n: `checked against Wikipedia: ${ln1.wiki} (revision ${ln1.rev})`, url: `https://en.wikipedia.org/w/index.php?oldid=${ln1.rev}`, check: ln1.check }) : undefined;
   elements.push({ Z, sym, names, f, cfg: subs.map(s => [s.n, s.l, s.occ]), zeff, ph, lat: lat.out, lines, ...(line ? { line } : {}), wpRev: wp ? wp.revid : null, col32: L.col32, fIndex: L.fIndex });
@@ -798,7 +798,7 @@ function pearsonOf(sgNumber, sg, n) {
 function applyHighT(sym, phases, out) {
   const H = HIT[sym];
   if (!H) return null;
-  if (H.note) { out.hiNote = V(H.note, 'ans', { n: 'RESEARCH.md Answers Q8' }); return null; }
+  if (H.note) { out.hiNote = V(H.note, 'ans', { n: 'high-temperature phase notes' }); return null; }
   const mid = v => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v);
   const base = phases.find(p => p.id === out.def);
   if (!base.label) base.label = `α-${sym}`;
@@ -932,7 +932,7 @@ function buildLattice({ Z, sym, structs }) {
     const g = phases.find(p => p.proto === 'fcc'), b = phases.find(p => p.proto === 'dhcp');
     if (g && b) {
       out.def = g.id; g.alt = false; b.alt = true; g.label = 'γ-Ce'; b.label = 'β-Ce';
-      out.defNote = V('γ-Ce (fcc) is shown by default: it is what room-temperature cerium usually is. β-Ce (dhcp) is the true equilibrium form at 20 °C (β↔γ equilibrium near 75 °C), but γ turns into β only on cooling below about −15 °C (large hysteresis).', 'ans', { n: 'RESEARCH.md Answers Q2: Koskimaki, Gschneidner & Panousis 1974, doi:10.1016/0022-0248(74)90098-0; Wikipedia: Cerium. γ-Ce a = 516.12 pm agrees with COD 9010987.' });
+      out.defNote = V('γ-Ce (fcc) is shown by default: it is what room-temperature cerium usually is. β-Ce (dhcp) is the true equilibrium form at 20 °C (β↔γ equilibrium near 75 °C), but γ turns into β only on cooling below about −15 °C (large hysteresis).', 'ans', { n: 'Koskimaki, Gschneidner & Panousis 1974, doi:10.1016/0022-0248(74)90098-0; Wikipedia: Cerium. γ-Ce a = 516.12 pm agrees with COD 9010987.' });
     }
   }
   const hiTrans = applyHighT(sym, phases, out);

@@ -7,7 +7,7 @@
 //   node tools/fetch.mjs --only=nist-lines,cod --force
 //
 // Raw files whose licence does not clearly allow public redistribution are listed in
-// data/raw/.gitignore (kept locally, re-fetchable from the manifest). See DECISIONS.md.
+// data/raw/.gitignore (kept locally, re-fetchable from the manifest).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -202,7 +202,7 @@ async function wikipedia() {
   await fetchTo('wikipedia', 'wikipedia/article-synthetic-element.json', syn, {
     validate: b => (JSON.parse(b).query ? null : 'no query'),
   });
-  // Articles used to verify the Gemini fact-check corrections (FACTCHECK.md): actinide lattices,
+  // Articles used to verify the Gemini fact-check corrections: actinide lattices,
   // cerium phases, radium, discovery/isolation years, and the analytic CIE 1931 fit.
   const fc = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
     action: 'query', prop: 'revisions', rvprop: 'content|ids|timestamp', rvslots: 'main', format: 'json', formatversion: '2', redirects: '1',
@@ -313,7 +313,7 @@ async function cod() {
   }
 }
 
-// ---- 9b. COD entries for high-temperature phases (ids from RESEARCH.md › Answers Q8) -------------
+// ---- 9b. COD entries for high-temperature phases ---------------------------------------------
 export const COD_HIGH_T = {
   Ti: ['9008554'], Zr: ['9008559'], Hf: ['1522789'], Co: ['9012926', '9012948'], La: ['1523533'], Ca: ['9011034', '9012732'],
   Sr: ['9012760', '9008551'], Th: ['9008553'], U: ['2106190', '1539778'], Np: ['9008586', '9008547'],
@@ -324,11 +324,11 @@ async function codHighT() {
   for (const [sym, ids] of Object.entries(COD_HIGH_T)) for (const id of ids) {
     await fetchTo('cod', `cod/${id}.cif`, `https://www.crystallography.net/cod/${id}.cif`, {
       timeout: 120000, validate: b => (b.toString('utf8').includes('_cell_length_a') ? null : 'not a CIF'),
-      extra: { element: sym, phase: 'high-temperature phase (RESEARCH.md Answers Q8)' },
+      extra: { element: sym, phase: 'high-temperature phase' },
     });
   }
 }
-// Second published source for the GDPT-2018 naming rule (RESEARCH.md › Answers Q7)
+// Second published source for the GDPT-2018 naming rule
 async function viGdpt2() {
   await fetchTo('vi-gdpt', 'vi-gdpt/cm-pek-811.html', 'https://cm.pek.edu.vn/fr/news/dien-dan-giao-duc/vi-sao-chuong-trinh-gdpt-2018-dung-ten-goi-nguyen-to-hoa-hoc-bang-tieng-anh-811.html', {
     headers: { 'User-Agent': 'Mozilla/5.0' }, validate: b => (b.toString('utf8').includes('13 nguyên tố') ? null : 'expected text not found'),

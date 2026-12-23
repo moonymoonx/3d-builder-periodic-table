@@ -6,8 +6,8 @@ import { fmtField, stateAt, outerZeff } from '../data.js';
 import { showSource } from './source.js';
 
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-export const prettyConfig = s => String(s).replace(/([spdf])(\d+)/g, (_, l, n) => l + n.split('').map(c => SUP[c]).join(''));
-export const prettyTerm = s => String(s).replace(/^(\d+)([A-Z])(\*?)<?([\d/]+)>?$/, (_, m, L, odd, J) => `${m.split('').map(c => SUP[c]).join('')}${L}${odd ? '°' : ''}${J.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]).replace('/', '⁄')}`);
+const prettyConfig = s => String(s).replace(/([spdf])(\d+)/g, (_, l, n) => l + n.split('').map(c => SUP[c]).join(''));
+const prettyTerm = s => String(s).replace(/^(\d+)([A-Z])(\*?)<?([\d/]+)>?$/, (_, m, L, odd, J) => `${m.split('').map(c => SUP[c]).join('')}${L}${odd ? '°' : ''}${J.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]).replace('/', '⁄')}`);
 
 /** A sourced value as a button: tap it to see its source, notes and other sources. */
 export const valueBtn = (label, v, e, text) => {

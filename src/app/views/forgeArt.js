@@ -1,7 +1,6 @@
 // Art for the forge (Hold a piece · heat it), all made in code and cheap enough for phones:
 // a glass vessel that shows only at its edges (Fresnel), soft incandescent glows billboarded around
-// every hot atom (one instanced draw), the glowing molten pool, and the "spokes" from one atom to the
-// neighbours it touches. Scene units are picometres.
+// every hot atom (one instanced draw), and the glowing molten pool. Scene units are picometres.
 import * as THREE from 'three';
 
 /** Glass: nearly invisible face-on, a soft sheen where you look along it (no CAD wireframe). */
@@ -98,17 +97,3 @@ export function moltenPool() {
   return { mesh, mat, uni };
 }
 
-/** Spokes from one atom to each neighbour it touches (the "8 neighbours" made visible). */
-export function spokes() {
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 6), 3));
-  const mat = new THREE.LineBasicMaterial({ color: '#1C1A17', transparent: true, opacity: 0.85, depthTest: false });
-  const mesh = new THREE.LineSegments(geo, mat);
-  mesh.renderOrder = 6;
-  mesh.frustumCulled = false;
-  const dots = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: '#1C1A17', size: 7, sizeAttenuation: false, depthTest: false, transparent: true }));
-  dots.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3));
-  dots.renderOrder = 6;
-  dots.frustumCulled = false;
-  return { mesh, mat, dots };
-}

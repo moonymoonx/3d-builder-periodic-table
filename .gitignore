@@ -1,5 +1,6 @@
 node_modules/
 *.log
+data/crosscheck.md
 
 # private / third-party, kept local only
 claude-sessions/

@@ -85,9 +85,9 @@ export function runValidation({ report = false, quiet = false } = {}) {
   const nameBad = D.elements.filter(e => !e.names.en?.[0] || !e.names.vi?.[0]);
   check('every element has an English and a Vietnamese name', nameBad.length === 0, nameBad.map(e => e.sym).join(','));
   check('13 GDPT-2018 Vietnamese names kept as the second name', D.elements.filter(e => e.names.viAlt && e.names.viAlt[1] === 'gdpt').length === 13);
-  check('VI names put the IUPAC name first ("sodium · natri", SPEC §3)', D.elements.every(e => e.names.vi[0] === e.names.en[0].toLowerCase()) && E('Na').names.viAlt?.[0] === 'natri');
+  check('VI names put the IUPAC name first ("sodium · natri")', D.elements.every(e => e.names.vi[0] === e.names.en[0].toLowerCase()) && E('Na').names.viAlt?.[0] === 'natri');
 
-  // ---- 6. golden values (SPEC §6) -----------------------------------------------------------
+  // ---- 6. golden values -----------------------------------------------------------
   const ga = E('Ga').f.mp[0];
   check('golden: Ga melting point 29.76 °C', (ga - 273.15).toFixed(2) === '29.76', `${ga} K = ${(ga - 273.15).toFixed(2)} °C`);
   const fe = E('Fe').lat.phases.find(p => p.label === 'α-Fe');
@@ -259,7 +259,7 @@ export function runValidation({ report = false, quiet = false } = {}) {
   const used = new Set();
   const collect = v => { if (isVal(v)) used.add(v[1]); };
   for (const e of D.elements) { Object.values(e.f).forEach(collect); Object.values(e.names).forEach(v => v && collect(v)); Object.values(e.zeff).forEach(collect); }
-  check('placeholders are few and tracked in QUESTIONS.md', nPlaceholder <= 40 && fs.readFileSync(path.join(ROOT, 'QUESTIONS.md'), 'utf8').includes('Q1'), `${nPlaceholder} placeholder values`);
+  check('placeholders are few', nPlaceholder <= 40, `${nPlaceholder} placeholder values`);
 
   if (report) {
     const all = [];

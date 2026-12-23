@@ -1,4 +1,4 @@
-// Home place: the chrome around the table (SPEC §0, STYLE.md). One hero (the table), one obvious
+// Home place: the chrome around the table. One hero (the table), one obvious
 // action (tap an element), everything else quieter:
 //   top bar  — wordmark (or a back link), "Find an element", EN | VI, menu
 //   bottom   — the one prompt; a quiet row of lens chips; a lens banner (hook + caption + control)
@@ -36,7 +36,7 @@ export function buildHome(ui, hooks) {
   const bannerSlot = h('div', { class: 'hero-banner' });
   const chips = h('div', { class: 'hero-lenses', role: 'toolbar' });
   const legend = h('div', { class: 'hero-legend', hidden: true });
-  // after zooming or turning the table: one pill back to the whole table (STYLE §7 "⌂ recentres")
+  // after zooming or turning the table: one pill back to the whole table
   const reset = h('button', { type: 'button', class: 'ui-btn ui-btn--secondary hero-reset', hidden: true, onclick: () => hooks.onReset() },
     h('span', { class: 'ui-btn__icon', 'aria-hidden': 'true' }, '⌂'), h('span', { class: 'ui-btn__label' }));
   const bottom = h('div', { class: 'hero-bottom' }, legend, prompt, reset, bannerSlot, chips);
@@ -161,7 +161,7 @@ export function buildHome(ui, hooks) {
   }
   function updateHeat() {
     if (!heatRead) return;
-    replace(heatRead, degC(state.T)); // °C only here; kelvin lives in the details (STYLE.md §4)
+    replace(heatRead, degC(state.T)); // °C only here; kelvin lives in the details
     const v = String(Math.round(toS(state.T) * 1000));
     if (heatInput.value !== v && document.activeElement !== heatInput) heatInput.value = v;
   }

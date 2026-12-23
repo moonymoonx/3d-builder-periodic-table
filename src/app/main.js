@@ -3,7 +3,7 @@
 // The card's doors lead into the deep places: the atom (places/atom.js), the forge (places/heat.js) or the
 // sample place (places/sample.js, view 'hold'), patterns and side by side (places/patterns.js, compare.js).
 // The old sample view (view 'sample') is not built: its links are redirected at boot (below).
-// Carbon's diamond lives in Side by side (DECISIONS.md, finishing pass 2).
+// Carbon's diamond lives in Side by side.
 import * as THREE from 'three';
 import { loadData, bySym, byZ, elements, name, altName } from './data.js';
 import { state, set, on, readHash, initHash, LAYOUTS } from './state.js';
@@ -22,7 +22,7 @@ import { buildHome } from './places/home.js';
 import { buildElementCard } from './places/elementCard.js';
 import { buildHeat, forgeable } from './places/heat.js';
 import { buildSample, sampleDoor } from './places/sample.js';
-// strings of the places built in parallel (PARALLEL.md); each session edits only its own file
+// strings of the places built separately; each file stays independent
 import { ATOM_KEYS } from './content/strings-atom.js';
 import { SAMPLE_KEYS } from './content/strings-sample.js';
 import { PATTERNS_KEYS } from './content/strings-patterns.js';
@@ -47,7 +47,7 @@ function boot() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   Object.assign(state, { reduced }, readHash());
   // the legacy sample view (dark stage) is retired: old links open the forge, the sample place, or, for a
-  // second form (carbon's diamond), the two forms side by side (DECISIONS.md, finishing pass 2)
+  // second form (carbon's diamond), the two forms side by side
   if (state.view === 'sample') {
     const e = byZ(state.Z), alt = state.allotrope;
     Object.assign(state, alt && (e.lat.phases || []).some(p => p.id === alt && p.alt) ? { view: 'compare', Z2: e.Z }
@@ -153,7 +153,7 @@ function boot() {
     closeCard();
   }
 
-  // ---- the scale dive: from the tapped tile into its crystal (STYLE.md §7: 1.4 s, crossfade at 70 %) ----
+  // ---- the scale dive: from the tapped tile into its crystal (1.4 s, crossfade at 70 %) ----
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let savedT = null, diving = false;
   async function diveInto(place) {

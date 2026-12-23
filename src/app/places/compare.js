@@ -1,4 +1,4 @@
-// Side by side place (REDESIGN-PLAN §2, SPEC §0): the card's third door. Two specimens on the stage
+// Side by side place: the card's third door. Two specimens on the stage
 // (views/compare.js): by default a litre of each at 20 °C on a balance, so their states and their heft show at a
 // glance; or one atom of each at true scale. Beside the stage a sheet says, in one plain sentence, why this pair
 // is worth a look, then compares them in plain rows (every value opens its source). Curated surprising pairs

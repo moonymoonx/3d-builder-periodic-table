@@ -1,7 +1,7 @@
 {
-  "_note": "PLACEHOLDERS ONLY. Each entry is an unverified working value awaiting a sourced answer (see QUESTIONS.md). Values carry source key 'placeholder' in data/elements.json and are shown as 'unverified' in the UI.",
+  "_note": "PLACEHOLDERS ONLY. Each entry is an unverified working value awaiting a sourced answer. Values carry source key 'placeholder' in data/elements.json and are shown as 'unverified' in the UI.",
   "deltaFe": {
-    "q": "QUESTIONS.md Q1",
+    "q": "Q1",
     "note": "δ-Fe drawn with the α-Fe lattice constant (286.65 pm at 20 °C); the δ-Fe value is not in our sources (fallback only: δ-Fe now uses COD 9013487)"
   }
 }

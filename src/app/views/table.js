@@ -1,4 +1,4 @@
-// Table view (home): 118 porcelain tiles on warm paper (STYLE.md §6). Layouts 18-column (home),
+// Table view (home): 118 porcelain tiles on warm paper. Layouts 18-column (home),
 // 32-column and helix (32 columns wrapped on a cylinder, after de Chancourtois' 1862 helix).
 // Lenses (places/lenses.js) set colour (family / state at T) and height (flat, or one property).
 // The symbol and number are printed on each tile's glaze (atlas texture); family names are written
@@ -18,7 +18,7 @@ const W = TILE.width, H0 = TILE.thickness, HMAX = 3.0; // tallest column: lower 
 const HELIX_R = (32 * 1.06) / (2 * Math.PI), HELIX_DY = 1.45, HELIX_H = 0.5; // radial columns are drawn at half height
 const UP = new THREE.Vector3(0, 1, 0);
 
-export function layoutPose(e, layout, out = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() }) {
+function layoutPose(e, layout, out = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() }) {
   if (layout === 'helix') {
     const a = (e.col32 / 32) * Math.PI * 2;
     const turn = e.f.period[0] - 1 + e.col32 / 32;
@@ -37,7 +37,7 @@ export function layoutPose(e, layout, out = { pos: new THREE.Vector3(), quat: ne
   return out;
 }
 
-export function matchesFilters(e) {
+function matchesFilters(e) {
   if (state.marks && !state.marks.has(e.Z)) return false;
   const F = state.filters;
   if (F.cats && !F.cats.has(e.f.cat[0])) return false;

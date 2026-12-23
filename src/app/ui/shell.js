@@ -1,5 +1,5 @@
 // Dialogs (help/keys, credits, settings) and the FPS meter. The top bar lives in places/home.js.
-import { h, $, toast } from '../dom.js';
+import { h, toast } from '../dom.js';
 import { button, segmented } from './kit.js';
 import { t, getLang, fmtNum } from '../i18n.js';
 import { state, set, shareURL } from '../state.js';
@@ -7,7 +7,7 @@ import { data } from '../data.js';
 import { E, frameStats, setTier } from '../engine.js';
 
 export function buildShell() {
-  const ui = $('#ui');
+  const ui = document.getElementById('ui');
   const S = {};
 
   // ---- modals ---------------------------------------------------------------------------------

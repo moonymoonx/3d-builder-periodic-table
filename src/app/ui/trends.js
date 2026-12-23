@@ -1,9 +1,9 @@
-// The patterns chart, porcelain & ink (STYLE.md): one property against the number of protons, drawn as an
+// The patterns chart, porcelain & ink: one property against the number of protons, drawn as an
 // SVG figure on the paper, like a plate in an illustrated science book. Each element is a small glazed bead
 // in its family pigment (striped when the value is predicted); lines join the dots across each row of the
 // table (or down each column); the selected element wears the verdigris ring and its row is drawn in ink.
 // Two or three callouts in italic ink point at what the data shows ("Each row starts big…").
-// Motion (STYLE.md §7): beads ripple left→right by atomic number when the chart appears or changes
+// Motion: beads ripple left→right by atomic number when the chart appears or changes
 // (650 ms, 250 ms stagger), then the lines are drawn in like a pen stroke; reduced motion makes it instant.
 // The chart knows nothing about elements' meaning: places/patterns.js gives it a model.
 import { h, replace } from '../dom.js';
@@ -21,7 +21,7 @@ function S(tag, attrs, text) {
 const N = 118;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const easeInOut = d => (d < 0.5 ? 4 * d ** 3 : 1 - (-2 * d + 2) ** 3 / 2);
-/** A darker shade of a pigment (the bead's rim), like the tiles' sides (38 % darker, STYLE.md §3). */
+/** A darker shade of a pigment (the bead's rim), like the tiles' sides (38 % darker). */
 function shade(hex, k) {
   const n = parseInt(hex.slice(1), 16);
   const f = c => Math.round(clamp(c * k, 0, 255)).toString(16).padStart(2, '0');

@@ -2,8 +2,8 @@
 // exception detection and Slater's-rules effective nuclear charge.
 // Pure functions; shared by the app and the node test-suite.
 
-export const L_LETTERS = 'spdfghik';
-export const capacity = l => 2 * (2 * l + 1);
+const L_LETTERS = 'spdfghik';
+const capacity = l => 2 * (2 * l + 1);
 export const subshellName = (n, l) => `${n}${L_LETTERS[l]}`;
 
 // Madelung (n + l, then n) order, generated rather than typed.
@@ -46,7 +46,7 @@ export function expandConfig(parsed, coreMap) {
   return sortSubshells([...occ.entries()].map(([k, o]) => { const [n, l] = k.split(',').map(Number); return { n, l, occ: o }; }));
 }
 
-export const sortSubshells = list => list.slice().sort((a, b) => a.n - b.n || a.l - b.l);
+const sortSubshells = list => list.slice().sort((a, b) => a.n - b.n || a.l - b.l);
 export const electronCount = list => list.reduce((s, x) => s + x.occ, 0);
 
 /** Aufbau prediction for a neutral atom with Z electrons. */
@@ -95,7 +95,7 @@ function slaterGroup(n, l) { return l <= 1 ? `${n}sp` : `${n}${L_LETTERS[l]}`; }
 const SLATER_ORDER = ['1sp', '2sp', '3sp', '3d', '4sp', '4d', '4f', '5sp', '5d', '5f', '6sp', '6d', '6f', '7sp', '7d', '8sp'];
 
 /** Shielding constant for one electron in subshell (n,l) of configuration `list` (neutral atom). */
-export function slaterShielding(list, n, l) {
+function slaterShielding(list, n, l) {
   const g = slaterGroup(n, l);
   const gi = SLATER_ORDER.indexOf(g);
   let S = 0;

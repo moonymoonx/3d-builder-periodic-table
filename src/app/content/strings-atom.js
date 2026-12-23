@@ -37,8 +37,8 @@ const EN = {
   'atom.inside': 'Inside {name}',
   'atom.counts': '{p} protons · {e} electrons', 'atom.counts1': '1 proton · 1 electron',
   'atom.hook': 'Cloud shapes decide how atoms join.',
-  // the headline of the whole atom and one cloud: this element's own line where we have one (checked by Gemini,
-  // RESEARCH.md › Answers, atom headlines), else one built from its configuration (Wikipedia: Valence electron)
+  // the headline of the whole atom and one cloud: this element's own line where we have one,
+  // else one built from its configuration (Wikipedia: Valence electron)
   'atom.hook.a1': '{Name} has {k} electrons in its outer shell (shell {n}): they decide how it joins other atoms.', 'atom.hook.a1one': '{Name} has 1 electron in its outer shell (shell {n}): it decides how it joins other atoms.',
   'atom.hook.a2': '{Name} has a full set of {k} outer electrons, so it rarely joins other atoms.', 'atom.hook.a3': '{Name} has {k} electrons in its outer shell (shell {n}) and {d} in shell {n1}’s clover clouds (d): both can take part when it joins other atoms.',
   'atom.hook.a3one': '{Name} has 1 electron in its outer shell (shell {n}) and {d} in shell {n1}’s clover clouds (d): both can take part when it joins other atoms.',

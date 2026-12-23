@@ -3,10 +3,10 @@
 // (effective) nuclear charge, so for a many-electron atom this is a labelled approximation.
 // Pure functions: used by the app (point clouds, isosurfaces) and by tests/validate.mjs.
 
-export function factorial(n) { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; }
+function factorial(n) { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; }
 
 /** Generalized Laguerre polynomial L_k^(alpha)(x) (modern normalisation), by recurrence. */
-export function laguerre(k, alpha, x) {
+function laguerre(k, alpha, x) {
   if (k === 0) return 1;
   let L0 = 1, L1 = 1 + alpha - x;
   for (let i = 1; i < k; i++) {
@@ -16,7 +16,7 @@ export function laguerre(k, alpha, x) {
   return L1;
 }
 
-export function radialNorm(n, l, Z) {
+function radialNorm(n, l, Z) {
   return Math.sqrt(Math.pow((2 * Z) / n, 3) * factorial(n - l - 1) / (2 * n * factorial(n + l)));
 }
 
@@ -27,7 +27,7 @@ export function radial(n, l, Z, r) {
 }
 
 /** Associated Legendre P_l^m(x), m >= 0, WITHOUT the Condon-Shortley phase. */
-export function assocLegendre(l, m, x) {
+function assocLegendre(l, m, x) {
   let pmm = 1;
   if (m > 0) {
     const s = Math.sqrt(Math.max(0, (1 - x) * (1 + x)));
@@ -115,7 +115,7 @@ export function radiusForFraction(n, l, Z, f = 0.9) {
 
 /** Maximum of Y_lm^2 over the sphere (numerical, cached) for rejection sampling. */
 const ymaxCache = new Map();
-export function maxY2(l, m) {
+function maxY2(l, m) {
   const key = l * 16 + (m + 8);
   if (ymaxCache.has(key)) return ymaxCache.get(key);
   let mx = 0;

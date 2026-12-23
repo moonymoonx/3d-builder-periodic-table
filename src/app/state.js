@@ -2,7 +2,7 @@
 const listeners = new Set();
 // 'table' is home; the other views are reached through the element card (the quiz is parked on a branch)
 export const VIEWS = ['table', 'atom', 'trends', 'compare', 'heat', 'hold']; // heat: the forge (Hold a piece · heat it); hold: the sample place (liquids, gases, honest cards)
-export const LENSES = ['families', 'heat', 'mp', 'density', 'rCov', 'ie1', 'en', 'year', 'abund', 'bp', 'ea', 'aw', 'rVdw', 'zeff'];
+const LENSES = ['families', 'heat', 'mp', 'density', 'rCov', 'ie1', 'en', 'year', 'abund', 'bp', 'ea', 'aw', 'rVdw', 'zeff'];
 export const LAYOUTS = ['s18', 's32', 'helix'];
 
 export const state = {

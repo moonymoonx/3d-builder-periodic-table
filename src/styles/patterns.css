@@ -1,4 +1,4 @@
-/* PATTERNS place (PARALLEL.md: owned by the "patterns" session). Tokens and kit only (STYLE.md, locked);
+/* PATTERNS place. Tokens and kit only;
    class prefix "patterns-" (and "compare-" for Side by side) so nothing here can reach another place.
    The chart is a plate in an illustrated science book: ink on paper, glazed beads, italic notes. */
 
@@ -148,8 +148,8 @@
    a look, then compares them in plain rows. The curated pairs are chips under the stage. */
 .compare-sheet .ui-sheet__body { padding-top: 18px; padding-bottom: 28px; }
 /* rows slide under the compact title bar through a soft paper edge, never cut mid-letter */
-/* it comes to rest on a whole row, just under the compact title bar: nothing is ever left half beneath the bar
-   (STYLE.md §5). The bar covers the body's top 68 px on desktop, 36 px on phones (under the handle). */
+/* it comes to rest on a whole row, just under the compact title bar: nothing is ever left half beneath the bar.
+   The bar covers the body's top 68 px on desktop, 36 px on phones (under the handle). */
 .compare-sheet .ui-sheet__body { scroll-snap-type: y proximity; scroll-padding-top: 76px; }
 .compare-sheet .ui-sheet__body > *, .compare-sheet .compare-row, .compare-sheet .compare-bars, .compare-sheet .ui-disclosure__summary { scroll-snap-align: start; }
 /* phones: while the sheet peeks, its bottom edge fades too, so a row cut by the screen edge reads as "more below" */

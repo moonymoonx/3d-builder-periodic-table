@@ -1,4 +1,4 @@
-// Sample place: "Hold a sample · cool or heat it" (PARALLEL.md scope 2). Everything the forge
+// Sample place: "Hold a sample · cool or heat it". Everything the forge
 // (places/heat.js) does not take: liquids (mercury, bromine), gases, and the honest cards (crystals too
 // complex or never measured, elements never made in bulk). It looks and feels like the forge: the same
 // stage (views/sample.js, look 'forge', created by the router), one big thermometer to drag, a readout,
@@ -82,7 +82,7 @@ const kmh = ms => `${fmtNum(sig3(ms * 3.6), 0)}${NB}km/h`;
  * 'gas' | 'liquid' | 'card' (a solid whose crystal we do not draw) | 'lattice' (a measured crystal: the
  * forge's own, reached here only by stepping through elements) | 'never' (never made in bulk).
  */
-export function placeKind(e) {
+function placeKind(e) {
   const st = stateAt(e, ROOM);
   if (st.s === 'unknown' || (e.lat.kind === 'predicted' && st.p)) return 'never';
   if (st.s === 'gas') return 'gas';
@@ -109,7 +109,7 @@ export function sampleDoor(e) {
  * temperature always inside. Things that never glow stop short of the glow (about 490 °C), so the room
  * never dims for them. Helium (it never freezes) runs down to 1 K, a whisker above absolute zero.
  */
-export function rangeOf(e) {
+function rangeOf(e) {
   const ev = eventsOf(e);
   const below = ev.filter(x => x.T < ROOM - 0.5).map(x => x.T), above = ev.filter(x => x.T > ROOM + 0.5).map(x => x.T);
   let lo = ROOM, hi;
@@ -127,7 +127,7 @@ export function rangeOf(e) {
 
 // ---- the thermometer --------------------------------------------------------------------------------
 // It mirrors the forge's (places/heat.js, heat.css) so the two read as one instrument, and it is built
-// as a self-contained factory so the kit's shared thermometer can replace it (PROPOSALS-sample.md §3).
+// as a self-contained factory so the kit's shared thermometer can replace it.
 // The fill grows from room temperature, where the bulb sits (the forge's left end is room temperature
 // too): to the right in the forge's heated-metal colours, to the left in cold blues (the kit's
 // heat-map slider). Colours follow the temperature itself, so the forge's ramp lands where it does on
@@ -369,7 +369,7 @@ export function buildSample(ui, hooks = {}) {
     capKind = kindOf;
     if (text === lastCaption) return;
     lastCaption = text;
-    // [[…]] marks words coloured like the part of the sample they name (STYLE §2)
+    // [[…]] marks words coloured like the part of the sample they name
     replace(caption, text.split(/\[\[(.+?)\]\]/).map((part, i) => (i % 2 ? h('span', { class: 'sample-cell-word' }, part) : part)));
     caption.classList.remove('is-new'); void caption.offsetWidth; caption.classList.add('is-new');
   }
@@ -450,7 +450,7 @@ export function buildSample(ui, hooks = {}) {
     kind = placeKind(el);
     ({ lo, hi } = rangeOf(el));
     // where a measured piece of crystal ends below the melting point and none follows (α-Mn at 980 K, α-S at
-    // 368.3 K: RESEARCH.md, crystal pieces), the sample re-stacks into a crystal we have no piece of
+    // 368.3 K), the sample re-stacks into a crystal we have no piece of
     const mp = el.ph.mp?.[0] ?? el.ph.sub?.[0] ?? Infinity;
     const ends = (el.lat.pieces || []).filter(pc => pc.T[1] != null && pc.T[1] < mp && !pieceAt(el, pc.T[1] + 0.01)).map(pc => ({ T: pc.T[1], key: 'pieceEnd' }));
     events = [...eventsOf(el), ...ends].sort((a, b) => a.T - b.T).filter(x => x.T > lo && x.T < hi);
@@ -741,7 +741,7 @@ export function buildSample(ui, hooks = {}) {
   function release() { holdRow = false; if (heldRow) { heldRow = false; lastBtns = ''; renderButtons(); } }
   actions.addEventListener('pointerover', ev => { mouseOnRow = ev.pointerType === 'mouse'; });
   actions.addEventListener('pointerleave', () => { mouseOnRow = false; release(); });
-  // arriving by the scale dive, the panel steps aside until the camera has drawn back (STYLE §7)
+  // arriving by the scale dive, the panel steps aside until the camera has drawn back
   let arriving = null;
   function arrive(wait) {
     if (arriving) { arriving.obs.disconnect(); clearTimeout(arriving.t1); clearTimeout(arriving.t2); arriving = null; }

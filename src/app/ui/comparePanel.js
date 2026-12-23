@@ -1,5 +1,5 @@
 // Side by side: the logic behind the place (places/compare.js) and its stage (views/compare.js). No DOM.
-// Curated surprising pairs first (DESIGN-STUDY §4.7, REDESIGN-PLAN §2), a partner for any element, the
+// Curated surprising pairs first, a partner for any element, the
 // facts compared and the takeaway sentence's ingredients. Every number comes from our data; the curated
 // takeaways' premises are checked against it in tests/compare.test.mjs.
 import { elements, byZ, bySym, propValue, stateAt, isPred, data } from '../data.js';
@@ -50,7 +50,7 @@ export function litre(e) {
   return { kg: gas ? (d[0] * K0) / ROOM : d[0], gas, v: d, pred: isPred(d) };
 }
 export const radiusOf = (e, mode) => { const v = mode === 'vdw' ? e.f.rVdw : e.f.rCov; return v && v[0] != null ? v : null; };
-export const meltK = e => (e.ph.mp && e.ph.mp[0] != null && !isPred(e.ph.mp) ? e.ph.mp[0] : null);
+const meltK = e => (e.ph.mp && e.ph.mp[0] != null && !isPred(e.ph.mp) ? e.ph.mp[0] : null);
 
 /**
  * The takeaway for any pair, decided like the card's "Side by side" door (places/elementCard.js pairHook),

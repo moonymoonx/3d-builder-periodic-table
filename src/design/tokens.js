@@ -1,4 +1,4 @@
-// Design tokens: the ONE source of truth for colour, type, space, motion and the 3D look (STYLE.md).
+// Design tokens: the ONE source of truth for colour, type, space, motion and the 3D look.
 // Read by the app (3D materials, lights, printed tile labels) and by tools/build.mjs, which writes them
 // as CSS custom properties (:root { --paper: … }) at the top of the inlined stylesheet. Pure data: no DOM.
 
@@ -12,7 +12,7 @@ export const color = {
   shadow: '#2A2016',
 };
 
-// Family glazes: muted mineral pigments; ink symbols reach >= 6.7:1 on every one (STYLE.md §3).
+// Family glazes: muted mineral pigments; ink symbols reach >= 6.7:1 on every one.
 export const pigment = {
   alkali: '#E8955A', 'alkaline-earth': '#EBC55E', transition: '#8FA9CF', 'post-transition': '#A9CBD6', metalloid: '#7FC0A8',
   nonmetal: '#B5D27F', halogen: '#E39BBA', 'noble-gas': '#B7A6DA', lanthanide: '#DCC6A0', actinide: '#C9967C',
@@ -32,13 +32,13 @@ export const font = {
   sans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif',
 };
 // [size px, line-height px] desktop / phone
-export const type = {
+const type = {
   display: [56, 60, 40, 44], title: [30, 36, 24, 30], lead: [20, 30, 18, 27],
   body: [16, 25, 16, 24], label: [14, 20, 14, 20], caption: [13, 18, 13, 18],
 };
-export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 };
-export const radius = { chip: 10, card: 16, pill: 999 };
-export const elevation = {
+const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 };
+const radius = { chip: 10, card: 16, pill: 999 };
+const elevation = {
   paper: '0 1px 2px rgba(28,26,23,0.06), 0 8px 24px rgba(28,26,23,0.08)',
   float: '0 2px 4px rgba(28,26,23,0.06), 0 16px 40px rgba(28,26,23,0.14)',
 };
@@ -51,7 +51,7 @@ export const motion = {
   parallaxMaxDeg: 1.2,
 };
 
-// 3D: daylight studio (STYLE.md §6).
+// 3D: daylight studio.
 export const light = {
   sky: '#FFF7EC', ground: '#D9CFC0', hemi: 0.95,
   key: '#FFF1DE', keyIntensity: 2.0, keyPos: [-9, 22, 14],

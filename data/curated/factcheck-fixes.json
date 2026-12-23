@@ -1,5 +1,5 @@
 {
-  "_note": "Corrections from the Gemini fact-check of 2026-11-20 (FACTCHECK.md), applied by tools/build-data.mjs. 'from' = value read from a raw file we hold (source wins); 'value' = explicit value (null = no 1-atm value); 'flag' = mark as predicted/estimated; 'why' = our explanation shown in the app. Values only available from the fact-check use source key 'fc' with Gemini's citation in 'cite' and our consistency check in 'check'.",
+  "_note": "Corrections from the Gemini fact-check of 2026-11-20 (the 2026-11-20 fact-check), applied by tools/build-data.mjs. 'from' = value read from a raw file we hold (source wins); 'value' = explicit value (null = no 1-atm value); 'flag' = mark as predicted/estimated; 'why' = our explanation shown in the app. Values only available from the fact-check use source key 'fc' with Gemini's citation in 'cite' and our consistency check in 'check'.",
   "values": [
     {
       "sym": "Ga",
@@ -146,13 +146,13 @@
       "field": "bp",
       "from": "boiling point K",
       "flag": "p",
-      "why": "Not measured directly: both values are extrapolations of vapour pressures measured only up to about 2074 K (Ackermann & Rauh 1975, doi:10.1016/0021-9614(75)90058-0). Shown: 4447 K (Wikipedia; NIST WebBook). Other value: PubChem 4175 K (3902 °C, Jefferson Lab). Low confidence (RESEARCH.md Answers Q10)."
+      "why": "Not measured directly: both values are extrapolations of vapour pressures measured only up to about 2074 K (Ackermann & Rauh 1975, doi:10.1016/0021-9614(75)90058-0). Shown: 4447 K (Wikipedia; NIST WebBook). Other value: PubChem 4175 K (3902 °C, Jefferson Lab). Low confidence (Q10)."
     },
     {
       "sym": "Am",
       "field": "bp",
       "flag": "p",
-      "why": "Extrapolated value (CRC, Lange's, PubChem: 2284 K). The 2880 K given by Wikipedia traces to a 1955 effusion study (Carniglia & Cunningham, doi:10.1021/ja01611a028) (RESEARCH.md Answers Q10)."
+      "why": "Extrapolated value (CRC, Lange's, PubChem: 2284 K). The 2880 K given by Wikipedia traces to a 1955 effusion study (Carniglia & Cunningham, doi:10.1021/ja01611a028) (Q10)."
     }
   ],
   "lattices": {
@@ -162,7 +162,7 @@
       "a": 349.6,
       "c": 1133.1,
       "src": "fc",
-      "cite": "Cunningham & Wallmann (1964), as given in the fact-check (FACTCHECK.md §3.1)",
+      "cite": "Cunningham & Wallmann (1964), as given in the fact-check (the 2026-11-20 fact-check §3.1)",
       "check": "Wikipedia's Curium article gives a = 365 pm, c = 1182 pm instead; the fact-check cell reproduces PubChem's density (see note), the article's does not."
     },
     "Bk": {
@@ -171,7 +171,7 @@
       "a": 341.6,
       "c": 1106.9,
       "src": "fc",
-      "cite": "Peterson et al. (1971), as given in the fact-check (FACTCHECK.md §3.1)",
+      "cite": "Peterson et al. (1971), as given in the fact-check (the 2026-11-20 fact-check §3.1)",
       "check": "Wikipedia's Berkelium article gives 341 pm and 1107 pm (agrees)."
     },
     "Cf": {
@@ -186,7 +186,7 @@
         1104.0
       ],
       "src": "fc",
-      "cite": "Radchenko et al. (1986), as given in the fact-check (FACTCHECK.md §3.1) as ranges",
+      "cite": "Radchenko et al. (1986), as given in the fact-check (the 2026-11-20 fact-check §3.1) as ranges",
       "check": "Drawn at the middle of the reported ranges."
     },
     "Es": {
@@ -200,7 +200,7 @@
     }
   },
   "gas": {
-    "_note": "Particles in the gas phase near the boiling point (for the gas speed sqrt(3RT/M)). Fact-check FACTCHECK.md §B #23.",
+    "_note": "Particles in the gas phase near the boiling point (for the gas speed sqrt(3RT/M)). Fact-check the 2026-11-20 fact-check §B #23.",
     "H": 2,
     "N": 2,
     "O": 2,
@@ -213,6 +213,6 @@
   },
   "nuclearR0_fm": {
     "value": 0.94,
-    "cite": "Fact-check FACTCHECK.md §B #21: R_rms ≈ 0.94·A^(1/3) fm (√(3/5) × the uniform-sphere 1.2 fm)"
+    "cite": "Fact-check the 2026-11-20 fact-check §B #21: R_rms ≈ 0.94·A^(1/3) fm (√(3/5) × the uniform-sphere 1.2 fm)"
   }
 }

@@ -1,4 +1,4 @@
-// UI kit: the shared components every place uses (STYLE.md §5, DESIGN-RULES Layer 1).
+// UI kit: the shared components every place uses.
 // Each factory returns a DOM element (or a small handle); styles live in src/styles/kit.css with the
 // "ui-" prefix, so they can never clash with the legacy view classes. Targets are >= 44 px.
 import { h, replace } from '../dom.js';

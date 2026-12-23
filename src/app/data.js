@@ -18,7 +18,7 @@ export const bySym = s => bySymbol.get(String(s).toLowerCase());
 export const source = key => D.sources[key] || { name: key };
 
 /** Accent-insensitive folding for search (Vietnamese đ -> d). */
-export const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
 
 export function name(e, lang = getLang()) { return cap(lang === 'vi' ? e.names.vi[0] : e.names.en[0]); }
 export function altName(e, lang = getLang()) {
@@ -44,8 +44,6 @@ export function search(q, limit = 8) {
 }
 
 // ---- values -------------------------------------------------------------------------------
-export const val = (e, key) => e.f[key] || null;
-export const num = (e, key) => { const v = e.f[key]; return v && typeof v[0] === 'number' ? v[0] : null; };
 export const isPred = v => !!(v && v[2] && v[2].p);
 
 /** Effective nuclear charge felt by the outermost electron (highest n, then highest l). */
@@ -109,8 +107,8 @@ export function stateAt(e, T) {
 }
 
 // ---- formatting ---------------------------------------------------------------------------
-export const K0 = 273.15;
-/** Temperatures: °C first (human scale), kelvin in brackets (STYLE.md §4). both: false gives °C only. */
+const K0 = 273.15;
+/** Temperatures: °C first (human scale), kelvin in brackets. both: false gives °C only. */
 export function fmtTemp(K, { both = true } = {}) {
   if (K == null) return '—';
   const c = K - K0;

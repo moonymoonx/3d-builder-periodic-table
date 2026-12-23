@@ -1,8 +1,8 @@
-// Element card: what you see after tapping an element (REDESIGN-PLAN §2). A side card on desktop,
+// Element card: what you see after tapping an element. A side card on desktop,
 // a bottom sheet on phones. Calm and plain first: name, one human line, three facts with human anchors
 // computed from our data, three doors; every value is tappable for its source, and "All numbers &
 // sources" holds the complete sourced data sheet (nothing removed, only demoted).
-// Phones (hero review r1): the three facts sit in one compact strip and the doors follow at once, and
+// Phones: the three facts sit in one compact strip and the doors follow at once, and
 // the sheet stands exactly tall enough to show the doors; the facts' longer notes come below.
 import { h, replace, isPhone } from '../dom.js';
 import { t, getLang, fmtNum, cap, oneLine } from '../i18n.js';
@@ -14,8 +14,8 @@ import { showSource, closeSource } from '../ui/source.js';
 import { pigment, pigmentCB } from '../../design/tokens.js';
 
 const ROOM = 293.15;
-// "Side by side" partners (DESIGN-STUDY §4.7; hero review r1: familiar or surprising, never a plain
-// neighbour nobody knows). Why the pair is worth a look is computed from our data (pairHook). Elements
+// "Side by side" partners: familiar or surprising, never a plain neighbour nobody knows.
+// Why the pair is worth a look is computed from our data (pairHook). Elements
 // not listed get the element below (or above) them.
 const PAIRS = {
   H: 'Og', Og: 'H', He: 'Os', Os: 'He', Li: 'Fe', Na: 'Cl', Cl: 'Na', K: 'Na', C: 'Si', Si: 'C', N: 'O', O: 'N', P: 'N', S: 'O', I: 'Cl',
@@ -27,7 +27,7 @@ const degC = K => `${fmtNum(K - 273.15, Math.abs(K - 273.15) < 100 ? 1 : 0)} °C
 const inSentence = x => (getLang() === 'vi' && x.names.viAlt && x.names.viAlt[1] === 'gdpt' ? x.names.viAlt[0] : name(x)).toLowerCase();
 
 /** The element's first line: our hand-written line if there is one, else a plain sentence from data. */
-export function lineFor(e) {
+function lineFor(e) {
   if (e.line) return e.line[0][getLang()] || e.line[0].en;
   const fam = cap(t('famOne.' + e.f.cat[0]));
   if (e.Z >= 100 || e.lat.kind === 'predicted') return t('card.genMade', { Fam: fam });
@@ -35,7 +35,7 @@ export function lineFor(e) {
   if (st.s === 'unknown') return `${fam}.`;
   return t('card.gen', { Fam: fam, state: t('stateAdj.' + st.s) + (st.p ? ` (${t('card.pred')})` : '') });
 }
-export function partnerOf(e, fallback) {
+function partnerOf(e, fallback) {
   const s = PAIRS[e.sym];
   return s ? bySym(s).Z : fallback(e.Z);
 }
@@ -49,7 +49,7 @@ const litreKg = e => {
 const meltK = e => (e.ph.mp && e.ph.mp[0] != null && !isPred(e.ph.mp) ? e.ph.mp[0] : null);
 const ratioText = r => (r < 10 ? fmtNum(r, 1) : r < 1000 ? fmtNum(r, 0) : fmtNum(Number(r.toPrecision(3)), 0));
 /** Why a pair is worth a look, in a few words computed from measured values (never predictions). */
-export function pairHook(e, p) {
+function pairHook(e, p) {
   if ((e.Z === 1 && p.Z === 118) || (e.Z === 118 && p.Z === 1)) return t('pair.firstLast');
   const se = stateAt(e, ROOM), sp = stateAt(p, ROOM);
   const le = litreKg(e), lp = litreKg(p);

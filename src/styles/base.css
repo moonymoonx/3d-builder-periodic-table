@@ -1,4 +1,4 @@
-/* BASE — the page itself (STYLE.md "Porcelain & Ink"): warm paper, ink type, two system font stacks.
+/* BASE — the page itself: warm paper, ink type, two system font stacks.
    Values come from the design tokens (src/design/tokens.js -> :root custom properties). */
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }

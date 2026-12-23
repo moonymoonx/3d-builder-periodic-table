@@ -309,7 +309,7 @@ await step('side by side (VI): sentences use the familiar Vietnamese names; size
 });
 // ---- sample ----
 // The sample place (places/sample.js, view 'hold'): liquids, gases and the honest cards in the forge's
-// look. Needs the router lines in WIRING-sample.md.
+// look.
 const holdCaption = () => page.locator('.sample-caption').textContent();
 const holdAt = async (patch, ms = 500) => { await page.evaluate(p => window.__pt.set(p), patch); await page.waitForTimeout(ms); };
 await step('sample: the nitrogen card ("cool it") dives into the sample place; knob, bulb and room mark share one scale; cooled it turns liquid at −196 °C and freezes at −210 °C into a piece of its measured crystal; back returns to the card', async () => {
@@ -440,9 +440,9 @@ await step('sample (VI): the caption uses the familiar name (thủy ngân)', asy
   return cap.slice(0, 60);
 });
 // ---- atom ----
-// "Look inside the atom" (PARALLEL.md scope 1): the porcelain place that replaces the old atom panels
+// "Look inside the atom": the porcelain place that replaces the old atom panels
 const A = () => page.evaluate(() => ({ view: window.__pt.state.view, Z: window.__pt.state.Z, orbital: window.__pt.state.orbital, card: window.__pt.state.card,
-  kiln: document.body.classList.contains('kiln'), title: document.querySelector('.atom-title')?.textContent || '', cap: document.querySelector('.atom-modebody')?.textContent || '' })); // round 3: one cloud's first sentence stands above its picker
+  kiln: document.body.classList.contains('kiln'), title: document.querySelector('.atom-title')?.textContent || '', cap: document.querySelector('.atom-modebody')?.textContent || '' })); // one cloud's first sentence stands above its picker
 await step('atom place: the card door dives into the atom; its own card, no legacy panels', async () => {
   await page.evaluate(() => { const p = window.__pt; p.set({ view: 'table', hideSel: false, lens: 'families', color: 'cat', flat: true, T: 293.15, lang: 'en' }); p.openCard(26); }); // the router's own way: a set({ card: true }) alone opens no card unless the view changes
   await page.waitForTimeout(700);

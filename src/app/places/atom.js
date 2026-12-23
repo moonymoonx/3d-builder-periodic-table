@@ -1,4 +1,4 @@
-// Atom place, "Look inside the atom" (REDESIGN-PLAN §2, STYLE.md §6): the chrome around the atom view.
+// Atom place, "Look inside the atom": the chrome around the atom view.
 // The kit sheet: a card on the right on desktop, a bottom sheet on phones. In reading order:
 //   the hook (why it matters, one line, with its sources) -> three ways to look (whole atom · one cloud ·
 //   its light) -> what that way shows: a plain caption computed from the configuration (NIST), its numbers
@@ -19,7 +19,7 @@ import { ATOM_KEYS } from '../content/strings-atom.js';
 import * as O from '../../physics/orbitals.js';
 import { toHex } from '../../physics/color.js';
 
-// the hooks' sources (REDESIGN-PLAN §4; the light hook: how spectra tell what stars are made of)
+// the hooks' sources; the light hook: how spectra tell what stars are made of
 const NIST_ASD = ['NIST Atomic Spectra Database (Kramida, Ralchenko, Reader and NIST ASD Team)', 'https://physics.nist.gov/PhysRefData/ASD/lines_form.html'];
 const HOOK_SOURCES = {
   clouds: [['Wikipedia: Atomic orbital', 'https://en.wikipedia.org/wiki/Atomic_orbital'], ['Wikipedia: Chemical bond', 'https://en.wikipedia.org/wiki/Chemical_bond']],
@@ -27,7 +27,7 @@ const HOOK_SOURCES = {
     ['Wikipedia: Helium (first seen as a yellow line in sunlight, 1868)', 'https://en.wikipedia.org/wiki/Helium'],
     ['Britannica: Krypton and Xenon (the colours of their glowing tubes)', 'https://www.britannica.com/science/krypton'], ['RSC: Xenon (its blue glow)', 'https://www.rsc.org/periodic-table/element/54/xenon']],
 };
-// the headline's own sources: an element's checked line (RESEARCH.md › Answers, atom headlines), else the rule
+// the headline's own sources: an element's checked line, else the rule
 const HOOK_EL = {"H": [["Wikipedia: Hydrogen", "https://en.wikipedia.org/wiki/Hydrogen"], ["Wikipedia: Hydrogen atom", "https://en.wikipedia.org/wiki/Hydrogen_atom"]], "C": [["Wikipedia: Carbon", "https://en.wikipedia.org/wiki/Carbon"]], "O": [["Wikipedia: Oxygen", "https://en.wikipedia.org/wiki/Oxygen"], ["Wikipedia: Electronegativity", "https://en.wikipedia.org/wiki/Electronegativity"]], "Na": [["Wikipedia: Sodium", "https://en.wikipedia.org/wiki/Sodium"], ["Wikipedia: Alkali metal", "https://en.wikipedia.org/wiki/Alkali_metal"]], "Cl": [["Wikipedia: Chlorine", "https://en.wikipedia.org/wiki/Chlorine"], ["Wikipedia: Sodium chloride", "https://en.wikipedia.org/wiki/Sodium_chloride"]], "Fe": [["Wikipedia: Iron", "https://en.wikipedia.org/wiki/Iron"]], "Cu": [["Wikipedia: Copper", "https://en.wikipedia.org/wiki/Copper"]], "Au": [["Wikipedia: Relativistic quantum chemistry", "https://en.wikipedia.org/wiki/Relativistic_quantum_chemistry"]], "Hg": [["Wikipedia: Relativistic quantum chemistry", "https://en.wikipedia.org/wiki/Relativistic_quantum_chemistry"], ["Wikipedia: Mercury (element)", "https://en.wikipedia.org/wiki/Mercury_(element)"]]};
 const VALENCE = ['Wikipedia: Valence electron', 'https://en.wikipedia.org/wiki/Valence_electron'];
 /** One line on why this atom's clouds matter: its own checked line, or one built from its configuration. */
@@ -48,7 +48,7 @@ function hookLine(e, info) {
 }
 const SUP = d => String(d).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
 /** "[Ar] 3d6 4s2" -> "[Ar] 3d⁶ 4s²" */
-export const prettyCfg = s => String(s).replace(/([spdf])(\d+)/g, (_, l, n) => l + SUP(n));
+const prettyCfg = s => String(s).replace(/([spdf])(\d+)/g, (_, l, n) => l + SUP(n));
 /** Names inside a sentence: lower case; Vietnamese uses the 13 familiar GDPT-2018 names (sắt, đồng…). */
 const gdpt = e => getLang() === 'vi' && e.names.viAlt && e.names.viAlt[1] === 'gdpt';
 const inName = e => (gdpt(e) ? e.names.viAlt[0] : name(e)).toLowerCase();
@@ -167,7 +167,7 @@ export function buildAtom(ui, hooks) {
   function setLight(on) {
     if (light === on) return;
     light = on;
-    document.body.classList.toggle('kiln', on); // the room dims like the forge (STYLE.md §1: a dark room is for light)
+    document.body.classList.toggle('kiln', on); // the room dims like the forge: a dark room is for light
     view.setLight(on, on ? lightSpec(byZ(state.Z)) : null);
     if (!on) { band.hidden = true; replace(band); }
   }

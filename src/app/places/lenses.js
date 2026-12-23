@@ -1,4 +1,4 @@
-// Lenses: the ways to look at the home table (REDESIGN-PLAN §2). A lens decides colour (family or
+// Lenses: the ways to look at the home table. A lens decides colour (family or
 // state at a temperature) and height (flat, or one property), and opens with a one-line hook whose
 // numbers are read from the data. Pure logic: no DOM, no three.js.
 import { t, fmtNum } from '../i18n.js';
@@ -7,8 +7,8 @@ import { bySym, propValue, elements, name } from '../data.js';
 // top row of chips (Gemini critique: physical wonder first; "grip" and "pull" never side by side)
 export const TOP = ['families', 'heat', 'mp', 'density', 'rCov', 'ie1'];
 export const MORE = ['en', 'year', 'abund', 'bp', 'ea', 'aw', 'rVdw', 'zeff'];
-export const ALL = [...TOP, ...MORE];
-const LOG = new Set(['abund']); // heft is linear (hero review r2): gold and osmium tower, gases stay at the floor
+const ALL = [...TOP, ...MORE];
+const LOG = new Set(['abund']); // heft is linear: gold and osmium tower, gases stay at the floor
 
 /** State changes a lens makes to the table (colour mode, flat or property heights, log scale). */
 export function lensSettings(id) {
@@ -29,7 +29,7 @@ export function lensHook(id) {
   return t(`lens.${id}.hook`, p);
 }
 /** Elements that never melt at 1 atm (they turn straight into gas), read from the data. */
-export const sublimers = () => elements().filter(e => e.ph.sub && !propValue(e, 'mp'));
+const sublimers = () => elements().filter(e => e.ph.sub && !propValue(e, 'mp'));
 export function lensCaption(id) {
   if (id !== 'mp') return t(`lens.${id}.cap`);
   const names = sublimers().map(e => name(e));

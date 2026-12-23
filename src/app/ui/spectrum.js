@@ -4,15 +4,14 @@
 // (radiant power relative to the strongest kept line): from NIST's transition probabilities for a gas at
 // 1 eV where NIST grades them, else NIST's relative intensities. How bright a line *looks* is that
 // strength × the eye's sensitivity V(λ) (CIE 1931 ȳ). The glow is the CIE chromaticity of all its lines.
-//   spectrumStrip(e, { onPick })  the atom place's "Its light" (STYLE.md: a dark room for light): a
-//                                 spectroscope band across the stage, one glowing slit per line, as bright as
-//                                 it looks; colour words under it; tap or arrow keys pick a line
+// spectrumStrip(e, { onPick }): the atom place's "Its light", a spectroscope band across the stage,
+// one glowing slit per line, as bright as it looks; colour words under it; tap or arrow keys pick a line
 import { h } from '../dom.js';
 import { t, fmtNum } from '../i18n.js';
 import { data } from '../data.js';
 import { toHex, cmfAt, mul3, gammaEncode } from '../../physics/color.js';
-// the hue is held at these ends, as physics/color.js does (HUE_VIOLET, HUE_RED; not imported: the bundler
-// exports only the first name of `export const HUE_VIOLET = 400, HUE_RED = 680`, PROPOSALS-atom.md r2)
+// Same hue clamps as physics/color.js. Duplicated here because the bundler used to export only
+// the first name of a comma-separated `export const`.
 const HUE_VIOLET = 400, HUE_RED = 680;
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -46,7 +45,7 @@ export function uniqueLines(e) {
 /** Display colour of a wavelength (sRGB 0..1), as in physics/color.js (the hue held at 400 and 680 nm, where
  *  the CIE fit's tails drift; dimmed toward the ends of the visible range), except that the channels outside
  *  sRGB are clipped instead of lifted with white: spectral light lies outside sRGB, and adding white turned
- *  the deep reds crimson (640 nm came out #ff0a46, pink beside neon's red-orange glow). PROPOSALS-atom.md r2. */
+ *  the deep reds crimson (640 nm came out #ff0a46, pink beside neon's red-orange glow). */
 export function lineColour(nm) {
   const { cmfFit: { v: fit }, srgb: { v: M } } = data();
   const rgb = mul3(M, cmfAt(fit, Math.min(HUE_RED, Math.max(HUE_VIOLET, nm)))).map(c => Math.max(0, c));
@@ -56,7 +55,7 @@ export function lineColour(nm) {
   return rgb.map(c => gammaEncode((c / mx) * fade));
 }
 /** The eye's sensitivity at a wavelength (CIE 1931 ȳ, the fit in the data; 1 near 555 nm). */
-export const eyeAt = nm => Math.max(0, cmfAt(data().cmfFit.v, nm)[1]);
+const eyeAt = nm => Math.max(0, cmfAt(data().cmfFit.v, nm)[1]);
 /** The lines with how bright each looks (strength × V(λ)), relative to the brightest-looking one (0..1). */
 export function looks(e) {
   const ln = uniqueLines(e).map(([lam, I]) => ({ lam, I, B: I * eyeAt(lam) }));

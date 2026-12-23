@@ -71,7 +71,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Hf",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/1523182.cif": {
    "source": "cod",
@@ -94,7 +94,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "La",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/1537782.cif": {
    "source": "cod",
@@ -117,7 +117,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "U",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/2100456.cif": {
    "source": "cod",
@@ -140,7 +140,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "U",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/2300702.cif": {
    "source": "cod",
@@ -163,7 +163,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Pu",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/4511285.cif": {
    "source": "cod",
@@ -234,7 +234,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Pu",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008524.cif": {
    "source": "cod",
@@ -257,7 +257,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Np",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008548.cif": {
    "source": "cod",
@@ -268,7 +268,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Pu",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008551.cif": {
    "source": "cod",
@@ -279,7 +279,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Sr",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008553.cif": {
    "source": "cod",
@@ -290,7 +290,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Th",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008554.cif": {
    "source": "cod",
@@ -301,7 +301,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Ti",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008559.cif": {
    "source": "cod",
@@ -312,7 +312,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Zr",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008568.cif": {
    "source": "cod",
@@ -371,7 +371,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Np",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9008587.cif": {
    "source": "cod",
@@ -394,7 +394,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Pu",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9009652.cif": {
    "source": "cod",
@@ -429,7 +429,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Ca",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9011050.cif": {
    "source": "cod",
@@ -536,7 +536,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Ca",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9012760.cif": {
    "source": "cod",
@@ -547,7 +547,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Sr",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9012926.cif": {
    "source": "cod",
@@ -558,7 +558,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Co",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9012948.cif": {
    "source": "cod",
@@ -569,7 +569,7 @@
    "licence": "Crystallography Open Database: data dedicated to the public domain (CC0) per COD; cite the original paper of each entry (recorded per file).",
    "committed": true,
    "element": "Co",
-   "phase": "high-temperature phase (RESEARCH.md Answers Q8)"
+   "phase": "high-temperature phase (Q8)"
   },
   "cod/9013119.cif": {
    "source": "cod",

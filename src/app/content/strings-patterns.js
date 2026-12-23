@@ -1,6 +1,6 @@
 // Wording for the patterns place. English first; Vietnamese is a draft for moony's review.
 // Each chart opens with a question, then a plain answer; the jargon is a caption after the plain name
-// (STYLE.md §4). Element names inside sentences come from the data, except in a hook about one
+// Element names inside sentences come from the data, except in a hook about one
 // particular element (tungsten, helium…), whose premise tests/patterns.test.mjs checks.
 import { STRINGS } from '../i18n.js';
 import { pmGloss } from './unit-gloss.js';

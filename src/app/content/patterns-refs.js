@@ -1,7 +1,7 @@
-// Where the "why it matters" lines of Patterns and Side by side come from. Each hook names its sources
-// (REDESIGN-PLAN §4, DESIGN-STUDY §3); every claim was checked against the page cited (NOTES-patterns.md,
-// PLAN-CRITIQUE.md §1). Numbers on screen come from our data and open their own source when tapped;
-// these are the sources of the sentences around them. `data` points at a source of elements.json.
+// Sources for the "why it matters" lines of Patterns and Side by side. Each hook names its sources;
+// every claim was checked against the page cited. Numbers on screen come from our data and open
+// their own source when tapped; these are the sources of the sentences around them.
+// `data` points at a source of elements.json.
 export const REFS = {
   'periodic-trends': { name: 'Wikipedia: Periodic trends', url: 'https://en.wikipedia.org/wiki/Periodic_trends' },
   'atomic-radius': { name: 'Wikipedia: Atomic radius', url: 'https://en.wikipedia.org/wiki/Atomic_radius' },

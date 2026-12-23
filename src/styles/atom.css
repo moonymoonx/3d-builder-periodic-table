@@ -1,7 +1,7 @@
-/* ATOM place (PARALLEL.md: owned by the "atom" session; places/atom.js over views/atom.js). Tokens and
-   kit only (STYLE.md, locked); class prefix "atom-" so nothing here can reach another place.
-   Daylight for the clouds; the kiln (body.kiln, as in the forge) for "Its light". In the kiln the card
-   takes the forge panel's dark values (STYLE.md §9: kiln text, ember brightened to #F0874F). */
+/* ATOM place (places/atom.js over views/atom.js). Tokens and kit only; class prefix "atom-"
+   so nothing here can reach another place. Daylight for the clouds; the kiln (body.kiln, as in
+   the forge) for "Its light". In the kiln the card takes the forge panel's dark values: kiln
+   text, ember brightened to #F0874F. */
 
 /* a calm stage: only the back link at the top, as in the forge */
 body.place-atom .hero-top__right, body.place-atom .hero-word { display: none; }
@@ -53,7 +53,7 @@ body.diving .atom-ruler, body.diving .atom-hint-drag { opacity: 0; }
 /* ---- the card (kit sheet) ---------------------------------------------------------------------------- */
 .atom-sheet { transition: opacity var(--d-card-in) var(--ease), transform var(--d-card-in) var(--ease), background-color var(--d-kiln) var(--ease-in-out), color var(--d-kiln) var(--ease-in-out); }
 /* once the card scrolls, the rows fade out just under the compact title bar instead of being cut mid-line
-   (STYLE.md §5: rows never run beneath it); the bottom fade whenever more waits below stays */
+   (rows never run beneath it); the bottom fade whenever more waits below stays */
 .atom-sheet.is-scrolled .ui-sheet__body { -webkit-mask: linear-gradient(transparent 0, transparent 66px, #000 90px); mask: linear-gradient(transparent 0, transparent 66px, #000 90px); }
 .atom-sheet.is-scrolled.has-more .ui-sheet__body { -webkit-mask: linear-gradient(transparent 0, transparent 66px, #000 90px, #000 calc(100% - 26px), transparent); mask: linear-gradient(transparent 0, transparent 66px, #000 90px, #000 calc(100% - 26px), transparent); }
 .atom-sheet.has-more:not(.is-scrolled) .ui-sheet__body { -webkit-mask: linear-gradient(#000 calc(100% - 26px), transparent); mask: linear-gradient(#000 calc(100% - 26px), transparent); }
@@ -88,7 +88,7 @@ body.diving .atom-ruler, body.diving .atom-hint-drag { opacity: 0; }
 /* a word coloured like the ink it names: a swatch of the ink before it (the word keeps text contrast) */
 .atom-ink { white-space: nowrap; }
 .atom-ink__dot { display: inline-block; width: 0.62em; height: 0.62em; margin: 0 0.28em 0.06em 0.06em; border-radius: 50%; vertical-align: middle; }
-.atom-ink__dot--plus { background: #C8501E; } .atom-ink__dot--minus { background: #2C5DB0; } /* the electron-cloud inks, STYLE.md §3 */
+.atom-ink__dot--plus { background: #C8501E; } .atom-ink__dot--minus { background: #2C5DB0; } /* the electron-cloud inks */
 /* a value that opens its source: a dotted underline, verdigris on hover */
 .atom-v { position: relative; border: 0; background: transparent; padding: 0; color: inherit; font: inherit; text-align: left; border-bottom: 1px dotted var(--ink-3); cursor: pointer; }
 .atom-v::before { content: ""; position: absolute; inset: -11px -4px; } /* the tap area reaches 44 px */

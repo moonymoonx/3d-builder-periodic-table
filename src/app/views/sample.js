@@ -18,7 +18,7 @@ import { rng32 } from '../../physics/orbitals.js';
 const SPEED_SCALE = 3; // display pm/s per real m/s (the real motion is ~3 x 10^11 times faster)
 const METALS = ['alkali', 'alkaline-earth', 'transition', 'post-transition', 'lanthanide', 'actinide'];
 /** Quicksilver: a metal that is liquid at room temperature (mercury). Its finish belongs to the element, not
- *  its state: frozen, liquid or boiling it stays a mirror of the studio (STYLE.md §6); every other metal keeps
+ * its state: frozen, liquid or boiling it stays a mirror of the studio; every other metal keeps
  *  its family glaze through every change of state, so nothing snaps from one finish to another. */
 const quickZ = new Map();
 const quicksilver = e => { if (!quickZ.has(e.Z)) quickZ.set(e.Z, METALS.includes(e.f.cat[0]) && stateAt(e, 293.15).s === 'liquid'); return quickZ.get(e.Z); };
@@ -123,7 +123,7 @@ function haloTexture(size = 128) {
 }
 
 /**
- * The forge and the sample place (STYLE.md §6 and §9): glazed beads in the family pigment inside a
+ * The forge and the sample place: glazed beads in the family pigment inside a
  * hairline glass cube with an ink unit-cell outline, in daylight; as the metal starts to glow the room
  * dims to the kiln colour (hooks.onKiln) and the glow lights it.
  */
@@ -430,7 +430,7 @@ export function createSampleView(hooks) {
   const occl = new Uint8Array(MAX);
   function updateCluster() {
     occl.fill(0, 0, n); hiAttr.array.fill(0, 0, Math.max(n, 1));
-    // by day only: in the kiln the opened cell read as a fiery cavity (hero review r5)
+    // by day only: in the kiln the opened cell read as a fiery cavity
     const solid = !!spk && current && current.kind === 'solid' && n > 12 && kilnTo !== 1;
     if (spk) spk.rods.count = 0;
     if (!solid) { hiAttr.needsUpdate = true; return; }
@@ -593,7 +593,7 @@ export function createSampleView(hooks) {
     } else for (let i = 0; i < 3 * n; i++) Vv[i] *= 0.2;
     cellLines.visible = false;
     morph = null;
-    // forge: atoms from liquid to gas, never a change of scale (STYLE §6): the liquid's beads overlap a
+    // forge: atoms from liquid to gas, never a change of scale: the liquid's beads overlap a
     // little and blend into one glowing mass, and the vapour keeps them; molecules keep their touching atoms
     setAtomGeometry(molN > 1 ? rc * molR(molN) : 0.57 * dNN);
     // a puddle about 40 % of the crucible's width
@@ -702,7 +702,7 @@ export function createSampleView(hooks) {
       hemi.intensity = 1.0 * (1 - 0.86 * k); key.intensity = 2.0 * (1 - 0.8 * k);
       // glazed beads catch the same soft studio as the table's tiles; a liquid metal by day (mercury) is
       // a mirror: a crisper, stronger glaze over a darker body. The reflections fade with the room light.
-      const quick = quicksilver(e); // mercury: a mirror frozen, liquid or boiling (STYLE.md §6)
+      const quick = quicksilver(e); // mercury: a mirror frozen, liquid or boiling
       atomMat.roughness = quick ? 0.1 : 0.24;
       glowU.uBody.value = quick ? 0.22 : 1;
       glowU.uGlaze.value = quick ? 0 : 0.8 * (1 - k);

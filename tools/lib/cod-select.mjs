@@ -2,7 +2,7 @@
 // Rule: space-group number must match the wanted phase; ambient pressure; not a duplicate or
 // retracted entry; then the cell temperature closest to 293 K (explicit temperature preferred
 // over unknown), then entries with an R factor, then the newest publication.
-// `pin`: entry chosen explicitly (Gemini fact-check 2026-11-20, FACTCHECK.md §D #47) when it is a candidate.
+// `pin`: entry chosen explicitly (Gemini fact-check 2026-11-20) when it is a candidate.
 export const COD_PHASES = {
   Ga: [{ phase: 'alpha-Ga', sg: [64], pin: '9008085' }], // Sharma & Donohue 1962 refinement, standard Cmce setting
   As: [{ phase: 'grey As (A7)', sg: [166] }],

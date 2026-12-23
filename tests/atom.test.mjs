@@ -1,4 +1,4 @@
-// Atom place (PARALLEL.md scope 1): the pure helpers behind the caption, the clouds and its light.
+// Atom place: the pure helpers behind the caption, the clouds and its light.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -104,7 +104,7 @@ test('one cloud: flat surfaces where it is zero, true spheres for s clouds, turn
 test('the nucleus is drawn a round factor bigger; filling-order surprises in plain words', async () => {
   assert.deepEqual([850, 1300, 1800, 3400, 7600].map(V.niceFactor), [1000, 1000, 2000, 5000, 10000]);
   await import('../src/app/content/strings-atom.js');
-  // round 3: every cloud is named plainly first, its code after it (STYLE.md §4)
+  // every cloud is named plainly first, its code after it
   assert.equal(V.movePhrase(['5f: 4→3', '6d: 0→1']), 'one electron sits in shell 6’s clover clouds (6d) instead of shell 5’s many-lobed clouds (5f)', 'uranium');
   assert.equal(V.movePhrase(['4d: 8→10', '5s: 2→0']), 'two electrons sit in shell 4’s clover clouds (4d) instead of shell 5’s round cloud (5s)', 'palladium');
   for (const Z of Array.from({ length: 118 }, (_, i) => i + 1)) {

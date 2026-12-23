@@ -16,16 +16,14 @@ export function h(tag, attrs, ...kids) {
   }
   return el;
 }
-export const $ = (sel, root = document) => root.querySelector(sel);
-export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
 export function replace(el, ...kids) { clear(el); for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k instanceof Node ? k : document.createTextNode(String(k))); return el; }
 export const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
 
 let toastTimer = 0;
 export function toast(msg, ms = 2600) {
-  let t = $('.toast');
-  if (!t) { t = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' }); $('#ui').append(t); }
+  let t = document.querySelector('.toast');
+  if (!t) { t = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' }); document.getElementById('ui').append(t); }
   t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);

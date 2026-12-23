@@ -1,5 +1,5 @@
 /* HEAT (places/heat.js): "Hold a piece · heat it". Daylight while the metal is cool; the room dims to
-   the kiln colour while it glows (STYLE.md §9: daylight is for matter, a dark room is for fire). */
+   the kiln colour while it glows: daylight is for matter, a dark room is for fire. */
 /* the kiln: a warm, dark room with a faint ember warmth behind the specimen */
 #kiln { position: fixed; inset: 0; background: radial-gradient(70% 60% at 50% 40%, #2B1C12 0%, #1C140E 45%, var(--kiln) 80%); opacity: 0; pointer-events: none; transition: opacity 600ms var(--ease-in-out); }
 body.kiln #kiln { opacity: 1; }

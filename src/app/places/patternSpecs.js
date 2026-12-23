@@ -1,6 +1,6 @@
 // Patterns across the table: what each chart plots and the facts its callouts state, all computed from
-// the data (REDESIGN-PLAN §2 "Patterns"). Pure logic: no DOM, no wording (strings-patterns.js has the
-// words; places/patterns.js puts them together). A callout is only offered when the data bears it out,
+// the data. Pure logic: no DOM, no wording (strings-patterns.js has the words; places/patterns.js
+// puts them together). A callout is only offered when the data bears it out,
 // so a claim can never outlive the numbers it rests on (tests/patterns.test.mjs checks them all).
 import { propValue, stateAt, isPred } from '../data.js';
 import { fmtNum, fmtSci, t } from '../i18n.js';
@@ -12,7 +12,7 @@ export const ALL = [...TOP, ...MORE];
 export const has = id => ALL.includes(id);
 
 const K0 = 273.15, ROOM = 293.15;
-export const AIR_G_PER_L = 1.2041; // dry air at 20 °C, 1 atm (Wikipedia "Density of air"; QUESTIONS.md Q15)
+export const AIR_G_PER_L = 1.2041; // dry air at 20 °C, 1 atm (Wikipedia "Density of air")
 const row = e => e.f.period[0];
 const meas = v => !!v && !isPred(v);
 

@@ -91,7 +91,7 @@ const EN = {
   'forge.label': 'Temperature', 'forge.play': 'Heat it ▶', 'forge.pause': 'Pause ❚❚', 'forge.again': 'Heat it again ▶', 'forge.room': 'Room temperature',
   'forge.start': '{name} at room temperature: every atom touches [[{cn} neighbours]] (in green around the dark one). Drag the thermometer to heat it.',
   'forge.gas': 'gas · about {v}',
-  // plain words for units (BIPM SI Brochure; RESEARCH.md › Answers, units)
+  // plain words for units (BIPM SI Brochure)
   'units.pm': `pm: a picometre, ${pmGloss.en}`, 'units.eV': 'eV: an electronvolt, the energy one electron gains crossing 1 volt: a tiny amount, sized for single atoms',
   'units.nm': 'nm: a nanometre, a billionth of a metre; light waves are about 380–750 nm long',
   'forge.startPlain': '{name} at room temperature, its atoms in their measured pattern. Drag the thermometer to heat it.',

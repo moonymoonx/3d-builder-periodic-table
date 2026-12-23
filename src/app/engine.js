@@ -108,7 +108,7 @@ function adaptResolution(dt) {
   const slow = med > 20 && E.mp > 0.31;
   resSlow = slow ? resSlow + 1 : 0;
   // each step reallocates the canvas, itself a 50-67 ms frame on a software renderer: step only after two slow
-  // windows in a row, and at most once every 3 s (sample review s2; PROPOSALS-sample.md §0a)
+  // windows in a row, and at most once every 3 s
   if (performance.now() - resLast < 3000) return;
   // step by about the speed-up needed (half the pixels for a 30 FPS median)
   if (slow && resSlow >= 2) { resFail = { r: E.rig.r }; next = Math.max(0.3, E.mp * Math.min(0.85, Math.max(0.45, (16 / med) ** 1.1))); }
@@ -124,7 +124,7 @@ function redrawNow() {
   if (E.active.afterRender) E.active.afterRender();
 }
 
-export function resize() {
+function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   if (E.software && E.tier === 'low') E.renderer.setPixelRatio(pixelRatioFor(TIERS.low));
   E.renderer.setSize(w, h, false);

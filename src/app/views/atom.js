@@ -1,4 +1,4 @@
-// Atom view, "Look inside the atom" (STYLE.md §6): the atom as a stippled engraving on paper.
+// Atom view, "Look inside the atom": the atom as a stippled engraving on paper.
 // Electron clouds are hydrogen-like orbitals psi(n,l,m) scaled by each subshell's effective nuclear
 // charge (Clementi–Raimondi; Slater's rules where they have no value), sampled from |psi|^2, so every
 // dot is a place an electron could be found.
@@ -78,11 +78,11 @@ export function movePhrase(changes) {
   }
   return down.length ? t('atom.exc.mixed', { up: up.map(x => x.sub).join(', '), down: down.map(x => x.sub).join(', ') }) : up.map(x => x.sub).join(', ');
 }
-/** A cloud named plainly first, its code after it: "shell 3's clover clouds (3d)" (STYLE.md §4). */
+/** A cloud named plainly first, its code after it: "shell 3's clover clouds (3d)". */
 export const subPhrase = s => t('atom.sub', { n: s.n, kind: t((s.l === 0 ? 'atom.kind1.' : 'atom.kinds.') + s.l), code: `${s.n}${'spdf'[s.l]}` });
 /** One cloud of a subshell in plain words, for labels: "upright dumbbell", "lying-flat clover"… (the axis
  *  names, xz or y(3x²−y²), stay in the source details). */
-export const TURN_WORD = { 1: { 1: 'across', '-1': 'deep', 0: 'up' }, 2: { 1: 'facing', '-1': 'side', '-2': 'flat', 2: 'flatAxes', 0: 'ring' } };
+const TURN_WORD = { 1: { 1: 'across', '-1': 'deep', 0: 'up' }, 2: { 1: 'facing', '-1': 'side', '-2': 'flat', 2: 'flatAxes', 0: 'ring' } };
 export function turnWords(l, m) {
   if (l === 0) return t('atom.shape.ball');
   const w = TURN_WORD[l] && TURN_WORD[l][m];
@@ -795,7 +795,7 @@ export function createAtomView(hooks = {}) {
       const k = Math.min(1, t0 / T), e = easeInOut(k);
       const r0 = Math.min(0.96, rippleShell * 1.3, (info.frameR * 0.97) / glowR); // from a little outside the outer shell (a higher level) down onto it, inside the frame
       u.uRad.value = r0 - (r0 - rippleShell) * e;
-      u.uW.value = 0.016 - 0.007 * e; // a fine ring of light, not a neon edge (STYLE §10)
+      u.uW.value = 0.016 - 0.007 * e; // a fine ring of light, not a neon edge
       u.uA.value = 0.32 * Math.sin(Math.PI * Math.min(1, k * 1.05)) * lightK;
       gu.uTintK.value = 0.35 * Math.sin(Math.PI * k);
       invalidate();

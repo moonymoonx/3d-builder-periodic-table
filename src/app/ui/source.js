@@ -40,10 +40,3 @@ export function showSource(anchor, label, v, e, shown) {
   pop.querySelector('.close').focus();
 }
 
-/** A tappable value: shows `text`, opens its source on click. */
-export function valueButton(text, label, v, e) {
-  if (!v) return h('span', { class: 'v none' }, '—');
-  const b = h('button', { class: 'v' + (v[2]?.p ? ' pred' : '') + (v[0] == null ? ' none' : ''), type: 'button' }, text);
-  b.addEventListener('click', () => showSource(b, label, v, e, text));
-  return b;
-}

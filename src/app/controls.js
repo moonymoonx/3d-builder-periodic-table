@@ -10,7 +10,7 @@ export class OrbitRig {
     this.lim = { rMin: 0.5, rMax: 200, phiMin: 0.05, phiMax: Math.PI - 0.05 };
     this.enabled = true; this.onChange = onChange; this.onTap = onTap; this.onHover = onHover;
     this.pointers = new Map(); this.tween = null; this.damping = 6; this.reduced = false;
-    // pointer parallax (a depth cue on desktop, STYLE.md §6) and an optional one-finger "scrub" mode
+    // pointer parallax (a depth cue on desktop) and an optional one-finger "scrub" mode
     // for touch screens (the phone loupe): { start(x, y), move(x, y), end(x, y), cancel() }
     this.par = { x: 0, y: 0, tx: 0, ty: 0 }; this.parallaxOn = false; this.scrub = null;
     this._attach();

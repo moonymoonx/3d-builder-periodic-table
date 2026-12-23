@@ -1,5 +1,5 @@
 {
-  "_note": "Solid-solid transitions at 1 atm and the high-temperature solid phases (RESEARCH.md › Answers Q8 = Gemini batch 2, and FACTCHECK.md §3.2). Temperatures as given there with their citations; lattices only from the listed COD entries (fetched, verified: element, space group, cell). A phase with 'card' is shown as an honest card instead of a lattice. T_C may be a [min, max] range (drawn at the middle).",
+  "_note": "Solid-solid transitions at 1 atm and the high-temperature solid phases (Q8 = Gemini batch 2, and the 2026-11-20 fact-check §3.2). Temperatures as given there with their citations; lattices only from the listed COD entries (fetched, verified: element, space group, cell). A phase with 'card' is shown as an honest card instead of a lattice. T_C may be a [min, max] range (drawn at the middle).",
   "Ti": {
     "steps": [
       {
@@ -39,7 +39,7 @@
         "T_C": 422,
         "to": "β-Co (fcc)",
         "cod": "9012926",
-        "cite": "equilibrium value; about 450 °C is seen on heating (strong hysteresis) — RESEARCH.md Answers Q8"
+        "cite": "equilibrium value; about 450 °C is seen on heating (strong hysteresis) — Q8"
       }
     ]
   },
@@ -49,13 +49,13 @@
         "T_C": 310,
         "to": "β-La",
         "cod": "1523533",
-        "cite": "CRC via Wikipedia (RESEARCH.md Answers Q8)"
+        "cite": "CRC via Wikipedia (Q8)"
       },
       {
         "T_C": 865,
         "to": "γ-La",
         "card": "body-centred cubic; lattice constants not in our sources",
-        "cite": "CRC via Wikipedia (RESEARCH.md Answers Q8)"
+        "cite": "CRC via Wikipedia (Q8)"
       }
     ]
   },
@@ -95,7 +95,7 @@
         "T_C": 668,
         "to": "β-U",
         "card": "tetragonal, 30 atoms per cell (COD 2106190): too complex to draw in this version",
-        "cite": "FACTCHECK §3.2; RESEARCH.md Answers Q8"
+        "cite": "FACTCHECK §3.2; Q8"
       },
       {
         "T_C": [
@@ -104,7 +104,7 @@
         ],
         "to": "γ-U",
         "cod": "1539778",
-        "cite": "RESEARCH.md Answers Q8"
+        "cite": "Q8"
       }
     ]
   },
@@ -114,7 +114,7 @@
         "T_C": 280,
         "to": "β-Np",
         "cod": "9008586",
-        "cite": "FACTCHECK §3.2; RESEARCH.md Answers Q8"
+        "cite": "FACTCHECK §3.2; Q8"
       },
       {
         "T_C": [
@@ -123,7 +123,7 @@
         ],
         "to": "γ-Np",
         "cod": "9008547",
-        "cite": "RESEARCH.md Answers Q8"
+        "cite": "Q8"
       }
     ]
   },
@@ -145,7 +145,7 @@
         "T_C": 319,
         "to": "δ-Pu",
         "cod": "9008481",
-        "cite": "FACTCHECK §3.2; δ range 319–452 °C confirmed in RESEARCH.md Answers Q8"
+        "cite": "FACTCHECK §3.2; δ range 319–452 °C confirmed in Q8"
       },
       {
         "T_C": 452,
