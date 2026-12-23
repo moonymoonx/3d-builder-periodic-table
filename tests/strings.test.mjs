@@ -67,9 +67,9 @@ test('the picometre gloss is written once and the sentences that use it are unch
 
   assert.equal(vi['atom.scale.cap'], `một picomet là ${pmGloss.vi}`);
   assert.equal(vi['atom.row.cloudNote'], `Một picomet là ${pmGloss.vi}. Các electron ngoài cùng ở trong khoảng cách này 90 % thời gian, theo mô hình này.`);
-  assert.equal(vi['forge.d.cellSub'], `một picômét (pm) là ${pmGloss.vi}`);
+  assert.equal(vi['forge.d.cellSub'], `một picomet (pm) là ${pmGloss.vi}`);
   assert.equal(vi['units.pm'], `pm: picomet, ${pmGloss.vi}`);
   assert.equal(vi['patterns.rCov.cap'], `bán kính cộng hóa trị (Cordero 2008); một picomet là ${pmGloss.vi}`);
-  assert.equal(vi['sample.d.cellSub'], `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi})`);
-  assert.equal(vi['sample.d.cellSubHex'], `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi}): a ngang, c đứng`);
+  assert.equal(vi['sample.d.cellSub'], `độ dài các cạnh, tính bằng picomet (${pmGlossPlural.vi})`);
+  assert.equal(vi['sample.d.cellSubHex'], `độ dài các cạnh, tính bằng picomet (${pmGlossPlural.vi}): a ngang, c đứng`);
 });

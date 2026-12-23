@@ -567,9 +567,8 @@ await step('atom place (phone): the sheet stands under the atom, the band above 
 // ---- phone layout (360×844 and 390×844) ---------------------------------------------------------------
 // Guards for the November phone regressions. Thresholds sit between the broken and fixed measurements
 // (menu 28×44 vs 44×44, chip rows 100 px apart vs one row, tile pitch ~18 px vs ~33 px) so a font or
-// subpixel shift does not flap them. The forge thermometer still overlaps its About sheet on phones
-// (the "beside the drawer" rule is desktop-only, and unlike the sample place the panel stays visible);
-// that live overlap is reported, not asserted.
+// subpixel shift does not flap them. On phones the forge hides its panel, thermometer included,
+// while "About this sample" is open, as the sample place does.
 const PHONES = [{ w: 360, h: 844 }, { w: 390, h: 844 }];
 const bootPhone = async (vp, hash) => {
   await page.setViewportSize({ width: vp.w, height: vp.h });
@@ -736,6 +735,44 @@ for (const vp of PHONES) {
     });
     if (lay.missing || lay.rest.length || (lay.crossed.length && !lay.fades) || (lay.endGap != null && lay.endGap < 8) || ov || lay.scrollW > lay.vw + 1) throw new Error(JSON.stringify({ lay, ov }));
     return lay.fades ? 'text fades, thermometer clear' : 'text clear, thermometer clear';
+  });
+
+  await bootPhone(vp, 'v=heat&el=Fe&lang=en');
+  await step(`${tag}: forge About does not cover the thermometer, and closing it brings the thermometer back`, async () => {
+    const shown = sel => page.evaluate(sel => {
+      const el = document.querySelector(sel);
+      if (!el || el.hidden) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 2 && r.height > 2;
+    }, sel);
+    await page.waitForFunction(() => { const t = document.querySelector('.heat-track'); return t && t.getBoundingClientRect().height > 2; }, null, { timeout: 8000 });
+    await page.locator('.heat-about').click();
+    await page.waitForFunction(() => { const s = document.querySelector('.heat-sheet'); return s && !s.hidden; }, null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const ov = await page.evaluate(() => {
+      const shown = el => {
+        if (!el || el.hidden) return false;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 2 && r.height > 2;
+      };
+      const track = document.querySelector('.heat-track'), sheet = document.querySelector('.heat-sheet');
+      if (!shown(track) || !shown(sheet)) return null;
+      const a = track.getBoundingClientRect(), b = sheet.getBoundingClientRect();
+      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      return x > 4 && y > 4 ? { x: Math.round(x), y: Math.round(y) } : null;
+    });
+    const sheetShown = await shown('.heat-sheet'), panelShown = await shown('.heat-panel');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
+    const back = await page.evaluate(() => ({ open: window.__pt.heat.aboutOpen(), view: window.__pt.state.view }));
+    const trackBack = await shown('.heat-track');
+    if (!sheetShown || ov || panelShown || back.open || back.view !== 'heat' || !trackBack || !await pageWide()) throw new Error(JSON.stringify({ sheetShown, ov, panelShown, back, trackBack }));
+    return 'thermometer clear while About is open, back after Escape';
   });
 }
 

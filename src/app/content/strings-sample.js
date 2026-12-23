@@ -223,7 +223,7 @@ const VI = {
   'sample.d.pattern': 'Kiểu sắp xếp · cấu trúc tinh thể', 'sample.d.cell': 'Ô lặp lại · ô mạng cơ sở', 'sample.d.perCell': 'Số nguyên tử mỗi ô',
   'sample.gloss.fcc': 'hình lập phương có nguyên tử ở mỗi đỉnh và ở tâm mỗi mặt', 'sample.gloss.bcc': 'hình lập phương có nguyên tử ở mỗi đỉnh và một ở tâm',
   'sample.gloss.hcp': 'các lớp nguyên tử, lớp trên nằm trong chỗ trũng của lớp dưới', 'sample.gloss.rh': 'hình lập phương bị nghiêng', 'sample.gloss.sc': 'hình lập phương có nguyên tử ở mỗi đỉnh',
-  'sample.d.cellSub': `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi})`, 'sample.d.cellSubHex': `độ dài các cạnh, tính bằng picômét (${pmGlossPlural.vi}): a ngang, c đứng`,
+  'sample.d.cellSub': `độ dài các cạnh, tính bằng picomet (${pmGlossPlural.vi})`, 'sample.d.cellSubHex': `độ dài các cạnh, tính bằng picomet (${pmGlossPlural.vi}): a ngang, c đứng`,
   'sample.d.cellAt': 'đo ở {c}', 'sample.d.cellAtTP': 'đo ở điểm ba pha, nhiệt độ và áp suất duy nhất mà ở đó chất rắn, lỏng và khí cùng tồn tại',
   'sample.d.cellRhV': 'cạnh {a} pm, góc {ang}°', 'sample.d.cellRhN': 'tính trong dự án này từ ô lục giác đã đo (a = {ha} pm, c = {hc} pm): cạnh √(a²/3 + c²/9), góc từ cos α = (2c² − 3a²) / (2c² + 6a²)',
   'sample.d.perCellRhN': 'ô lục giác đã đo chứa {k3} nguyên tử, bằng ba hình lập phương nghiêng', 'sample.d.hex': 'Đo theo trục lục giác', 'sample.d.hexV': 'a = {a} pm, c = {c} pm, {k} nguyên tử', 'sample.d.hexSub': 'cùng tinh thể đó, theo cách các nhà tinh thể học ghi',

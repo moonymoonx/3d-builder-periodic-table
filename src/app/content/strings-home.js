@@ -197,7 +197,7 @@ const VI = {
   'forge.cool': '◀ Làm lạnh', 'forge.roomShort': 'Về {T}', 'forge.about': 'Về mẫu này',
   'forge.d.now': 'Ở nhiệt độ này', 'forge.d.nowN': 'suy ra từ nhiệt độ nóng chảy và sôi ở áp suất thường',
   'forge.d.mp': 'Nóng chảy ở', 'forge.d.bp': 'Sôi ở', 'forge.d.pattern': 'Cách các nguyên tử xếp', 'forge.d.patternN': 'kiểu tinh thể; vị trí các nguyên tử lấy từ nguồn này',
-  'forge.d.cell': 'Cạnh của khối lặp lại', 'forge.d.cellSub': `một picômét (pm) là ${pmGloss.vi}`, 'forge.d.measuredAt': 'đo ở {c}',
+  'forge.d.cell': 'Cạnh của khối lặp lại', 'forge.d.cellSub': `một picomet (pm) là ${pmGloss.vi}`, 'forge.d.measuredAt': 'đo ở {c}',
   'forge.d.neighbours': 'Số nguyên tử chạm vào mỗi nguyên tử', 'forge.d.neighboursV': '{cn}, mỗi nguyên tử cách {d}\u00a0pm', 'forge.d.neighboursN': 'tính từ khối lặp lại và vị trí các nguyên tử trong đó',
   'forge.d.wobble': 'Mỗi nguyên tử rung xa bao nhiêu', 'forge.d.wobbleV': 'khoảng {p}\u00a0% quãng đường tới nguyên tử bên cạnh',
   'forge.d.note': 'Các nguyên tử được vẽ thành những hạt tròn; sự rung và bay của chúng được làm chậm lại để bạn theo dõi. Màu phát sáng đến từ nhiệt độ (định luật Planck).',
