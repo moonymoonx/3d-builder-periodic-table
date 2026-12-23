@@ -4,9 +4,9 @@
 //   * our ES modules (src/app/main.js and everything it imports) bundled in dependency order
 //   * data/elements.json embedded as ONE <script type="application/json" id="pt-data"> block
 //   * CSS inlined (design tokens -> custom properties + src/styles/*.css); no fonts, images, models or network requests
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -225,9 +225,20 @@ for (const [re, why] of [[/\bfetch\s*\(/, 'fetch()'], [/XMLHttpRequest/, 'XMLHtt
   if (re.test(appJS)) throw new Error(`app code must not use ${why} (offline page, nothing fetched at runtime)`);
 }
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/elements.json'), 'utf8'));
-let commit = 'unknown';
-try { commit = execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim(); } catch { /* not a git checkout */ }
-data.build = { date: new Date().toISOString().slice(0, 10), commit, three: three.version };
+// Stamp a content id, not git HEAD or today's date: CI rebuilds the committed tree and
+// requires index.html to match. A HEAD stamp would change in the commit that records the rebuild.
+const stamp = crypto.createHash('sha256');
+const walk = dir => {
+  for (const name of fs.readdirSync(dir).sort()) {
+    const p = path.join(dir, name);
+    if (fs.statSync(p).isDirectory()) walk(p);
+    else { stamp.update(rel(p)); stamp.update(fs.readFileSync(p)); }
+  }
+};
+walk(path.join(ROOT, 'src'));
+stamp.update(fs.readFileSync(path.join(ROOT, 'data/elements.json')));
+stamp.update(three.version);
+data.build = { date: String(data.meta?.built || '').slice(0, 10), commit: stamp.digest('hex').slice(0, 7), three: three.version };
 const dataJSON = JSON.stringify(data).replace(/</g, '\\u003c');
 // CSS: design tokens (src/design/tokens.js -> custom properties) + stylesheet modules in a fixed order.
 // base (page, type, 3D labels) -> kit (shared components) -> places (home, card, heat, atom, sample, patterns).
