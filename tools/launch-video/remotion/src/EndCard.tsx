@@ -11,13 +11,13 @@ export const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fade = (delay: number) =>
-    interpolate(frame, [delay, delay + 0.45 * fps], [0, 1], {
+    interpolate(frame, [delay, delay + 0.42 * fps], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.bezier(0.16, 1, 0.3, 1),
     });
   const rise = (delay: number) =>
-    interpolate(frame, [delay, delay + 0.55 * fps], [22, 0], {
+    interpolate(frame, [delay, delay + 0.52 * fps], [20, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.spring({ damping: 16, stiffness: 120 }),
@@ -40,11 +40,6 @@ export const EndCard: React.FC = () => {
           backgroundColor: VERDIGRIS,
           marginBottom: 28,
           opacity: fade(0),
-          scale: interpolate(frame, [0, 0.5 * fps], [0.4, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.spring({ damping: 14, stiffness: 140 }),
-          }),
         }}
       />
       <div
@@ -54,45 +49,46 @@ export const EndCard: React.FC = () => {
           fontSize: 84,
           color: INK,
           textAlign: "center",
-          opacity: fade(0.08 * fps),
-          translate: `0px ${rise(0.08 * fps)}px`,
+          opacity: fade(0.06 * fps),
+          translate: `0px ${rise(0.06 * fps)}px`,
         }}
       >
         Periodic Table
       </div>
       <div
         style={{
-          marginTop: 14,
+          marginTop: 16,
           fontFamily: SERIF,
-          fontSize: 36,
+          fontSize: 32,
           color: INK2,
           textAlign: "center",
-          opacity: fade(0.28 * fps),
-          translate: `0px ${rise(0.28 * fps)}px`,
+          maxWidth: 1200,
+          lineHeight: 1.3,
+          opacity: fade(0.22 * fps),
+          translate: `0px ${rise(0.22 * fps)}px`,
         }}
       >
-        118 elements. Finally alive.
+        All 118 elements—every orbital, every spectrum, every state of matter.
       </div>
       <div
         style={{
-          marginTop: 36,
+          marginTop: 28,
           fontFamily: SANS,
           fontSize: 24,
           color: INK2,
           textAlign: "center",
-          opacity: fade(0.5 * fps),
+          opacity: fade(0.4 * fps),
         }}
       >
         Every claim sourced · English & Tiếng Việt · Open source (MIT)
       </div>
       <div
         style={{
-          marginTop: 18,
+          marginTop: 16,
           fontFamily: SANS,
           fontSize: 22,
           color: VERDIGRIS,
-          letterSpacing: "0.02em",
-          opacity: fade(0.7 * fps),
+          opacity: fade(0.55 * fps),
         }}
       >
         moonymoonx/3d-builder-periodic-table

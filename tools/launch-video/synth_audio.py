@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Minimal launch soundtrack: felt-piano / marimba plucks, soft pulse, transition foley."""
+"""55-second launch soundtrack for the full-bleed periodic table film."""
 from pathlib import Path
 import numpy as np
 import wave
 
 SR = 48000
-DUR = 41.0
+DUR = 55.0
 N = int(SR * DUR)
-t = np.arange(N) / SR
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(11)
 
 def env_exp(n, attack, decay):
     e = np.ones(n)
@@ -18,20 +17,17 @@ def env_exp(n, attack, decay):
     e[a:] *= np.exp(-np.arange(n - a) / tau)
     return e
 
-def pluck(freq, dur=1.6, amp=0.18, brightness=0.35):
+def pluck(freq, dur=1.8, amp=0.16, brightness=0.32):
     n = int(dur * SR)
     tt = np.arange(n) / SR
-    # warm harmonic stack, slight inharmonicity like a struck bar / felt piano
     sig = (
         1.00 * np.sin(2 * np.pi * freq * tt)
-        + 0.42 * np.sin(2 * np.pi * freq * 2.003 * tt)
-        + 0.18 * np.sin(2 * np.pi * freq * 3.01 * tt)
+        + 0.40 * np.sin(2 * np.pi * freq * 2.003 * tt)
+        + 0.16 * np.sin(2 * np.pi * freq * 3.01 * tt)
         + brightness * 0.10 * np.sin(2 * np.pi * freq * 4.02 * tt)
     )
-    # gentle felt damping
-    sig *= env_exp(n, 0.006, 0.42 + 0.15 * (220 / max(freq, 80)))
-    # tiny hammer noise
-    noise = rng.normal(0, 1, n) * env_exp(n, 0.001, 0.018) * 0.04
+    sig *= env_exp(n, 0.006, 0.46 + 0.16 * (220 / max(freq, 80)))
+    noise = rng.normal(0, 1, n) * env_exp(n, 0.001, 0.018) * 0.035
     return amp * (sig + noise)
 
 def place(buf, start, sig):
@@ -41,141 +37,131 @@ def place(buf, start, sig):
         return
     buf[i:j] += sig[: j - i]
 
-def click(amp=0.07):
+def click(amp=0.06):
     n = int(0.045 * SR)
     tt = np.arange(n) / SR
     noise = rng.normal(0, 1, n)
-    tone = np.sin(2 * np.pi * 1850 * tt) * 0.35
-    return amp * (noise * 0.55 + tone) * env_exp(n, 0.0008, 0.012)
+    tone = np.sin(2 * np.pi * 1760 * tt) * 0.32
+    return amp * (noise * 0.5 + tone) * env_exp(n, 0.0008, 0.012)
 
-def whoosh(dur=0.38, amp=0.045):
+def whoosh(dur=0.42, amp=0.04):
     n = int(dur * SR)
     noise = rng.normal(0, 1, n)
-    # crude bandpass via moving average difference
-    k = 24
+    k = 28
     kernel = np.ones(k) / k
     smooth = np.convolve(noise, kernel, mode="same")
     air = noise - smooth
     tt = np.linspace(0, 1, n)
-    env = np.sin(np.pi * tt) ** 1.4
-    sweep = np.sin(2 * np.pi * (420 + 980 * tt) * np.arange(n) / SR) * 0.15
+    env = np.sin(np.pi * tt) ** 1.35
+    sweep = np.sin(2 * np.pi * (380 + 860 * tt) * np.arange(n) / SR) * 0.12
     return amp * (air * 0.85 + sweep) * env
 
-# Harmonic bed: C major / A minor calm, pentatonic-friendly
-# Frequencies
-C3, E3, G3, A3 = 130.81, 164.81, 196.00, 220.00
+def swell(dur=1.6, amp=0.05, freq=110):
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    env = np.sin(np.pi * np.clip(tt / dur, 0, 1)) ** 1.2
+    sig = np.sin(2 * np.pi * freq * tt) + 0.35 * np.sin(2 * np.pi * freq * 2 * tt)
+    return amp * sig * env
+
+C3, E3, G3, A3, B3 = 130.81, 164.81, 196.00, 220.00, 246.94
 C4, D4, E4, G4, A4, B4 = 261.63, 293.66, 329.63, 392.00, 440.00, 493.88
-C5, D5, E5, G5 = 523.25, 587.33, 659.25, 783.99
+C5, D5, E5, G5, A5 = 523.25, 587.33, 659.25, 783.99, 880.00
 
 L = np.zeros(N)
 R = np.zeros(N)
 
-# Soft pulse: muted kick-like thump every beat at 92 BPM, very quiet
-bpm = 92
+bpm = 88
 beat = 60 / bpm
-pulse = np.zeros(N)
 for i, bt in enumerate(np.arange(0.0, DUR, beat)):
     n = int(0.18 * SR)
     tt = np.arange(n) / SR
-    freq = 62 if i % 4 == 0 else 74
+    freq = 58 if i % 4 == 0 else 70
     thump = np.sin(2 * np.pi * freq * tt) * env_exp(n, 0.004, 0.07)
-    place(pulse, bt, 0.045 * thump)
+    place(L, bt, 0.038 * thump)
+    place(R, bt, 0.038 * thump)
 
-# Chordal plucks on a slow lattice
 progression = [
-    (0.00, [C3, G3, E4], 0.16),
-    (1.30, [A3, E4, C5], 0.13),
-    (2.60, [G3, D4, B4], 0.13),
-    (3.90, [C3, G3, E4, G4], 0.15),
-    (5.20, [A3, C4, E4], 0.12),
-    (6.50, [G3, B4, D5], 0.12),
-    (7.80, [C3, E4, G4, C5], 0.15),
-    (9.10, [A3, E4, A4], 0.12),
+    (0.00, [C3, G3, E4], 0.15),
+    (1.50, [A3, E4, C5], 0.12),
+    (3.00, [G3, D4, B4], 0.12),
+    (4.50, [C3, G3, E4, G4], 0.14),
+    (6.00, [A3, C4, E4], 0.12),
+    (7.40, [C3, E4, G4], 0.13),
+    (8.90, [A3, E4, A4], 0.12),
     (10.40, [G3, D4, G4], 0.12),
-    (11.70, [C3, G3, C4, E4], 0.15),
-    (13.00, [A3, C4, E4, A4], 0.13),
-    (14.30, [G3, D4, B4], 0.12),
-    (15.60, [C3, G3, E4], 0.14),
-    (16.90, [E3, B4, E5], 0.12),
-    (18.20, [A3, E4, C5], 0.13),
-    (19.50, [G3, D4, G4, B4], 0.13),
-    (20.80, [C3, G3, C5], 0.15),  # atom cut
-    (22.10, [A3, E4, A4], 0.12),
-    (23.40, [G3, B4, D5], 0.12),
-    (24.70, [C4, E4, G4, C5], 0.14),
-    (26.00, [A3, C4, E5], 0.12),
-    (27.30, [G3, D4, B4], 0.12),
-    (28.60, [C3, G3, E4, G4], 0.15),
-    (29.90, [A3, E4, C5], 0.12),
-    (31.20, [G3, D4, G4], 0.12),
-    (32.50, [C3, E4, G4], 0.14),
-    (33.80, [A3, C4, E4], 0.12),
-    (35.10, [C3, G3, C4, E4, G4], 0.16),  # lockup
-    (36.60, [A3, E4, A4, C5], 0.12),
-    (38.00, [C3, G3, E4, C5], 0.15),
-    (39.40, [C3, G3, C4], 0.12),
+    (12.00, [C4, E4, G4, C5], 0.14),
+    (13.60, [A3, E4, A4], 0.12),
+    (15.50, [C4, E4, G4, C5], 0.16),  # uranium lift
+    (17.10, [E4, G4, B4, E5], 0.15),
+    (18.70, [A3, E4, A4, C5], 0.14),
+    (20.30, [E3, G3, B3], 0.10),  # neon dark room
+    (21.90, [A3, C4, E4], 0.11),
+    (23.50, [G3, B3, D4], 0.11),
+    (25.10, [C3, G3, E4], 0.13),
+    (26.70, [A3, E4, C5], 0.12),
+    (28.10, [G3, D4, B4], 0.12),
+    (29.60, [C3, E4, G4], 0.13),
+    (31.00, [E3, G3, B3], 0.11),  # forge enters
+    (32.60, [G3, B3, D4], 0.12),
+    (34.40, [A3, C4, E4, A4], 0.14),  # kiln
+    (36.20, [C3, G3, C4, E4], 0.15),
+    (38.10, [A3, E4, A4], 0.12),
+    (39.70, [G3, D4, G4], 0.12),
+    (41.10, [C3, G3, E4], 0.13),
+    (42.70, [A3, C4, E4], 0.12),
+    (44.00, [G3, B4, D5], 0.12),
+    (45.50, [C3, G3, E4, G4], 0.14),
+    (46.70, [A3, E4, C5], 0.12),
+    (48.20, [G3, D4, B4], 0.12),
+    (49.50, [C3, E4, G4], 0.13),
+    (51.50, [C3, G3, C4, E4, G4], 0.17),  # end card
+    (53.10, [A3, E4, A4, C5], 0.13),
+    (54.20, [C3, G3, C4], 0.12),
 ]
 
-music = np.zeros(N)
 for start, chord, amp in progression:
     for k, f in enumerate(chord):
-        sig = pluck(f, dur=2.1, amp=amp * (0.92 ** k), brightness=0.28)
-        # slight stereo spread
+        sig = pluck(f, dur=2.2, amp=amp * (0.92 ** k), brightness=0.28)
         place(L, start + 0.012 * k, sig * (0.92 if k % 2 else 1.0))
         place(R, start + 0.018 * k, sig * (1.0 if k % 2 else 0.92))
-        place(music, start, sig * 0.0)  # keep music unused; stereo handled
 
-# High sparkle notes on key story beats
-sparkles = [
-    (0.18, E5, 0.07),
-    (1.55, G5, 0.06),
-    (4.05, C5, 0.07),
-    (12.15, G4, 0.06),
-    (16.40, E5, 0.07),
-    (21.05, G5, 0.08),
-    (24.90, E5, 0.07),
-    (29.20, C5, 0.06),
-    (35.20, G5, 0.08),
-    (37.40, E5, 0.06),
-]
-for start, f, amp in sparkles:
-    sig = pluck(f, dur=1.4, amp=amp, brightness=0.45)
-    place(L, start, sig * 0.85)
+# Uranium harmonic lift
+for start, f, amp in [(15.65, E5, 0.08), (16.9, G5, 0.07), (18.3, A5, 0.08), (19.6, E5, 0.06)]:
+    sig = pluck(f, dur=1.6, amp=amp, brightness=0.5)
+    place(L, start, sig * 0.86)
     place(R, start, sig)
 
-# Foley: clicks and whooshes aligned to planned cuts
-cuts = [1.80, 6.00, 12.00, 12.90, 21.20, 29.00, 31.10, 32.90, 34.60, 36.40]
+# Dark-room and kiln swells
+for start, freq, amp in [(20.25, 82, 0.055), (34.2, 73, 0.06)]:
+    s = swell(1.8, amp, freq)
+    place(L, start, s)
+    place(R, start, s * 0.96)
+
+cuts = [2.80, 6.80, 9.20, 10.50, 15.50, 20.30, 25.10, 28.10, 31.00, 38.10, 41.10, 44.00, 46.70, 49.50, 51.50]
 for c in cuts:
-    w = whoosh(0.34, 0.038)
+    w = whoosh(0.40, 0.034)
     place(L, c, w)
-    place(R, c + 0.01, w * 0.92)
-    ck = click(0.055)
+    place(R, c + 0.012, w * 0.92)
+    ck = click(0.048)
     place(L, c + 0.02, ck)
     place(R, c + 0.02, ck * 0.9)
 
-# Extra UI clicks
-for c in [5.4, 6.9, 9.6, 13.8, 18.8, 22.4, 26.1, 32.0]:
-    ck = click(0.04)
+for c in [4.6, 6.9, 9.3, 12.0, 20.7, 25.4, 28.4, 33.2, 36.6, 39.4, 42.4, 50.1]:
+    ck = click(0.034)
     place(L, c, ck)
     place(R, c, ck)
 
-# Mix
-L = L + pulse * 0.95
-R = R + pulse * 0.95
-
-# Gentle high-shelf tame via simple smoothing blend
 def soften(x):
     k = 5
     ker = np.ones(k) / k
     sm = np.convolve(x, ker, mode="same")
-    return 0.82 * x + 0.18 * sm
+    return 0.84 * x + 0.16 * sm
 
 L = soften(L)
 R = soften(R)
 
-# Fade in/out
-fade_in = int(0.18 * SR)
-fade_out = int(1.15 * SR)
+fade_in = int(0.16 * SR)
+fade_out = int(1.3 * SR)
 L[:fade_in] *= np.linspace(0, 1, fade_in)
 R[:fade_in] *= np.linspace(0, 1, fade_in)
 L[-fade_out:] *= np.linspace(1, 0, fade_out)

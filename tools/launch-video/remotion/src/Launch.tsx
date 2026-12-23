@@ -1,9 +1,9 @@
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { Caption } from "./Caption";
 import { EndCard } from "./EndCard";
 import { KineticTitle } from "./KineticTitle";
-import { LowerThird } from "./LowerThird";
-import { ProductShot } from "./ProductShot";
+import { Shot } from "./Shot";
 import { PAPER } from "./theme";
 
 export const Launch: React.FC = () => {
@@ -13,130 +13,230 @@ export const Launch: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: PAPER }}>
       <Audio src={staticFile("soundtrack.wav")} premountFor={fps} />
 
-      <Sequence name="Hook type" durationInFrames={Math.round(1.8 * fps)} premountFor={fps}>
-        <KineticTitle kicker="Periodic Table" line1="118 elements." line2="Finally alive." />
+      <Sequence
+        name="Hook"
+        durationInFrames={Math.round(3.3 * fps)}
+        premountFor={fps}
+      >
+        <KineticTitle />
       </Sequence>
 
       <Sequence
         name="Living table"
-        from={Math.round(1.8 * fps)}
-        durationInFrames={Math.round(4.2 * fps)}
+        from={Math.round(2.8 * fps)}
+        durationInFrames={Math.round(8.2 * fps)}
         premountFor={fps}
       >
-        <ProductShot
+        <Shot
           src="table.mp4"
-          kind="browser"
+          trimBefore={Math.round(0.2 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.03}
+          fadeIn={14}
+        />
+        <Sequence durationInFrames={Math.round(5.4 * fps)} premountFor={fps}>
+          <Caption
+            label="Tap any of the 118. Each one opens this deep."
+            bottom={188}
+          />
+        </Sequence>
+      </Sequence>
+
+      <Sequence
+        name="Iron clouds"
+        from={Math.round(10.5 * fps)}
+        durationInFrames={Math.round(5.5 * fps)}
+        premountFor={fps}
+      >
+        <Shot
+          src="iron.mp4"
+          trimBefore={Math.round(0.4 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.04}
+        />
+        <Caption
+          label="All 118 elements — every orbital."
+          bottom={88}
+        />
+      </Sequence>
+
+      <Sequence
+        name="Uranium"
+        from={Math.round(15.5 * fps)}
+        durationInFrames={Math.round(5.3 * fps)}
+        premountFor={fps}
+      >
+        <Shot
+          src="uranium.mp4"
           trimBefore={Math.round(0.15 * fps)}
-          zoomFrom={1.0}
-          zoomTo={1.0}
+          zoomFrom={1.02}
+          zoomTo={1.055}
+        />
+        <Caption
+          label="Every orbital. Uranium’s eight-lobed cloud is one of 118."
+          bottom={88}
         />
       </Sequence>
 
       <Sequence
-        name="Lenses"
-        from={Math.round(6.0 * fps)}
-        durationInFrames={Math.round(6.0 * fps)}
+        name="Neon light"
+        from={Math.round(20.3 * fps)}
+        durationInFrames={Math.round(5.3 * fps)}
         premountFor={fps}
       >
-        <ProductShot
-          src="lenses.mp4"
-          kind="browser"
-          trimBefore={Math.round(1.15 * fps)}
-          playbackRate={1.32}
+        <Shot
+          src="neon.mp4"
+          trimBefore={Math.round(0.1 * fps)}
           zoomFrom={1.0}
-          zoomTo={1.0}
-          enter={false}
+          zoomTo={1.035}
+          dark
         />
-        <LowerThird label="Solid, liquid, gas — then heft" />
+        <Caption
+          label="Every spectrum. All 118 elements glow with their own light."
+          dark
+          bottom={156}
+        />
       </Sequence>
 
       <Sequence
-        name="Iron card"
-        from={Math.round(12.0 * fps)}
-        durationInFrames={Math.round(0.9 * fps)}
+        name="Mercury"
+        from={Math.round(25.1 * fps)}
+        durationInFrames={Math.round(3.5 * fps)}
         premountFor={fps}
       >
-        <ProductShot src="forge.mp4" kind="browser" zoomFrom={1.0} zoomTo={1.0} enter={false} />
+        <Shot
+          src="mercury.mp4"
+          trimBefore={Math.round(0.25 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.04}
+        />
+        <Caption label="A real sample of every one of the 118." top={96} />
+      </Sequence>
+
+      <Sequence
+        name="Phosphorus"
+        from={Math.round(28.1 * fps)}
+        durationInFrames={Math.round(3.4 * fps)}
+        premountFor={fps}
+      >
+        <Shot
+          src="phosphorus.mp4"
+          trimBefore={Math.round(0.2 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.04}
+        />
+        <Caption label="Every state of matter, for every element." top={96} />
       </Sequence>
 
       <Sequence
         name="Forge"
-        from={Math.round(12.9 * fps)}
-        durationInFrames={Math.round(8.3 * fps)}
+        from={Math.round(31.0 * fps)}
+        durationInFrames={Math.round(7.6 * fps)}
         premountFor={fps}
       >
-        <ProductShot
+        <Shot
           src="forge.mp4"
-          kind="browser"
-          trimBefore={Math.round(2.15 * fps)}
-          playbackRate={1.38}
+          trimBefore={Math.round(0.25 * fps)}
+          playbackRate={1.12}
           zoomFrom={1.0}
-          zoomTo={1.0}
-          enter={false}
+          zoomTo={1.035}
         />
-        <LowerThird label="Heat it" dark />
+        <Caption label="Heat any of the 118. Watch it melt." top={96} />
       </Sequence>
 
       <Sequence
-        name="Atom"
-        from={Math.round(21.2 * fps)}
-        durationInFrames={Math.round(7.8 * fps)}
+        name="Gold mercury"
+        from={Math.round(38.1 * fps)}
+        durationInFrames={Math.round(3.5 * fps)}
         premountFor={fps}
       >
-        <ProductShot src="atom.mp4" kind="browser" zoomFrom={1.0} zoomTo={1.0} enter={false} />
-        <LowerThird label="Inside the atom" />
+        <Shot
+          src="gold.mp4"
+          trimBefore={Math.round(0.2 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.03}
+        />
+        <Caption
+          label="Any two of the 118, side by side."
+          bottom={118}
+        />
       </Sequence>
 
       <Sequence
-        name="Patterns"
-        from={Math.round(29.0 * fps)}
-        durationInFrames={Math.round(2.1 * fps)}
+        name="Carbon forms"
+        from={Math.round(41.1 * fps)}
+        durationInFrames={Math.round(3.4 * fps)}
         premountFor={fps}
       >
-        <ProductShot src="patterns.mp4" kind="browser" zoomFrom={1.0} zoomTo={1.0} enter={false} />
-        <LowerThird label="Patterns across the table" />
+        <Shot
+          src="carbon.mp4"
+          trimBefore={Math.round(0.2 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.04}
+        />
+        <Caption
+          label="Any element, any form. Carbon is one of 118."
+          bottom={118}
+        />
       </Sequence>
 
       <Sequence
-        name="Compare"
-        from={Math.round(31.1 * fps)}
-        durationInFrames={Math.round(1.8 * fps)}
+        name="Heft"
+        from={Math.round(44.0 * fps)}
+        durationInFrames={Math.round(3.2 * fps)}
         premountFor={fps}
       >
-        <ProductShot src="compare.mp4" kind="browser" zoomFrom={1.0} zoomTo={1.0} enter={false} />
-        <LowerThird label="Side by side" />
+        <Shot
+          src="heft.mp4"
+          trimBefore={Math.round(0.15 * fps)}
+          zoomFrom={1.0}
+          zoomTo={1.03}
+        />
+        <Caption label="All 118, redrawn by heft." bottom={128} />
+      </Sequence>
+
+      <Sequence
+        name="Temperature"
+        from={Math.round(46.7 * fps)}
+        durationInFrames={Math.round(3.3 * fps)}
+        premountFor={fps}
+      >
+        <Shot
+          src="sweep.mp4"
+          trimBefore={Math.round(0.1 * fps)}
+          playbackRate={1.2}
+          zoomFrom={1.0}
+          zoomTo={1.03}
+        />
+        <Caption
+          label="Live temperature, for every one of the 118."
+          bottom={248}
+        />
       </Sequence>
 
       <Sequence
         name="Language"
-        from={Math.round(32.9 * fps)}
-        durationInFrames={Math.round(1.7 * fps)}
+        from={Math.round(49.5 * fps)}
+        durationInFrames={Math.round(2.5 * fps)}
         premountFor={fps}
       >
-        <ProductShot
+        <Shot
           src="lang.mp4"
-          kind="browser"
-          trimBefore={Math.round(0.55 * fps)}
+          trimBefore={Math.round(0.15 * fps)}
           zoomFrom={1.0}
-          zoomTo={1.0}
-          enter={false}
+          zoomTo={1.02}
+          fadeOut={10}
         />
-        <LowerThird label="English ↔ Tiếng Việt" />
-      </Sequence>
-
-      <Sequence
-        name="Phone"
-        from={Math.round(34.6 * fps)}
-        durationInFrames={Math.round(1.8 * fps)}
-        premountFor={fps}
-      >
-        <ProductShot src="phone.mp4" kind="phone" enter={false} />
+        <Caption
+          label="All 118 elements, in English and Tiếng Việt."
+          bottom={188}
+        />
       </Sequence>
 
       <Sequence
         name="End card"
-        from={Math.round(36.4 * fps)}
-        durationInFrames={Math.round(4.6 * fps)}
+        from={Math.round(51.5 * fps)}
+        durationInFrames={Math.round(3.5 * fps)}
         premountFor={fps}
       >
         <EndCard />
