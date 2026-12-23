@@ -1,6 +1,13 @@
 node_modules/
 *.log
 
+# launch-video intermediates (clips, wavs, rendered film)
+tools/launch-video/clips/
+tools/launch-video/*.wav
+tools/launch-video/remotion/public/*.mp4
+tools/launch-video/remotion/public/*.wav
+tools/launch-video/*.mp4
+
 # private / third-party, kept local only
 claude-sessions/
 ref/*.mp4
